@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Prestige HQ | Update-Log</title>
+    <link rel="icon" type="image/png" href="../assets/kss-mini-logo.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #0f172a;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .mobile-topbar {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1rem;
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            width: 100%;
+            position: sticky;
+            top: 0;
+            z-index: 900;
+        }
+
+        .mobile-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mobile-burger-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .mobile-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            z-index: 950;
+        }
+
+        .mobile-backdrop.open {
+            display: block;
+        }
+
+        .support-sidebar {
+            width: 250px;
+            background: #ffffff;
+            border-right: 1px solid #e2e8f0;
+            padding: 1.25rem 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.5rem;
+            flex-shrink: 0;
+            z-index: 1000;
+        }
+
+        .sidebar-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 0.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .brand-logo-img {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .year-badge {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 0.25rem 0.6rem;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.8rem;
+        }
+
+        .brand-name {
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: #0f172a;
+        }
+
+        .support-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.68rem 0.9rem;
+            border-radius: 10px;
+            color: #334155;
+            font-weight: 600;
+            font-size: 0.92rem;
+            text-decoration: none;
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .nav-link:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .nav-link.active {
+            background: #eff6ff;
+            color: #2563eb;
+            font-weight: 700;
+        }
+
+        .sidebar-footer-note {
+            font-size: 0.78rem;
+            color: #64748b;
+            padding: 0.75rem;
+            background: #f8fafc;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            line-height: 1.4;
+        }
+
+        .support-main {
+            flex: 1;
+            padding: 28px 32px;
+            max-width: 1040px;
+        }
+
+        .page-header {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 22px 26px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .page-header h1 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .page-header p {
+            font-size: 0.92rem;
+            color: #475569;
+            margin-top: 4px;
+        }
+
+        .source-badge {
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 999px;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 220px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            font-size: 0.92rem;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: #2563eb;
+        }
+
+        .toggle-raw-btn {
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #0f172a;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .toggle-raw-btn:hover {
+            background: #f1f5f9;
+        }
+
+        .log-group {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+        }
+
+        .log-date {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #dcfce7;
+            color: #15803d;
+            font-weight: 800;
+            font-size: 0.88rem;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .log-list {
+            padding-left: 20px;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .log-list li {
+            margin-bottom: 6px;
+        }
+
+        .raw-box {
+            display: none;
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 18px;
+            border-radius: 14px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            line-height: 1.55;
+            margin-bottom: 16px;
+        }
+
+        .raw-box.visible {
+            display: block;
+        }
+
+        .status-note {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #78350f;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            .mobile-topbar {
+                display: flex;
+            }
+            .support-sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 260px;
+                transform: translateX(-100%);
+                transition: transform 0.22s ease;
+                box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+            }
+            .support-sidebar.mobile-open {
+                transform: translateX(0);
+            }
+            .support-main {
+                padding: 16px;
+            }
+            .log-group,
+            .page-header {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="mobile-topbar">
+        <div class="mobile-brand">
+            <img src="../assets/kss-logo.png" alt="KSS Logo" class="brand-logo-img">
+            <span class="year-badge">2026/27</span>
+            <span class="brand-name">Prestige HQ</span>
+        </div>
+        <button type="button" class="mobile-burger-btn" id="mobileBurgerBtn" aria-label="Menü öffnen" onclick="toggleSupportMenu()">
+            <span class="material-symbols-outlined" id="mobileBurgerIcon">menu</span>
+        </button>
+    </header>
+
+    <div class="mobile-backdrop" id="mobileBackdrop" onclick="closeSupportMenu()"></div>
+
+    <aside class="support-sidebar" id="supportSidebar">
+        <div>
+            <div class="sidebar-top">
+                <img src="../assets/kss-logo.png" alt="KSS Logo" class="brand-logo-img">
+                <span class="year-badge">2026/27</span>
+                <span class="brand-name">Prestige HQ</span>
+            </div>
+            <nav class="support-nav">
+                <a href="../index.html" class="nav-link" onclick="closeSupportMenu()">
+                    <span class="material-symbols-outlined">home</span>
+                    <span>Allgemein</span>
+                </a>
+                <a href="erste_schritt.html" class="nav-link" onclick="closeSupportMenu()">
+                    <span class="material-symbols-outlined">rocket_launch</span>
+                    <span>Erste Schritte</span>
+                </a>
+                <a href="log_update.html" class="nav-link active" onclick="closeSupportMenu()">
+                    <span class="material-symbols-outlined">history</span>
+                    <span>Update-Log</span>
+                </a>
+                <a href="datenschutz.html" class="nav-link" onclick="closeSupportMenu()">
+                    <span class="material-symbols-outlined">shield</span>
+                    <span>Datenschutz</span>
+                </a>
+                <a href="impressum.html" class="nav-link" onclick="closeSupportMenu()">
+                    <span class="material-symbols-outlined">info</span>
+                    <span>Impressum</span>
+                </a>
+                <a href="../login.html" class="nav-link" onclick="closeSupportMenu()">
+                    <span class="material-symbols-outlined">login</span>
+                    <span>Login</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="sidebar-footer-note">
+            KSS Utility · Klasse 7d · Schuljahr 2026/27
+        </div>
+    </aside>
+
+    <main class="support-main">
+        <section class="page-header">
+            <div>
+                <h1>Update-Log (KSS Utility)</h1>
+                <p>История изменений системы, загружаемая из файла <code>../log_update.txt</code></p>
+            </div>
+            <span class="source-badge">Quelle: ../log_update.txt</span>
+        </section>
+
+        <div class="toolbar">
+            <input type="search" id="logSearch" class="search-input" placeholder="Поиск по дате или тексту обновления...">
+            <button type="button" class="toggle-raw-btn" id="toggleRawBtn">
+                <span class="material-symbols-outlined">code</span>
+                <span>Текст .txt</span>
+            </button>
+        </div>
+
+        <div id="statusNote" class="status-note" style="display:none;"></div>
+        <pre id="rawLogBox" class="raw-box"></pre>
+        <div id="logGroupsContainer"></div>
+    </main>
+
+    <script>
+        const FALLBACK_LOG_TEXT = `29.11.2026
+- Обновлён брендинг KSS Utility: в навигацию добавлен логотип kss-logo.png, а на вкладки браузера подключён kss-mini-logo.png.
+- В login.html добавлена иконка kss-logo.png и выдвижное бургер-меню для телефонов.
+- Добавлены страницы support/datenschutz.html, support/impressum.html, support/erste_schritt.html и support/log_update.html.`;
+
+        let parsedGroups = [];
+        let rawTextCache = "";
+
+        function parseLogText(text) {
+            const lines = String(text || "")
+                .split(/\r?\n/)
+                .map(l => l.trim())
+                .filter(Boolean);
+
+            const groups = [];
+            let current = null;
+            const dateRegex = /^(\d{2}\.\d{2}\.\d{4}|\d{4}-\d{2}-\d{2})$/;
+
+            for (const line of lines) {
+                if (dateRegex.test(line)) {
+                    current = { date: line, items: [] };
+                    groups.push(current);
+                } else {
+                    if (!current) {
+                        current = { date: "Обновления", items: [] };
+                        groups.push(current);
+                    }
+                    current.items.push(line.replace(/^[-*•]\s*/, ""));
+                }
+            }
+            return groups;
+        }
+
+        function renderGroups(query = "") {
+            const container = document.getElementById("logGroupsContainer");
+            const q = query.trim().toLowerCase();
+
+            const filtered = parsedGroups
+                .map(group => {
+                    if (!q) return group;
+                    const dateMatch = group.date.toLowerCase().includes(q);
+                    const matchingItems = dateMatch
+                        ? group.items
+                        : group.items.filter(item => item.toLowerCase().includes(q));
+                    return matchingItems.length ? { date: group.date, items: matchingItems } : null;
+                })
+                .filter(Boolean);
+
+            if (!filtered.length) {
+                container.innerHTML = `<div class="log-group"><p>Ничего не найдено по запросу «${query}».</p></div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(group => `
+                <article class="log-group">
+                    <div class="log-date">
+                        <span class="material-symbols-outlined" style="font-size:18px;">event</span>
+                        <span>${group.date}</span>
+                    </div>
+                    <ul class="log-list">
+                        ${group.items.map(item => `<li>${escapeHtml(item)}</li>`).join("")}
+                    </ul>
+                </article>
+            `).join("");
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        async function loadUpdateLog() {
+            const statusNote = document.getElementById("statusNote");
+            const rawBox = document.getElementById("rawLogBox");
+
+            try {
+                const res = await fetch("../log_update.txt", { cache: "no-store" });
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                rawTextCache = await res.text();
+                statusNote.style.display = "none";
+            } catch (err) {
+                rawTextCache = FALLBACK_LOG_TEXT;
+                statusNote.style.display = "block";
+                statusNote.textContent = "Не удалось прочитать ../log_update.txt напрямую (например, при открытии через file:// или если файл ещё не создан). Показан резервный текст — при запуске через сервер файл ../log_update.txt подхватится автоматически.";
+            }
+
+            rawBox.textContent = rawTextCache;
+            parsedGroups = parseLogText(rawTextCache);
+            renderGroups("");
+        }
+
+        (function initLogPage() {
+            const favLink = document.querySelector('link[rel="icon"]');
+            if (favLink) {
+                const probe = new Image();
+                probe.onload = () => { favLink.href = "../assets/kss-mini-logo.png"; };
+                probe.onerror = () => { favLink.href = "../kss-mini-logo.png"; };
+                probe.src = "../assets/kss-mini-logo.png";
+            }
+
+            document.querySelectorAll(".brand-logo-img").forEach(img => {
+                img.addEventListener("error", () => {
+                    if (!img.dataset.fb) {
+                        img.dataset.fb = "1";
+                        img.src = "../kss-logo.png";
+                    } else if (img.dataset.fb === "1") {
+                        img.dataset.fb = "2";
+                        img.src = "assets/kss-logo.png";
+                    } else {
+                        img.style.display = "none";
+                    }
+                });
+            });
+
+            document.getElementById("logSearch").addEventListener("input", e => {
+                renderGroups(e.target.value);
+            });
+
+            document.getElementById("toggleRawBtn").addEventListener("click", () => {
+                document.getElementById("rawLogBox").classList.toggle("visible");
+            });
+
+            loadUpdateLog();
+        })();
+
+        function toggleSupportMenu() {
+            const sidebar = document.getElementById("supportSidebar");
+            const backdrop = document.getElementById("mobileBackdrop");
+            const icon = document.getElementById("mobileBurgerIcon");
+            if (!sidebar || !backdrop) return;
+
+            const isOpen = sidebar.classList.toggle("mobile-open");
+            backdrop.classList.toggle("open", isOpen);
+            if (icon) icon.textContent = isOpen ? "close" : "menu";
+        }
+
+        function closeSupportMenu() {
+            const sidebar = document.getElementById("supportSidebar");
+            const backdrop = document.getElementById("mobileBackdrop");
+            const icon = document.getElementById("mobileBurgerIcon");
+            if (sidebar) sidebar.classList.remove("mobile-open");
+            if (backdrop) backdrop.classList.remove("open");
+            if (icon) icon.textContent = "menu";
+        }
+    </script>
+</body>
+</html>

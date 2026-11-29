@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Prestige HQ | Erste Schritte</title>
+    <link rel="icon" type="image/png" href="../assets/kss-mini-logo.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #0f172a;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .mobile-topbar {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1rem;
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            width: 100%;
+            position: sticky;
+            top: 0;
+            z-index: 900;
+        }
+
+        .mobile-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mobile-burger-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .mobile-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            z-index: 950;
+        }
+
+        .mobile-backdrop.open {
+            display: block;
+        }
+
+        .support-sidebar {
+            width: 250px;
+            background: #ffffff;
+            border-right: 1px solid #e2e8f0;
+            padding: 1.25rem 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.5rem;
+            flex-shrink: 0;
+            z-index: 1000;
+        }
+
+        .sidebar-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 0.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .brand-logo-img {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .year-badge {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 0.25rem 0.6rem;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.8rem;
+        }
+
+        .brand-name {
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: #0f172a;
+        }
+
+        .support-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.68rem 0.9rem;
+            border-radius: 10px;
+            color: #334155;
+            font-weight: 600;
+            font-size: 0.92rem;
+            text-decoration: none;
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .nav-link:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .nav-link.active {
+            background: #eff6ff;
+            color: #2563eb;
+            font-weight: 700;
+        }
+
+        .sidebar-footer-note {
+            font-size: 0.78rem;
+            color: #64748b;
+            padding: 0.75rem;
+            background: #f8fafc;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            line-height: 1.4;
+        }
+
+        .support-main {
+            flex: 1;
+            padding: 28px 32px;
+            max-width: 1040px;
+        }
+
+        .page-header {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 22px 26px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .page-header h1 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .page-header p {
+            font-size: 0.92rem;
+            color: #475569;
+            margin-top: 4px;
+        }
+
+        .lang-switcher {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            background: #f8fafc;
+            padding: 6px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            color: #334155;
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 6px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .lang-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .lang-btn.active {
+            background: #2563eb;
+            color: #ffffff;
+        }
+
+        .doc-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 22px 26px;
+            margin-bottom: 16px;
+            line-height: 1.62;
+            color: #334155;
+        }
+
+        .doc-card h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .doc-card p + p {
+            margin-top: 10px;
+        }
+
+        .compare-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 12px;
+        }
+
+        .compare-box {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+            background: #f8fafc;
+        }
+
+        .compare-box.highlight {
+            background: #eff6ff;
+            border-color: #bfdbfe;
+        }
+
+        .compare-box h3 {
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .compare-box ul,
+        .roles-grid ul,
+        .steps-list {
+            padding-left: 18px;
+        }
+
+        .compare-box li,
+        .roles-grid li,
+        .steps-list li {
+            margin-bottom: 6px;
+        }
+
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 12px;
+        }
+
+        .role-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+            background: #ffffff;
+        }
+
+        .role-badge {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .role-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .notice-box {
+            margin-top: 12px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #78350f;
+            font-size: 0.92rem;
+        }
+
+        @media (max-width: 900px) {
+            .compare-grid,
+            .roles-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            .mobile-topbar {
+                display: flex;
+            }
+            .support-sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 260px;
+                transform: translateX(-100%);
+                transition: transform 0.22s ease;
+                box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+            }
+            .support-sidebar.mobile-open {
+                transform: translateX(0);
+            }
+            .support-main {
+                padding: 16px;
+            }
+            .doc-card,
+            .page-header {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="mobile-topbar">
+        <div class="mobile-brand">
+            <img src="../assets/kss-logo.png" alt="KSS Logo" class="brand-logo-img">
+            <span class="year-badge">2026/27</span>
+            <span class="brand-name">Prestige HQ</span>
+        </div>
+        <button type="button" class="mobile-burger-btn" id="mobileBurgerBtn" aria-label="Menü öffnen" onclick="toggleSupportMenu()">
+            <span class="material-symbols-outlined" id="mobileBurgerIcon">menu</span>
+        </button>
+    </header>
+
+    <div class="mobile-backdrop" id="mobileBackdrop" onclick="closeSupportMenu()"></div>
+
+    <aside class="support-sidebar" id="supportSidebar">
+        <div>
+            <div class="sidebar-top">
+                <img src="../assets/kss-logo.png" alt="KSS Logo" class="brand-logo-img">
+                <span class="year-badge">2026/27</span>
+                <span class="brand-name">Prestige HQ</span>
+            </div>
+            <nav class="support-nav">
+                <a href="../index.html" class="nav-link" id="navHome" onclick="closeSupportMenu()">
+                    <span class="material-symbols-outlined">home</span>
+                    <span>Allgemein</span>
+                </a>
+                <a href="erste_schritt.html" class="nav-link active" id="navGuide" onclick="closeSupportMenu()">
+                    <span class="material-symbols-outlined">rocket_launch</span>
+                    <span>Erste Schritte</span>
+                </a>
+                <a href="log_update.html" class="nav-link" id="navLog" onclick="closeSupportMenu()">
+                    <span class="material-symbols-outlined">history</span>
+                    <span>Update-Log</span>
+                </a>
+                <a href="datenschutz.html" class="nav-link" id="navPrivacy" onclick="closeSupportMenu()">
+                    <span class="material-symbols-outlined">shield</span>
+                    <span>Datenschutz</span>
+                </a>
+                <a href="impressum.html" class="nav-link" id="navImprint" onclick="closeSupportMenu()">
+                    <span class="material-symbols-outlined">info</span>
+                    <span>Impressum</span>
+                </a>
+                <a href="../login.html" class="nav-link" id="navLogin" onclick="closeSupportMenu()">
+                    <span class="material-symbols-outlined">login</span>
+                    <span>Login</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="sidebar-footer-note">
+            KSS Utility · Klasse 7d · Schuljahr 2026/27
+        </div>
+    </aside>
+
+    <main class="support-main">
+        <section class="page-header">
+            <div>
+                <h1 id="pageTitle">Erste Schritte mit KSS Utility</h1>
+                <p id="pageSubtitle">Wie Prestige HQ funktioniert, warum es besser als Google Sites ist und wie alle 4 Rollen arbeiten</p>
+            </div>
+            <div class="lang-switcher" role="group" aria-label="Sprache wählen">
+                <button type="button" class="lang-btn active" data-lang="de">DE</button>
+                <button type="button" class="lang-btn" data-lang="ru">RU</button>
+                <button type="button" class="lang-btn" data-lang="en">EN</button>
+                <button type="button" class="lang-btn" data-lang="fr">FR</button>
+                <button type="button" class="lang-btn" data-lang="tr">TR</button>
+            </div>
+        </section>
+
+        <article class="doc-card">
+            <h2><span class="material-symbols-outlined">compare_arrows</span><span id="evolutionTitle">Von Google Sites zur neuen KSS Utility</span></h2>
+            <p id="evolutionIntro"></p>
+            <div class="compare-grid" id="compareGrid"></div>
+        </article>
+
+        <article class="doc-card">
+            <h2><span class="material-symbols-outlined">group</span><span id="rolesTitle">4 Kontogruppen: Schüler*in, Eltern, Lehrer*in, Admin</span></h2>
+            <p id="rolesIntro"></p>
+            <div class="roles-grid" id="rolesGrid"></div>
+        </article>
+
+        <article class="doc-card">
+            <h2><span class="material-symbols-outlined">edit_note</span><span id="excuseTitle">So wird eine Entschuldigung richtig eingereicht</span></h2>
+            <p id="excuseIntro"></p>
+            <ol class="steps-list" id="excuseSteps"></ol>
+            <div class="notice-box" id="excuseNotice"></div>
+        </article>
+    </main>
+
+    <script>
+        const GUIDE_I18N = {
+            de: {
+                pageTitle: "Erste Schritte mit KSS Utility",
+                pageSubtitle: "Wie Prestige HQ funktioniert, warum es besser als Google Sites ist und wie alle 4 Rollen arbeiten",
+                evolutionTitle: "Von Google Sites zur neuen KSS Utility",
+                evolutionIntro: "Früher auf Google Sites konnten Schüler*innen selbst eine Entschuldigung im Namen der Eltern absenden und einfach woanders hingehen statt in die Schule. Danach mussten Eltern uns persönlich über das Admin-Panel schreiben. Ab heute läuft alles strukturiert mit getrennten Konten für 4 Gruppen.",
+                compare: [
+                    {
+                        title: "1. Früher: Google Sites",
+                        highlight: false,
+                        items: [
+                            "Schüler*innen konnten selbst Entschuldigungen abschicken, als wären es Eltern.",
+                            "Fehlzeiten waren leicht umgehbar — man ging woanders hin statt in die Schule.",
+                            "Wenig Rollenkontrolle und unübersichtliche Seitenstruktur."
+                        ]
+                    },
+                    {
+                        title: "2. Übergang: Über das Admin-Panel",
+                        highlight: false,
+                        items: [
+                            "Eltern mussten sich persönlich an die Admin-Seite wenden.",
+                            "Mehr manueller Aufwand für Rückfragen und Zuordnungen.",
+                            "Kein eigener direkter Elternbereich im Alltag."
+                        ]
+                    },
+                    {
+                        title: "3. Heute: KSS Utility (Prestige HQ)",
+                        highlight: true,
+                        items: [
+                            "Saubere Trennung in 4 Rollen: Schüler*in, Eltern, Lehrer*in, Admin.",
+                            "Eigener Elternzugang inkl. Auswahl des Kindes bei mehreren Kindern.",
+                            "Stundenplan, Weitere Pläne, Dienste, Prüfungen, Mitteilungen und Abwesenheiten an einem Ort."
+                        ]
+                    }
+                ],
+                rolesTitle: "4 Kontogruppen: Schüler*in, Eltern, Lehrer*in, Admin",
+                rolesIntro: "Jede Rolle sieht genau die Funktionen, die zu ihren Aufgaben im Schulalltag der Klasse 7d passen:",
+                roles: [
+                    {
+                        badge: "SCHÜLER*IN",
+                        name: "Schüler*in (schueler)",
+                        items: [
+                            "Prüft Stundenplan (inkl. Q1/Q2, Q3/Q4, G/LZ), Weitere Pläne, Dienste und Prüfungen.",
+                            "Liest aktuelle Mitteilungen und den Tagesüberblick (Allgemein).",
+                            "Kann keine fremde Eltern-Entschuldigung als Elternteil freigeben."
+                        ]
+                    },
+                    {
+                        badge: "ELTERN",
+                        name: "Eltern (eltern)",
+                        items: [
+                            "Eigener Zugang mit Auswahl des Kindes (Kind auswählen), falls mehrere Kinder hinterlegt sind.",
+                            "Behält Stundenplan, Prüfungen, Mitteilungen und Abwesenheiten im Blick.",
+                            "Kann Abwesenheiten / Entschuldigungen nachvollziehbar über den vorgesehenen Weg einreichen."
+                        ]
+                    },
+                    {
+                        badge: "LEHRER*IN",
+                        name: "Lehrer*in (lehrer)",
+                        items: [
+                            "Nutzt Übersicht, Pläne, Dienste, Prüfungen und Mitteilungen für den Unterrichts- und Klassenalltag.",
+                            "Hat eine klare Orientierung über Termine und anstehende Prüfungen."
+                        ]
+                    },
+                    {
+                        badge: "ADMIN",
+                        name: "Admin (admin)",
+                        items: [
+                            "Verwaltet Struktur, Daten und Zugänge sowie System- und Fehlerprüfungen.",
+                            "Sorgt für saubere Rollenzuordnung und aktuelle Inhalte in der Utility."
+                        ]
+                    }
+                ],
+                excuseTitle: "So wird eine Entschuldigung richtig eingereicht",
+                excuseIntro: "Damit Entschuldigungen transparent und nachvollziehbar bleiben, gilt der neue Ablauf:",
+                steps: [
+                    "Mit dem passenden Konto auf der Login-Seite anmelden (Eltern nutzen ihr Elternkonto und wählen ggf. das betroffene Kind aus).",
+                    "In der Navigation den Bereich Abwesenheiten (oder Mitteilungen, falls dort Hinweise hinterlegt sind) öffnen.",
+                    "Datum bzw. Zeitraum, Grund der Abwesenheit und notwendige Angaben vollständig eintragen.",
+                    "Angaben prüfen und absenden — danach bleiben Status und Verlauf im System sichtbar."
+                ],
+                notice: "Wichtig: Eigenmächtiges „Selbst-Entschuldigen“ über Tricks wie früher auf Google Sites ist nicht mehr vorgesehen. Bei Rückfragen hilft die Klassenleitung oder der Admin."
+            },
+            ru: {
+                pageTitle: "Первые шаги в KSS Utility",
+                pageSubtitle: "Как устроена Prestige HQ, чем она лучше Google Sites и как работают все 4 роли",
+                evolutionTitle: "От Google Sites к обновлённой KSS Utility",
+                evolutionIntro: "Раньше в версии на Google Sites ученики могли сами отправить Entschuldigung от имени родителей и просто пойти куда-то вместо школы. Позже родителям приходилось писать нам лично через админ-панель. С сегодняшнего дня всё работает по-новому: аккаунты разделены на 4 отдельные группы.",
+                compare: [
+                    {
+                        title: "1. Раньше: Google Sites",
+                        highlight: false,
+                        items: [
+                            "Ученики могли сами оформить «извинение» так, будто это написал родитель.",
+                            "Прогулы легко маскировались — человек уходил не в школу.",
+                            "Не хватало разделения прав и единой структуры."
+                        ]
+                    },
+                    {
+                        title: "2. Промежуточный этап: через админку",
+                        highlight: false,
+                        items: [
+                            "Родителям приходилось писать напрямую в админ-панель.",
+                            "Больше ручной переписки и сверки данных.",
+                            "Не было удобного отдельного интерфейса под каждую роль."
+                        ]
+                    },
+                    {
+                        title: "3. Сегодня: KSS Utility (Prestige HQ)",
+                        highlight: true,
+                        items: [
+                            "Чёткое разделение на 4 роли: Ученик, Родитель, Учитель, Админ.",
+                            "У родителей есть свой вход и выбор нужного ребёнка.",
+                            "Расписание, Weitere Pläne, дежурства, экзамены, сообщения и отсутствия собраны в одной системе."
+                        ]
+                    }
+                ],
+                rolesTitle: "4 группы аккаунтов: Ученик, Родитель, Учитель, Админ",
+                rolesIntro: "Каждая роль получает понятный набор разделов под свои задачи в жизни 7d класса:",
+                roles: [
+                    {
+                        badge: "УЧЕНИК",
+                        name: "Ученик (schueler)",
+                        items: [
+                            "Смотрит расписание (включая Q1/Q2, Q3/Q4, G/LZ), Weitere Pläne, дежурства и экзамены.",
+                            "Следит за объявлениями (Mitteilungen) и сводкой дня (Allgemein).",
+                            "Не может подменять родительское подтверждение отсутствия."
+                        ]
+                    },
+                    {
+                        badge: "РОДИТЕЛЬ",
+                        name: "Родитель (eltern)",
+                        items: [
+                            "Входит под родительским аккаунтом и выбирает нужного ребёнка в переключателе.",
+                            "Видит расписание, экзамены, сообщения и статусы по отсутствиям.",
+                            "Оформляет отсутствие / Entschuldigung по правилам системы."
+                        ]
+                    },
+                    {
+                        badge: "УЧИТЕЛЬ",
+                        name: "Учитель (lehrer)",
+                        items: [
+                            "Ориентируется в расписании, планах, дежурствах, экзаменах и сообщениях.",
+                            "Видит актуальную картину по классу и учебным событиям."
+                        ]
+                    },
+                    {
+                        badge: "АДМИН",
+                        name: "Админ (admin)",
+                        items: [
+                            "Отвечает за структуру данных, роли, корректность работы модулей и проверку ошибок.",
+                            "Поддерживает порядок и актуальность данных в системе."
+                        ]
+                    }
+                ],
+                excuseTitle: "Как правильно оформить Entschuldigung",
+                excuseIntro: "Чтобы учёт отсутствий был честным и прозрачным, используйте текущий порядок:",
+                steps: [
+                    "Войдите в систему под нужным аккаунтом (родитель при необходимости выбирает ребёнка в меню).",
+                    "Перейдите в раздел Abwesenheiten (или проверьте Mitteilungen, если там указаны особые правила).",
+                    "Укажите дату или период отсутствия, причину и нужные детали.",
+                    "Проверьте данные и отправьте запись, чтобы статус сохранился в системе."
+                ],
+                notice: "Важно: «самоизвинения» учеников в обход родителей, как это бывало на Google Sites, больше не работают. Если возникла ошибка или вопрос — обратитесь к классному руководству или администратору."
+            },
+            en: {
+                pageTitle: "Getting Started with KSS Utility",
+                pageSubtitle: "How Prestige HQ works, why it beats Google Sites, and how all 4 roles use it",
+                evolutionTitle: "From Google Sites to the New KSS Utility",
+                evolutionIntro: "Previously on Google Sites, students could submit an Entschuldigung on behalf of their parents and go somewhere else instead of school. Later, parents had to message us directly through the admin panel. Starting today, accounts are properly separated into 4 groups.",
+                compare: [
+                    {
+                        title: "1. Before: Google Sites",
+                        highlight: false,
+                        items: [
+                            "Students could submit excuses as if written by a parent.",
+                            "Skipping school was easy to disguise.",
+                            "Limited role separation and scattered pages."
+                        ]
+                    },
+                    {
+                        title: "2. In Between: Via Admin Panel",
+                        highlight: false,
+                        items: [
+                            "Parents had to reach out directly through the admin panel.",
+                            "Extra manual back-and-forth for checks and updates.",
+                            "No dedicated role-aware workflow for everyday use."
+                        ]
+                    },
+                    {
+                        title: "3. Today: KSS Utility (Prestige HQ)",
+                        highlight: true,
+                        items: [
+                            "Dedicated accounts for 4 roles: Student, Parent, Teacher, Admin.",
+                            "Parent access with child switcher when multiple children are linked.",
+                            "Timetable, Weitere Pläne, duties, exams, messages, and absences in one unified app."
+                        ]
+                    }
+                ],
+                rolesTitle: "4 Account Groups: Student, Parent, Teacher, Admin",
+                rolesIntro: "Each role gets tailored access matching its responsibilities for Class 7d:",
+                roles: [
+                    {
+                        badge: "STUDENT",
+                        name: "Student (schueler)",
+                        items: [
+                            "Checks timetable (including Q1/Q2, Q3/Q4, G/LZ), Weitere Pläne, duties, and exams.",
+                            "Reads announcements (Mitteilungen) and the daily overview (Allgemein).",
+                            "Cannot act as a parent to approve excuses."
+                        ]
+                    },
+                    {
+                        badge: "PARENT",
+                        name: "Parent (eltern)",
+                        items: [
+                            "Signs in with a parent account and switches between children if needed.",
+                            "Tracks schedule, exams, messages, and absence status.",
+                            "Submits Entschuldigung / absence records properly."
+                        ]
+                    },
+                    {
+                        badge: "TEACHER",
+                        name: "Teacher (lehrer)",
+                        items: [
+                            "Reviews schedules, plans, duties, exams, and messages.",
+                            "Keeps track of class routines and upcoming dates."
+                        ]
+                    },
+                    {
+                        badge: "ADMIN",
+                        name: "Admin (admin)",
+                        items: [
+                            "Manages data structure, role settings, system checks, and troubleshooting.",
+                            "Keeps KSS Utility accurate and up to date."
+                        ]
+                    }
+                ],
+                excuseTitle: "How to Submit an Entschuldigung",
+                excuseIntro: "Follow these steps so absences are recorded cleanly and transparently:",
+                steps: [
+                    "Log in with the appropriate account (parents select the relevant child if more than one is listed).",
+                    "Open Abwesenheiten in the navigation menu (and check Mitteilungen for any specific notes).",
+                    "Enter the date or period, reason for absence, and required details.",
+                    "Double-check and submit so the record is saved in the system."
+                ],
+                notice: "Note: Self-submitted student excuses mimicking parents—like on the old Google Sites setup—are no longer part of the workflow. Contact class supervision or an admin if you need help."
+            },
+            fr: {
+                pageTitle: "Premiers pas avec KSS Utility",
+                pageSubtitle: "Fonctionnement de Prestige HQ, avantages par rapport à Google Sites et guide des 4 rôles",
+                evolutionTitle: "De Google Sites à la nouvelle KSS Utility",
+                evolutionIntro: "Sur l'ancien Google Sites, les élèves pouvaient envoyer eux-mêmes une Entschuldigung au nom des parents et aller ailleurs au lieu d'aller en cours. Ensuite, les parents devaient écrire directement via le panneau admin. À partir d'aujourd'hui, les comptes sont répartis en 4 groupes distincts.",
+                compare: [
+                    {
+                        title: "1. Avant : Google Sites",
+                        highlight: false,
+                        items: [
+                            "Les élèves pouvaient envoyer des excuses comme s'ils étaient parents.",
+                            "Facile d'éviter les cours sans vrai suivi.",
+                            "Peu de séparation des rôles."
+                        ]
+                    },
+                    {
+                        title: "2. Étape intermédiaire : panneau admin",
+                        highlight: false,
+                        items: [
+                            "Les parents devaient passer directement par l'administration.",
+                            "Plus de vérifications manuelles.",
+                            "Pas encore d'organisation dédiée par rôle."
+                        ]
+                    },
+                    {
+                        title: "3. Aujourd'hui : KSS Utility (Prestige HQ)",
+                        highlight: true,
+                        items: [
+                            "4 rôles clairs : Élève, Parent, Enseignant, Admin.",
+                            "Accès parent avec sélection de l'enfant si nécessaire.",
+                            "Emploi du temps, Weitere Pläne, services, examens, messages et absences réunis."
+                        ]
+                    }
+                ],
+                rolesTitle: "4 groupes de comptes : Élève, Parent, Enseignant, Admin",
+                rolesIntro: "Chaque rôle dispose d'un accès adapté à son rôle au sein de la classe 7d :",
+                roles: [
+                    {
+                        badge: "ÉLÈVE",
+                        name: "Élève (schueler)",
+                        items: [
+                            "Consulte l'emploi du temps (Q1/Q2, Q3/Q4, G/LZ), Weitere Pläne, services et examens.",
+                            "Lit les messages (Mitteilungen) et l'aperçu général (Allgemein).",
+                            "Ne peut pas valider une excuse à la place d'un parent."
+                        ]
+                    },
+                    {
+                        badge: "PARENT",
+                        name: "Parent (eltern)",
+                        items: [
+                            "Se connecte avec un compte parent et choisit l'enfant concerné.",
+                            "Suit l'emploi du temps, les examens, les messages et les absences.",
+                            "Déclare l'Entschuldigung / absence selon la procédure prévue."
+                        ]
+                    },
+                    {
+                        badge: "ENSEIGNANT",
+                        name: "Enseignant (lehrer)",
+                        items: [
+                            "Consulte les plannings, services, examens et communications.",
+                            "Suit les échéances et l'organisation de la classe."
+                        ]
+                    },
+                    {
+                        badge: "ADMIN",
+                        name: "Admin (admin)",
+                        items: [
+                            "Gère les données, les rôles, les contrôles système et la maintenance.",
+                            "Assure la fiabilité de l'application."
+                        ]
+                    }
+                ],
+                excuseTitle: "Comment déclarer une Entschuldigung",
+                excuseIntro: "Voici la procédure à suivre pour enregistrer une absence correctement :",
+                steps: [
+                    "Connectez-vous avec le compte approprié (les parents sélectionnent l'enfant si besoin).",
+                    "Ouvrez la section Abwesenheiten (et consultez Mitteilungen si des consignes s'appliquent).",
+                    "Renseignez la date ou la période, le motif et les informations demandées.",
+                    "Vérifiez et validez afin que l'absence soit enregistrée."
+                ],
+                notice: "Important : l'envoi d'excuses par l'élève lui-même à la place des parents n'est plus possible comme sur Google Sites. En cas de doute, contactez la direction de classe ou l'admin."
+            },
+            tr: {
+                pageTitle: "KSS Utility Başlangıç Rehberi",
+                pageSubtitle: "Prestige HQ nasıl çalışır, Google Sites'tan farkı nedir ve 4 rol ne işe yarar",
+                evolutionTitle: "Google Sites'tan Yeni KSS Utility'ye",
+                evolutionIntro: "Eskiden Google Sites üzerinde öğrenciler veli adına kendi Entschuldigung (mazeret) bildirimini gönderebiliyor ve okula gitmeden başka yere çıkabiliyordu. Daha sonra veliler doğrudan admin paneli üzerinden yazmak zorunda kaldı. Bugünden itibaren hesaplar 4 ayrı gruba ayrıldı.",
+                compare: [
+                    {
+                        title: "1. Eskiden: Google Sites",
+                        highlight: false,
+                        items: [
+                            "Öğrenciler veli gibi mazeret gönderebiliyordu.",
+                            "Okula gitmemek kolayca gizlenebiliyordu.",
+                            "Rol ayrımı ve düzenli yapı sınırlıydı."
+                        ]
+                    },
+                    {
+                        title: "2. Ara Dönem: Admin Paneli Üzerinden",
+                        highlight: false,
+                        items: [
+                            "Velilerin doğrudan admin ile iletişime geçmesi gerekiyordu.",
+                            "Kontrol ve kayıt işlemleri daha fazla manuel iş gerektiriyordu.",
+                            "Her rol için ayrı akış bulunmuyordu."
+                        ]
+                    },
+                    {
+                        title: "3. Bugün: KSS Utility (Prestige HQ)",
+                        highlight: true,
+                        items: [
+                            "4 net rol: Öğrenci, Veli, Öğretmen, Admin.",
+                            "Birden fazla çocuk varsa veli ekranında çocuk seçimi.",
+                            "Ders programı, Weitere Pläne, nöbetler, sınavlar, duyurular ve devamsızlık tek yerde."
+                        ]
+                    }
+                ],
+                rolesTitle: "4 Hesap Grubu: Öğrenci, Veli, Öğretmen, Admin",
+                rolesIntro: "7d sınıfı için her rol kendi görevine uygun alanları kullanır:",
+                roles: [
+                    {
+                        badge: "ÖĞRENCİ",
+                        name: "Öğrenci (schueler)",
+                        items: [
+                            "Ders programını (Q1/Q2, Q3/Q4, G/LZ), Weitere Pläne, nöbetleri ve sınavları görür.",
+                            "Duyuruları (Mitteilungen) ve günlük özeti (Allgemein) takip eder.",
+                            "Veli yerine mazeret onaylayamaz."
+                        ]
+                    },
+                    {
+                        badge: "VELİ",
+                        name: "Veli (eltern)",
+                        items: [
+                            "Veli hesabıyla giriş yapar ve gerekirse ilgili çocuğu seçer.",
+                            "Programı, sınavları, duyuruları ve devamsızlık durumunu takip eder.",
+                            "Entschuldigung / devamsızlık bildirimini kurallara uygun şekilde iletir."
+                        ]
+                    },
+                    {
+                        badge: "ÖĞRETMEN",
+                        name: "Öğretmen (lehrer)",
+                        items: [
+                            "Programları, nöbetleri, sınavları ve duyuruları inceler.",
+                            "Sınıf planlamasını ve tarihleri takip eder."
+                        ]
+                    },
+                    {
+                        badge: "ADMİN",
+                        name: "Admin (admin)",
+                        items: [
+                            "Veri yapısını, rolleri, sistem kontrollerini ve hata gidermeyi yönetir.",
+                            "Uygulamanın düzenli çalışmasını sağlar."
+                        ]
+                    }
+                ],
+                excuseTitle: "Entschuldigung Nasıl Gönderilir?",
+                excuseIntro: "Devamsızlık kayıtlarının net ve düzenli olması için şu adımları izleyin:",
+                steps: [
+                    "Uygun hesapla giriş yapın (veliler birden fazla çocuk varsa ilgili çocuğu seçer).",
+                    "Menüden Abwesenheiten bölümünü açın (gerekirse Mitteilungen notlarına bakın).",
+                    "Tarih veya aralığı, mazeret nedenini ve gerekli bilgileri girin.",
+                    "Bilgileri kontrol edip kaydın sisteme işlenmesi için gönderin."
+                ],
+                notice: "Önemli: Eski Google Sites düzenindeki gibi öğrencinin kendi adına mazeret girmesi artık geçerli değildir. Sorularınız için sınıf sorumlusu veya admin ile iletişime geçin."
+            }
+        };
+
+        function renderGuide(lang) {
+            const dict = GUIDE_I18N[lang] || GUIDE_I18N.de;
+            document.documentElement.lang = lang;
+            localStorage.setItem("kss_guide_lang", lang);
+
+            document.querySelectorAll(".lang-btn").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.lang === lang);
+            });
+
+            document.getElementById("pageTitle").textContent = dict.pageTitle;
+            document.getElementById("pageSubtitle").textContent = dict.pageSubtitle;
+            document.getElementById("evolutionTitle").textContent = dict.evolutionTitle;
+            document.getElementById("evolutionIntro").textContent = dict.evolutionIntro;
+            document.getElementById("rolesTitle").textContent = dict.rolesTitle;
+            document.getElementById("rolesIntro").textContent = dict.rolesIntro;
+            document.getElementById("excuseTitle").textContent = dict.excuseTitle;
+            document.getElementById("excuseIntro").textContent = dict.excuseIntro;
+            document.getElementById("excuseNotice").textContent = dict.notice;
+
+            document.getElementById("compareGrid").innerHTML = dict.compare.map(box => `
+                <div class="compare-box ${box.highlight ? "highlight" : ""}">
+                    <h3>${box.title}</h3>
+                    <ul>${box.items.map(item => `<li>${item}</li>`).join("")}</ul>
+                </div>
+            `).join("");
+
+            document.getElementById("rolesGrid").innerHTML = dict.roles.map(role => `
+                <div class="role-card">
+                    <span class="role-badge">${role.badge}</span>
+                    <h3>${role.name}</h3>
+                    <ul>${role.items.map(item => `<li>${item}</li>`).join("")}</ul>
+                </div>
+            `).join("");
+
+            document.getElementById("excuseSteps").innerHTML = dict.steps
+                .map(step => `<li>${step}</li>`)
+                .join("");
+        }
+
+        (function initGuidePage() {
+            const favLink = document.querySelector('link[rel="icon"]');
+            if (favLink) {
+                const probe = new Image();
+                probe.onload = () => { favLink.href = "../assets/kss-mini-logo.png"; };
+                probe.onerror = () => { favLink.href = "../kss-mini-logo.png"; };
+                probe.src = "../assets/kss-mini-logo.png";
+            }
+
+            document.querySelectorAll(".brand-logo-img").forEach(img => {
+                img.addEventListener("error", () => {
+                    if (!img.dataset.fb) {
+                        img.dataset.fb = "1";
+                        img.src = "../kss-logo.png";
+                    } else if (img.dataset.fb === "1") {
+                        img.dataset.fb = "2";
+                        img.src = "assets/kss-logo.png";
+                    } else {
+                        img.style.display = "none";
+                    }
+                });
+            });
+
+            document.querySelectorAll(".lang-btn").forEach(btn => {
+                btn.addEventListener("click", () => renderGuide(btn.dataset.lang));
+            });
+
+            const savedLang = (localStorage.getItem("kss_guide_lang") || "de").toLowerCase();
+            renderGuide(GUIDE_I18N[savedLang] ? savedLang : "de");
+        })();
+
+        function toggleSupportMenu() {
+            const sidebar = document.getElementById("supportSidebar");
+            const backdrop = document.getElementById("mobileBackdrop");
+            const icon = document.getElementById("mobileBurgerIcon");
+            if (!sidebar || !backdrop) return;
+
+            const isOpen = sidebar.classList.toggle("mobile-open");
+            backdrop.classList.toggle("open", isOpen);
+            if (icon) icon.textContent = isOpen ? "close" : "menu";
+        }
+
+        function closeSupportMenu() {
+            const sidebar = document.getElementById("supportSidebar");
+            const backdrop = document.getElementById("mobileBackdrop");
+            const icon = document.getElementById("mobileBurgerIcon");
+            if (sidebar) sidebar.classList.remove("mobile-open");
+            if (backdrop) backdrop.classList.remove("open");
+            if (icon) icon.textContent = "menu";
+        }
+    </script>
+</body>
+</html>
