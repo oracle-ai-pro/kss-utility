@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prestige HQ | Mitteilungen NEU</title>
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        #mainNav {
+            width: 260px;
+            flex-shrink: 0;
+        }
+
+        .main-content-wrapper {
+            flex: 1;
+            padding: 2rem 1.25rem;
+            overflow-y: auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        /* --- Header Card --- */
+        .header-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .header-title-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-icon-wrap {
+            position: relative;
+            display: inline-flex;
+        }
+
+        .header-icon {
+            width: 48px;
+            height: 48px;
+            background: #eff6ff;
+            color: #2563eb;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .unread-dot {
+            position: absolute;
+            top: -3px;
+            right: -3px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ef4444;
+            border: 2px solid #ffffff;
+            display: none;
+        }
+
+        .unread-dot.visible {
+            display: block;
+        }
+
+        .header-title-box h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .header-title-box p {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            padding: 0.7rem 0.95rem;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            color: #0f172a;
+            min-width: 190px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .search-input:focus {
+            background: #ffffff;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        /* --- Custom Select Component --- */
+        .custom-select-wrapper {
+            position: relative;
+            user-select: none;
+            min-width: 210px;
+        }
+
+        .custom-select-trigger {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 0.72rem 1rem;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #334155;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .custom-select-trigger:after {
+            content: '▼';
+            font-size: 0.65rem;
+            color: #64748b;
+            transition: transform 0.2s;
+        }
+
+        .custom-select-wrapper.open .custom-select-trigger {
+            background: #ffffff;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .custom-select-wrapper.open .custom-select-trigger:after {
+            transform: rotate(180deg);
+        }
+
+        .custom-options {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s ease;
+            max-height: 240px;
+            overflow-y: auto;
+        }
+
+        .custom-select-wrapper.open .custom-options {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .custom-option {
+            padding: 0.7rem 1rem;
+            font-size: 0.85rem;
+            color: #334155;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .custom-option:hover,
+        .custom-option.selected {
+            background: #eff6ff;
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        .btn-icon-soft {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0.7rem 0.95rem;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #334155;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-icon-soft:hover {
+            background: #f1f5f9;
+        }
+
+        .btn-add-msg {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0.72rem 1rem;
+            border-radius: 12px;
+            border: none;
+            background: #2563eb;
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-add-msg:hover {
+            background: #1d4ed8;
+        }
+
+        /* --- Local Unread Box --- */
+        .local-inbox-card {
+            background: #fffbeb;
+            border: 1.5px solid #fcd34d;
+            border-radius: 18px;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 16px rgba(245, 158, 11, 0.08);
+            display: none;
+        }
+
+        .local-inbox-card.visible {
+            display: block;
+        }
+
+        .local-inbox-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 0.9rem;
+        }
+
+        .local-inbox-title {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: #92400e;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .unread-badge {
+            background: #ef4444;
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        .btn-mark-read {
+            border: 1px solid #f59e0b;
+            background: #ffffff;
+            color: #92400e;
+            border-radius: 10px;
+            padding: 0.45rem 0.8rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-mark-read:hover {
+            background: #fef3c7;
+        }
+
+        .local-msg-item {
+            background: #ffffff;
+            border: 1px solid #fde68a;
+            border-radius: 14px;
+            padding: 0.9rem 1.1rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .local-msg-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .local-msg-item.read {
+            opacity: 0.7;
+            background: #fefce8;
+        }
+
+        .local-msg-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #b45309;
+            margin-bottom: 0.35rem;
+        }
+
+        .local-msg-body {
+            font-size: 0.9rem;
+            color: #1e293b;
+            line-height: 1.5;
+            white-space: pre-line;
+        }
+
+        /* --- Timeline & Messages --- */
+        .date-divider {
+            text-align: center;
+            margin: 2rem 0 1.1rem 0;
+            position: relative;
+        }
+
+        .date-divider:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: #e2e8f0;
+            z-index: 1;
+        }
+
+        .date-badge {
+            position: relative;
+            z-index: 2;
+            background: #e2e8f0;
+            color: #475569;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 20px;
+        }
+
+        .message-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 1.5rem;
+            margin-bottom: 1.1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            display: flex;
+            gap: 16px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .message-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #475569;
+            flex-shrink: 0;
+            font-weight: 700;
+        }
+
+        .avatar-kss {
+            background: #881337;
+            color: #ffffff;
+            font-size: 0.75rem;
+            text-align: center;
+            line-height: 1.1;
+            font-weight: 800;
+        }
+
+        .message-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .message-author {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .message-text {
+            font-size: 0.92rem;
+            line-height: 1.6;
+            color: #334155;
+            white-space: pre-line;
+            word-break: break-word;
+        }
+
+        .message-text a {
+            color: #2563eb;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .message-text a:hover {
+            text-decoration: underline;
+        }
+
+        .empty-state {
+            background: #ffffff;
+            border: 1px dashed #cbd5e1;
+            border-radius: 18px;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        /* --- Modals --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .welcome-card,
+        .compose-card {
+            background: #ffffff;
+            border-radius: 24px;
+            max-width: 460px;
+            width: 100%;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border: 1px solid #e2e8f0;
+        }
+
+        .welcome-card {
+            text-align: center;
+        }
+
+        .welcome-icon-box {
+            width: 64px;
+            height: 64px;
+            background: #dbeafe;
+            color: #2563eb;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.25rem auto;
+            font-size: 32px;
+        }
+
+        .welcome-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 0.75rem;
+        }
+
+        .welcome-desc {
+            font-size: 0.95rem;
+            color: #475569;
+            line-height: 1.5;
+            margin-bottom: 1.75rem;
+        }
+
+        .btn-start {
+            width: 100%;
+            padding: 0.9rem;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        .btn-start:hover {
+            background: #1d4ed8;
+        }
+
+        .scope-switch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 0.9rem;
+        }
+
+        .scope-btn {
+            padding: 0.65rem;
+            border-radius: 12px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: #334155;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .scope-btn.active {
+            border-color: #2563eb;
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .form-group {
+            margin-bottom: 0.9rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #475569;
+            margin-bottom: 0.35rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.65rem 0.85rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            background: #ffffff;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 1.2rem;
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            z-index: 1500;
+            display: none;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 850px) {
+            body {
+                flex-direction: column;
+            }
+            #mainNav {
+                width: 100%;
+            }
+            .main-content-wrapper {
+                padding: 1rem;
+            }
+            .header-card {
+                padding: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Боковое меню из nav.js -->
+    <div id="mainNav"></div>
+
+    <!-- Modal: Welcome Announcement -->
+    <div class="modal-overlay" id="welcomeModal">
+        <div class="welcome-card">
+            <div class="welcome-icon-box">
+                <span class="material-symbols-outlined">mark_chat_unread</span>
+            </div>
+            <div class="welcome-title">Mitteilungen NEU</div>
+            <p class="welcome-desc">Neue Mitteilungen ist besser für Lesen und Schreiben — mit Filter nach Autor, Suche, For All / to one Teacher und Live-Updates.</p>
+            <button class="btn-start" onclick="closeWelcomeModal()">Verstanden &amp; Öffnen</button>
+        </div>
+    </div>
+
+    <!-- Modal: Новая запись (für Lehrer, Admin & Eltern) -->
+    <div class="modal-overlay" id="composeModal">
+        <div class="compose-card">
+            <h2 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 1rem;">Neue Mitteilung schreiben</h2>
+            <form id="composeForm">
+                <div class="scope-switch" id="scopeSwitch">
+                    <button type="button" class="scope-btn active" data-scope="all" id="scopeAllBtn">For All</button>
+                    <button type="button" class="scope-btn" data-scope="teacher" id="scopeTeacherBtn">to one Teacher</button>
+                </div>
+
+                <div class="form-group" id="targetTeacherGroup" style="display: none;">
+                    <label for="targetTeacherSelect">Lehrer*in auswählen</label>
+                    <select id="targetTeacherSelect">
+                        <option value="Wissenschälfter">Wi · Wissenschälfter</option>
+                        <option value="Elite">Elite</option>
+                        <option value="Blüme">Blüme</option>
+                        <option value="Onsk">Onsk</option>
+                        <option value="Auto">Auto</option>
+                        <option value="Direktor">Direktor</option>
+                        <option value="Österreich">Österreich</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="composeAuthor">Autor</label>
+                    <input type="text" id="composeAuthor" required>
+                </div>
+                <div class="form-group">
+                    <label for="composeText">Nachricht</label>
+                    <textarea id="composeText" rows="4" required placeholder="z. B. Entschuldigung, können Sie die Hausafgaben schicken?"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-icon-soft" onclick="closeComposeModal()">Abbrechen</button>
+                    <button type="submit" class="btn-add-msg" id="composeSubmitBtn">Veröffentlichen</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-msg" id="toastMsg"></div>
+
+    <div class="main-content-wrapper">
+        <div class="main-container">
+
+            <!-- Header Card -->
+            <div class="header-card">
+                <div class="header-title-box">
+                    <div class="header-icon-wrap">
+                        <div class="header-icon">
+                            <span class="material-symbols-outlined">campaign</span>
+                        </div>
+                        <span class="unread-dot" id="headerUnreadDot" title="Ungelesene lokale Mitteilungen"></span>
+                    </div>
+                    <div>
+                        <h1>Mitteilungen NEU</h1>
+                        <p>Aktuelle Ankündigungen &amp; lokale Nachrichten</p>
+                    </div>
+                </div>
+
+                <div class="header-controls">
+                    <input
+                        type="search"
+                        id="searchInput"
+                        class="search-input"
+                        placeholder="Nachricht suchen..."
+                        oninput="applyFilters()"
+                    >
+
+                    <!-- Custom Filter Select -->
+                    <div class="custom-select-wrapper" id="authorFilter">
+                        <div class="custom-select-trigger" data-value="ALL">Alle Autoren</div>
+                        <div class="custom-options" id="authorOptionsList"></div>
+                    </div>
+
+                    <button type="button" class="btn-icon-soft" onclick="openWelcomeModal()" title="Info anzeigen">
+                        <span class="material-symbols-outlined" style="font-size: 18px;">info</span>
+                    </button>
+
+                    <button type="button" class="btn-add-msg" id="openComposeBtn" style="display: none;" onclick="openComposeModal()">
+                        <span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+                        <span>Neu</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lokale Ungelesene Mitteilungen -->
+            <div class="local-inbox-card" id="localInboxCard">
+                <div class="local-inbox-header">
+                    <div class="local-inbox-title">
+                        <span class="material-symbols-outlined" style="color:#d97706;">mail</span>
+                        <span>Lokale Ungelesene Mitteilungen</span>
+                        <span class="unread-badge" id="localUnreadBadge">0</span>
+                    </div>
+                    <button type="button" class="btn-mark-read" id="markAllLocalReadBtn">Alle als gelesen markieren</button>
+                </div>
+                <div id="localInboxList"></div>
+            </div>
+
+            <!-- Feed List Container -->
+            <div id="messagesFeed"></div>
+
+        </div>
+    </div>
+
+    <script src="nav.js" defer></script>
+    <script>
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwBXIK3UisJjjHo1Ak3n4QuctQ9tzyx-b_gQ5uRcpbI-Ae3yMmqSb2QQ5Kxb9DOTuvt/exec";
+        const WELCOME_SEEN_KEY = "mitteilungenNeuWelcomeSeen";
+        const LOCAL_MESSAGES_KEY = "mitteilungenLocalInbox7d";
+
+        const isLoggedIn = sessionStorage.getItem("isLoggedIn");
+        const userRole = (sessionStorage.getItem("userRole") || "schueler").toLowerCase();
+        const userName = sessionStorage.getItem("userName") || "Benutzer";
+        const canWritePublic = (userRole === "admin" || userRole === "lehrer");
+        const canWriteLocalOnly = (userRole === "eltern");
+
+        if (!isLoggedIn || isLoggedIn !== "true") {
+            window.location.href = "login.html";
+        }
+
+        function showToast(text) {
+            const el = document.getElementById("toastMsg");
+            el.textContent = text;
+            el.style.display = "block";
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => { el.style.display = "none"; }, 2800);
+        }
+
+        const initialMessagesData = [
+            {
+                id: 1,
+                date: "01 Oktober 2026",
+                author: "Frau Österreich & Herr Ereigman (verantwortlich von KSS)",
+                isKSS: true,
+                text: "Hallo, Bitte achtung, ab jetzt werdet Aktualisiert der Admin Panel für Alle Lehrer.\nWir machen eine Lehrer Besprechung für Erklärung!"
+            },
+            {
+                id: 2,
+                date: "14 September 2026",
+                author: "Herr Elite",
+                isKSS: false,
+                text: "Kennt ihr noch ihre 1 Klasse? 2,4, 5? Und jetzt ihr seit in 7 klasse\nWir ändern komplett Stundenplane Zeit und ihr kommt aber heute trotzdem um 8:00, dann werden Wir besprechen Stundenplan.\nHerzlich Willkommen in 2026/27 schuljahr"
+            },
+            {
+                id: 3,
+                date: "29 Juli 2026",
+                author: "Herr Direktor",
+                isKSS: false,
+                text: "Wir haben geschafft dieses Schuljahr! Diese Schuljahr war sehr stark, lustig und sehr gut. In dieses Schuljahr haben wir vieles gemacht, wie Unterrichten, Spiele, Besprechungen und vieles Anderes. Ich wollte noch teilen, was kommt in der Schuljahr 2026/27.\n\n1. Wir Ändern KSS Utility, jetzt ihr könntet telefonieren zu ihren Freunden und schreiben in KSS Utility.\n2. In neuen Schuljahr wir bekommen neue 5 Klässler und neue 1 Klässler .\n3. Am ende 2026/27 wir verabschieden alle 10 Klässler\n\nDanke, wir sehen uns in 2026/27 Jahr"
+            },
+            {
+                id: 4,
+                date: "12 Juni 2026",
+                author: "Herr Auto",
+                isKSS: false,
+                text: "Hallo! Ab nächste Woche, wenn werdet warm gewesen, dann wir erlauben euch machen Hitze-Frei. Ihr wisst, dass am Mittag wirdst am wärmsten als Morgens oder Abends. Des wegen, wenn werdet so warm gewesen. Dann alle Schüler gehen um 12:15 nach Hause. Ohne Lernzeit usw.\n\nLiebe Grüßen, Auto"
+            },
+            {
+                id: 5,
+                date: "2 Februar 2026",
+                author: "Herr Auto",
+                isKSS: false,
+                text: "Hallo liebe Eltern und Kinder aus 6d klasse und 6a!\nAb Heute jeder Montags Lernzeit ist auch eine Gruppenlernzeit\nIn die letzte Konferenz mit dem Herr Elite, haben wir eine kleine Veränderung gemacht, und diese kleine Änderung heißt Montags Gruppenlernzeit. Das bedeutet, das ihr habt jetzt sogar zwei Gruppenlernzeiten mit dem 6a. Ihr habt trotzdem keinen Gruppenlernzeit mit 6b bzw. 6c.\nFür 6a: Folgendes: der Herr Elite macht am Montag die Lernzeit nicht mehr!\nHeute am 02.02.2026 wir treffen in 28 Raum"
+            },
+            {
+                id: 6,
+                date: "11 Dezember 2025",
+                author: "Herr Direktor",
+                isKSS: false,
+                text: "Bei allem Heute fehlt die Silentium und Föder,\n\nMorgen um 12:15 ganze Schule hat aus, keine mehr stunden.\n\nDer Bus in richtung Lahr West, um 12:24 kommt 8 Büse\n1 Bus um 12:24\n2 Bus um 12:26\n3 Bus um 12:28\n4 Bus um 12:30\n5 Bus um 12:32\n6 Bus um 12:34\n7 Bus um 12:36\n8 Bus um 12:38\n\nDer Bus in richtung Schweighausen Schule, um 12:20 kommt 6 Büse\n\n1 Bus um 12:20\n2 Bus um 12:22\n3 Bus um 12:24\n4 Bus um 12:26\n106 Schuttertal um 12:28\n6 Bus um 12:30"
+            },
+            {
+                id: 7,
+                date: "11 Dezember 2025",
+                author: "Herr Elite",
+                isKSS: false,
+                text: "Die Wichteln wir machen morgen am 4 stunde\n\nIhr könnt finden hier euern wichtelnperson <a href='https://keep.google.com/#NOTE/15l3nLuL9ijk1uOcHoCfJhfkoWdvJorpu1b2AlQoDUf0W4drdXscYTfmLmtQezfHljcn4' target='_blank' rel='noopener noreferrer'>https://keep.google.com/#NOTE/15l3nLuL9ijk1uOcHoCfJhfkoWdvJorpu1b2AlQoDUf0W4drdXscYTfmLmtQezfHljcn4</a>"
+            },
+            {
+                id: 8,
+                date: "19 November 2025",
+                author: "Herr Elite",
+                isKSS: false,
+                text: "Am Freitag ihr habt keine Russisch. Frau Knobloch hat Arzttermin. Wir haben keine Vertretungslehrer-in gefunden. Des wegen im Klassenstunde wir machen austeilung für Freitag."
+            },
+            {
+                id: 9,
+                date: "19 November 2025",
+                author: "Herr Direktor",
+                isKSS: false,
+                text: "Ab nächste Woche, ist ein neue stundenplan für die klassen 6"
+            },
+            {
+                id: 10,
+                date: "19 November 2025",
+                author: "Herr Elite",
+                isKSS: false,
+                text: "Heute (Mittwoch 19.11) neuen sitzordnung fängt an"
+            },
+            {
+                id: 11,
+                date: "13 November 2025",
+                author: "Herr Direktor",
+                isKSS: false,
+                text: "Hallo Liebe Eltern und Kinder! Wir machen am Montag 17.11.2025 einen Termin mit dem Fotograf! Wir treffen uns in den Klassenzimmer um 7:45, danach wir gehen zur Premie Termin Katharinenmarkt von 8:00 bis 10:00, und dann, wir gehen zurück zur der Schulhof, da ist die 2-te termin mit Fotograf. Wir kommen mit er in eine Studio von 10:15 bis 13:00 für allem Kinder.\nDanach HT kinder können gehen nach hause, und GT kinder bleibt in Lernzeit. An diesen termine bitte nicht verpassen, weil die ist wichtig ist für ganze Schule!\n• Die Bus kinder kommt raus in ganz normale Haltestelle \"Seelbach Rathaus / Engel für 106 und für SL \"Seelbach KSS Schule\n• Alle treffen sich in den Klassenzimmer um 7:45 (Nicht Verpassen!)\n• Wir allem gehen unter zur Sporthalle, Da Gibts die Probe für Katharinamarkt\n• Die probe geht von 8:00 bis 10:00, Da üben wir die Rollen\n• Nach dem Probe, alle Gehen zur Fotograf, er selber kommt im 10:10 und alle Schule Fotografiert sich noch mal!\n• Wenn Euern Gruppe ist Fertig, dann die HT kinder kommt nach hause, und GT kinder haben sehr Viel Mittagspause, die Können sitzen in die Händy, aber bis 13:00 danach ist die LZ\n• Der Bus kommt in die Haltestelle \"Seelbach Rathaus/Engel\" um 10:32/11:30/11:59/12:10/13:00 und 12:15 kommt auf SL stelle\n\nLiebe grüße Herr Direktor"
+            }
+        ];
+
+        let messagesData = [...initialMessagesData];
+        let selectedAuthor = "ALL";
+        let selectedScope = canWritePublic ? "all" : "teacher";
+
+        function loadLocalMessages() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(LOCAL_MESSAGES_KEY) || "[]");
+                return Array.isArray(raw) ? raw : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function saveLocalMessages(list) {
+            localStorage.setItem(LOCAL_MESSAGES_KEY, JSON.stringify(list.slice(0, 200)));
+        }
+
+        // Matches "Wissenschälfter" and short aliases like "Wi"
+        function isMessageForCurrentUser(msg) {
+            const target = String(msg.targetTeacher || "").trim().toLowerCase();
+            const sender = String(msg.author || "").trim().toLowerCase();
+            const me = String(userName || "").trim().toLowerCase();
+            if (!me) return false;
+
+            const isTargetMatch = target === me ||
+                target.includes(me) ||
+                me.includes(target) ||
+                (target === "wi" && me.includes("wissensch")) ||
+                (me.includes("wissensch") && target.startsWith("wi"));
+
+            return isTargetMatch || sender === me;
+        }
+
+        function syncNavUnreadDot(hasUnread) {
+            const dot = document.getElementById("headerUnreadDot");
+            if (dot) dot.classList.toggle("visible", hasUnread);
+
+            // Also place a dot over nav links pointing to mitteilungen if present
+            document.querySelectorAll('a[href*="mitteilungen"]').forEach(link => {
+                link.style.position = "relative";
+                let navDot = link.querySelector(".nav-mitteilungen-dot");
+                if (hasUnread) {
+                    if (!navDot) {
+                        navDot = document.createElement("span");
+                        navDot.className = "nav-mitteilungen-dot";
+                        navDot.style.cssText = "position:absolute;top:6px;right:8px;width:9px;height:9px;border-radius:50%;background:#ef4444;";
+                        link.appendChild(navDot);
+                    }
+                } else if (navDot) {
+                    navDot.remove();
+                }
+            });
+        }
+
+        function renderLocalInbox() {
+            const card = document.getElementById("localInboxCard");
+            const listEl = document.getElementById("localInboxList");
+            const badgeEl = document.getElementById("localUnreadBadge");
+
+            const allLocal = loadLocalMessages();
+            const myMessages = allLocal.filter(isMessageForCurrentUser);
+            const unreadCount = myMessages.filter(m => !m.read).length;
+
+            syncNavUnreadDot(unreadCount > 0);
+
+            if (!myMessages.length) {
+                card.classList.remove("visible");
+                return;
+            }
+
+            card.classList.add("visible");
+            badgeEl.textContent = String(unreadCount);
+
+            listEl.innerHTML = myMessages.map(m => `
+                <div class="local-msg-item ${m.read ? "read" : ""}">
+                    <div class="local-msg-meta">
+                        <span>Von: ${m.author} → An: ${m.targetTeacher} (${m.senderRole || "lokal"})</span>
+                        <span>${m.date || ""}</span>
+                    </div>
+                    <div class="local-msg-body">${m.text}</div>
+                </div>
+            `).join("");
+        }
+
+        document.getElementById("markAllLocalReadBtn").addEventListener("click", () => {
+            const allLocal = loadLocalMessages().map(m =>
+                isMessageForCurrentUser(m) ? { ...m, read: true } : m
+            );
+            saveLocalMessages(allLocal);
+            renderLocalInbox();
+            showToast("Lokale Mitteilungen als gelesen markiert.");
+        });
+
+        function buildAuthorOptions() {
+            const optionsContainer = document.getElementById("authorOptionsList");
+            const uniqueAuthors = Array.from(new Set(messagesData.map(m => m.author).filter(Boolean)));
+
+            let html = `<div class="custom-option ${selectedAuthor === 'ALL' ? 'selected' : ''}" data-value="ALL">Alle Autoren</div>`;
+            uniqueAuthors.forEach(author => {
+                const isSel = selectedAuthor === author ? 'selected' : '';
+                html += `<div class="custom-option ${isSel}" data-value="${author.replace(/"/g, '&quot;')}">${author}</div>`;
+            });
+
+            optionsContainer.innerHTML = html;
+
+            const wrapper = document.getElementById("authorFilter");
+            const trigger = wrapper.querySelector(".custom-select-trigger");
+            const options = optionsContainer.querySelectorAll(".custom-option");
+
+            options.forEach(opt => {
+                opt.onclick = (e) => {
+                    e.stopPropagation();
+                    const val = opt.getAttribute("data-value");
+                    selectedAuthor = val;
+                    trigger.textContent = opt.textContent;
+                    trigger.setAttribute("data-value", val);
+                    options.forEach(o => o.classList.remove("selected"));
+                    opt.classList.add("selected");
+                    wrapper.classList.remove("open");
+                    applyFilters();
+                };
+            });
+        }
+
+        function applyFilters() {
+            const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+            const filtered = messagesData.filter(m => {
+                const matchesAuthor = selectedAuthor === "ALL" || m.author === selectedAuthor;
+                const matchesSearch = !query ||
+                    (m.author && m.author.toLowerCase().includes(query)) ||
+                    (m.text && m.text.toLowerCase().includes(query)) ||
+                    (m.date && m.date.toLowerCase().includes(query));
+                return matchesAuthor && matchesSearch;
+            });
+            renderMessages(filtered);
+        }
+
+        function renderMessages(list = messagesData) {
+            const container = document.getElementById("messagesFeed");
+            container.innerHTML = "";
+
+            if (!list.length) {
+                container.innerHTML = `<div class="empty-state">Keine passenden Mitteilungen gefunden.</div>`;
+                return;
+            }
+
+            let currentDateGroup = "";
+
+            list.forEach(msg => {
+                if (msg.date !== currentDateGroup) {
+                    currentDateGroup = msg.date;
+                    const divider = document.createElement("div");
+                    divider.className = "date-divider";
+                    divider.innerHTML = `<span class="date-badge">${msg.date}</span>`;
+                    container.appendChild(divider);
+                }
+
+                const card = document.createElement("div");
+                card.className = "message-card";
+
+                const avatarHtml = msg.isKSS
+                    ? `<div class="avatar avatar-kss">S<br>K S</div>`
+                    : `<div class="avatar"><span class="material-symbols-outlined">person</span></div>`;
+
+                card.innerHTML = `
+                    ${avatarHtml}
+                    <div class="message-content">
+                        <div class="message-author">${msg.author}</div>
+                        <div class="message-text">${msg.text}</div>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        async function loadRemoteMessages() {
+            if (!GOOGLE_SCRIPT_URL) return;
+            try {
+                const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=getWochennachrichten`);
+                const json = await res.json();
+                if (json.status === "success" && Array.isArray(json.data) && json.data.length > 0) {
+                    const remoteMapped = json.data.map((item, idx) => ({
+                        id: `remote-${idx}-${item.datum || ''}`,
+                        date: item.datum || "Aktuell",
+                        author: item.autor || "Schule",
+                        isKSS: String(item.autor || "").toLowerCase().includes("kss"),
+                        text: item.titel ? `${item.titel}\n\n${item.text || ""}` : (item.text || "")
+                    }));
+                    messagesData = [...remoteMapped, ...initialMessagesData];
+                    buildAuthorOptions();
+                    applyFilters();
+                }
+            } catch (err) {
+                console.error("Remote messages load error:", err);
+            }
+        }
+
+        function setupCustomSelect() {
+            const wrapper = document.getElementById("authorFilter");
+            const trigger = wrapper.querySelector(".custom-select-trigger");
+
+            trigger.onclick = (e) => {
+                e.stopPropagation();
+                wrapper.classList.toggle("open");
+            };
+
+            document.addEventListener("click", () => wrapper.classList.remove("open"));
+        }
+
+        function openWelcomeModal() {
+            document.getElementById("welcomeModal").classList.add("open");
+        }
+
+        function closeWelcomeModal() {
+            localStorage.setItem(WELCOME_SEEN_KEY, "true");
+            document.getElementById("welcomeModal").classList.remove("open");
+        }
+
+        function syncComposeScopeUI() {
+            const scopeAllBtn = document.getElementById("scopeAllBtn");
+            const scopeTeacherBtn = document.getElementById("scopeTeacherBtn");
+            const targetGroup = document.getElementById("targetTeacherGroup");
+            const submitBtn = document.getElementById("composeSubmitBtn");
+
+            if (canWriteLocalOnly) {
+                selectedScope = "teacher";
+                scopeAllBtn.style.display = "none";
+                scopeTeacherBtn.classList.add("active");
+                targetGroup.style.display = "block";
+                submitBtn.textContent = "Lokal senden";
+            } else {
+                scopeAllBtn.style.display = "block";
+                scopeAllBtn.classList.toggle("active", selectedScope === "all");
+                scopeTeacherBtn.classList.toggle("active", selectedScope === "teacher");
+                targetGroup.style.display = (selectedScope === "teacher") ? "block" : "none";
+                submitBtn.textContent = (selectedScope === "teacher") ? "Lokal senden" : "Veröffentlichen";
+            }
+        }
+
+        document.getElementById("scopeAllBtn").addEventListener("click", () => {
+            if (!canWritePublic) return;
+            selectedScope = "all";
+            syncComposeScopeUI();
+        });
+
+        document.getElementById("scopeTeacherBtn").addEventListener("click", () => {
+            selectedScope = "teacher";
+            syncComposeScopeUI();
+        });
+
+        function openComposeModal() {
+            document.getElementById("composeAuthor").value = userName;
+            selectedScope = canWritePublic ? "all" : "teacher";
+            syncComposeScopeUI();
+            document.getElementById("composeModal").classList.add("open");
+        }
+
+        function closeComposeModal() {
+            document.getElementById("composeModal").classList.remove("open");
+        }
+
+        document.getElementById("composeForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+            const author = document.getElementById("composeAuthor").value.trim();
+            const text = document.getElementById("composeText").value.trim();
+            if (!author || !text) return;
+
+            const todayStr = new Date().toLocaleDateString("de-DE", {
+                day: "2-digit",
+                month: "long",
+                year: "numeric"
+            });
+
+            if (selectedScope === "teacher" || canWriteLocalOnly) {
+                const targetTeacher = document.getElementById("targetTeacherSelect").value;
+                const localList = loadLocalMessages();
+                localList.unshift({
+                    id: `local-${Date.now()}`,
+                    date: todayStr,
+                    author,
+                    targetTeacher,
+                    senderRole: userRole,
+                    text,
+                    read: false
+                });
+                saveLocalMessages(localList);
+                renderLocalInbox();
+                closeComposeModal();
+                document.getElementById("composeText").value = "";
+                showToast(`Lokale Mitteilung an ${targetTeacher} gesendet!`);
+                return;
+            }
+
+            messagesData.unshift({
+                id: Date.now(),
+                date: todayStr,
+                author,
+                isKSS: author.toLowerCase().includes("kss"),
+                text
+            });
+
+            buildAuthorOptions();
+            applyFilters();
+            closeComposeModal();
+            document.getElementById("composeText").value = "";
+            showToast("Mitteilung für alle veröffentlicht!");
+
+            if (GOOGLE_SCRIPT_URL) {
+                try {
+                    await fetch(GOOGLE_SCRIPT_URL, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            action: "addWochennachricht",
+                            autor: author,
+                            titel: "Mitteilung",
+                            text,
+                            userRole
+                        })
+                    });
+                } catch (err) {
+                    console.error("Failed to sync message:", err);
+                }
+            }
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            if (canWritePublic || canWriteLocalOnly) {
+                document.getElementById("openComposeBtn").style.display = "inline-flex";
+            }
+
+            if (localStorage.getItem(WELCOME_SEEN_KEY) !== "true") {
+                openWelcomeModal();
+            }
+
+            setupCustomSelect();
+            buildAuthorOptions();
+            renderMessages();
+            renderLocalInbox();
+            loadRemoteMessages();
+        });
+    </script>
+</body>
+</html>

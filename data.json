@@ -1,0 +1,452 @@
+{
+  "schueler": [
+    {
+      "username": "froschbaraschka@kss.com",
+      "password": "tCw6AF42",
+      "role": "schueler",
+      "name": "Baraschka Frosch",
+      "klasse": "7d"
+    },
+    {
+      "username": "kollonenbaraschka@kss.com",
+      "password": "2FmXa2ML",
+      "role": "schueler",
+      "name": "Baraschka Kollonen",
+      "klasse": "7d"
+    },
+    {
+      "username": "coolkidblackwut@kss.com",
+      "password": "rNI4ElzV",
+      "role": "schueler",
+      "name": "Blackwut Cool Kid",
+      "klasse": "7d"
+    },
+    {
+      "username": "jdrons@kss.com",
+      "password": "FFW28VnO",
+      "role": "schueler",
+      "name": "Drons J",
+      "klasse": "7d"
+    },
+    {
+      "username": "ndrons@kss.com",
+      "password": "fgXH5g0i",
+      "role": "schueler",
+      "name": "Drons N",
+      "klasse": "7d"
+    },
+    {
+      "username": "funbotnosochkovna@kss.com",
+      "password": "LWw9Aqmn",
+      "role": "schueler",
+      "name": "Nosochkovna Fun Bot",
+      "klasse": "7d"
+    },
+    {
+      "username": "jevinnosochkovna@kss.com",
+      "password": "P711ME0d",
+      "role": "schueler",
+      "name": "Nosochkovna Jevin",
+      "klasse": "7d"
+    },
+    {
+      "username": "schwarznosochkovna@kss.com",
+      "password": "mqnv44zF",
+      "role": "schueler",
+      "name": "Nosochkovna Schwarz",
+      "klasse": "7d"
+    },
+    {
+      "username": "gubpapier@kss.com",
+      "password": "08OxUszt",
+      "role": "schueler",
+      "name": "Papier Gub",
+      "klasse": "7d"
+    },
+    {
+      "username": "isysiapickachu@kss.com",
+      "password": "I3ByU0IK",
+      "role": "schueler",
+      "name": "Pickachu Isysia",
+      "klasse": "7d"
+    },
+    {
+      "username": "evart@kss.com",
+      "password": "I7BTzKVT",
+      "role": "schueler",
+      "name": "RT Eva",
+      "klasse": "7d"
+    },
+    {
+      "username": "oliverschipaschupa@kss.com",
+      "password": "KNv9xNDo",
+      "role": "schueler",
+      "name": "Schipa Schupa Oliver",
+      "klasse": "7d"
+    },
+    {
+      "username": "schuschundrigschuschundrowna@kss.com",
+      "password": "SDOdqod1",
+      "role": "schueler",
+      "name": "Schuschundrowna Schuschundrig",
+      "klasse": "7d"
+    },
+    {
+      "username": "veeseeldess@kss.com",
+      "password": "S18UeuiG",
+      "role": "schueler",
+      "name": "Seeldess Vee",
+      "klasse": "7d"
+    },
+    {
+      "username": "bieneshopa@kss.com",
+      "password": "IKz6z24R",
+      "role": "schueler",
+      "name": "Shopa Biene",
+      "klasse": "7d"
+    },
+    {
+      "username": "istreybietelshopa@kss.com",
+      "password": "UxoBL499",
+      "role": "schueler",
+      "name": "Shopa Istreybietel",
+      "klasse": "7d"
+    },
+    {
+      "username": "tunnersprunki@kss.com",
+      "password": "QN3Cdl9i",
+      "role": "schueler",
+      "name": "Sprunki Tunner",
+      "klasse": "7d"
+    },
+    {
+      "username": "orenszzs@kss.com",
+      "password": "dQg7P5WK",
+      "role": "schueler",
+      "name": "Szzs Oren",
+      "klasse": "7d"
+    },
+    {
+      "username": "tankmanusch@kss.com",
+      "password": "zK6X5wjF",
+      "role": "schueler",
+      "name": "Usch Tankman",
+      "klasse": "7d"
+    },
+    {
+      "username": "stevex@kss.com",
+      "password": "bRBFOf8Y",
+      "role": "schueler",
+      "name": "X Steve",
+      "klasse": "7d"
+    },
+    {
+      "username": "owaxzina@kss.com",
+      "password": "h33yzERz",
+      "role": "schueler",
+      "name": "Zina Owax",
+      "klasse": "7d"
+    }
+  ],
+  "lehrer": [
+    {
+      "username": "botanscha@kss.com",
+      "password": "pKuEh6toDm",
+      "role": "lehrer",
+      "name": "Botanscha",
+      "faecher": ["Physik", "Chemie"]
+    },
+    {
+      "username": "elite@kss.com",
+      "password": "51hOHdDXBQ",
+      "role": "lehrer",
+      "name": "Elite",
+      "faecher": ["Mathematik", "Silentium Lernzeit Donnerstag", "Biologie", "Klassenstunde"]
+    },
+    {
+      "username": "onsk@kss.com",
+      "password": "I46LjKFbK3",
+      "role": "lehrer",
+      "name": "Onsk",
+      "faecher": ["WBS"]
+    },
+    {
+      "username": "auto@kss.com",
+      "password": "DTRe05PvKK",
+      "role": "lehrer",
+      "name": "Auto",
+      "faecher": ["Lernzeit Montag"]
+    },
+    {
+      "username": "kosmo@kss.com",
+      "password": "eQh7U3Cxlw",
+      "role": "lehrer",
+      "name": "kosmo",
+      "faecher": ["Kosmostunde"]
+    },
+    {
+      "username": "knobloch@kss.com",
+      "password": "G7SRz2tsLS",
+      "role": "lehrer",
+      "name": "Knobloch",
+      "faecher": ["Russisch"]
+    },
+    {
+      "username": "astro@kss.com",
+      "password": "Qp0EvC3wbf",
+      "role": "lehrer",
+      "name": "Astro",
+      "faecher": ["Technik"]
+    },
+    {
+      "username": "hruie@kss.com",
+      "password": "qcbdxUK3ar",
+      "role": "lehrer",
+      "name": "Hruie",
+      "faecher": ["AES"]
+    },
+    {
+      "username": "rakete@kss.com",
+      "password": "Y7RE68h3fp",
+      "role": "lehrer",
+      "name": "Rakete",
+      "faecher": ["Lernzeit Dienstag", "Sport für Junge"]
+    },
+    {
+      "username": "doleschal@kss.com",
+      "password": "WiLQjJ2kY2",
+      "role": "lehrer",
+      "name": "Doleschal",
+      "faecher": ["Religion"]
+    },
+    {
+      "username": "JankaSchularbeiter@kss.com",
+      "password": "DFbqHDg8FH",
+      "role": "lehrer",
+      "name": "JankaST",
+      "faecher": ["Ethik"]
+    },
+    {
+      "username": "direktor@kss.com",
+      "password": "i2a4sfuE4E70j",
+      "role": "lehrer",
+      "name": "Direktor",
+      "faecher": ["Chef der Schule", "Geografie"]
+    },
+    {
+      "username": "doerimaenen@kss.com",
+      "password": "jOskf06lCt",
+      "role": "lehrer",
+      "name": "Dörimänen",
+      "faecher": ["GK"]
+    },
+    {
+      "username": "wissenschaelfter@kss.com",
+      "password": "XcXBcG2P4Y",
+      "role": "lehrer",
+      "name": "Wissenschälfter",
+      "faecher": ["Deutsch"]
+    },
+    {
+      "username": "oestereich@kss.com",
+      "password": "wFxkk39TvQc",
+      "role": "lehrer",
+      "name": "Österreich",
+      "faecher": ["Lernzeit Mittwoch", "Informatik"]
+    },
+    {
+      "username": "kugel@kss.com",
+      "password": "T6BLNVLh1o",
+      "role": "lehrer",
+      "name": "Kugel",
+      "faecher": ["Sport für Mädchen"]
+    },
+    {
+      "username": "weiss@kss.com",
+      "password": "o12N3aFXOo",
+      "role": "lehrer",
+      "name": "Weiß",
+      "faecher": ["Bausteine", "Bausteine Fitness"]
+    },
+    {
+      "username": "muha@kss.com",
+      "password": "B7TAriZk7V",
+      "role": "lehrer",
+      "name": "Muha",
+      "faecher": ["Musik"]
+    },
+    {
+      "username": "punponchik@kss.com",
+      "password": "w2hycdkUZ8",
+      "role": "lehrer",
+      "name": "Punponchik",
+      "faecher": ["Geschichte"]
+    },
+    {
+      "username": "sliver@kss.com",
+      "password": "wCtTJaR8muA",
+      "role": "lehrer",
+      "name": "Sliver",
+      "faecher": ["Silentium"]
+    }
+  ],
+  "eltern": [
+    {
+      "username": "hripbaraschka@kss.at",
+      "password": "byWSFA0nBO",
+      "role": "eltern",
+      "name": "Baraschka Hrip",
+      "kindName": "Baraschka Frosch"
+    },
+    {
+      "username": "froschbaraschka@kss.at",
+      "password": "QvUnj9WIsd",
+      "role": "eltern",
+      "name": "Baraschka Frosch",
+      "kindName": "Baraschka Kollonen",
+      "secondKindName": "Shopa Istreybietel"
+    },
+    {
+      "username": "c00lkidd007n7@kss.at",
+      "password": "fD0Gr90q1a",
+      "role": "eltern",
+      "name": "Blackwut 007n7",
+      "kindName": "Blackwut Coolkid"
+    },
+    {
+      "username": "mdrons@kss.at",
+      "password": "plC6rlmQzo",
+      "role": "eltern",
+      "name": "Drons M",
+      "kindName": "Drons J",
+      "secondKindName": "Drons N"
+    },
+    {
+      "username": "jevinnosochkovna@kss.at",
+      "password": "plC6rlmQzo",
+      "role": "eltern",
+      "name": "Nosochkovna Jevin",
+      "kindName": "Nosochkovna Fun Bot"
+    },
+    {
+      "username": "annanosochkovna@kss.at",
+      "password": "UBC6Rcnsua",
+      "role": "eltern",
+      "name": "Nosochkovna Anna",
+      "kindName": "Nosochkovna Jevin"
+    },
+    {
+      "username": "whitemister@kss.at",
+      "password": "vFdhXoF5B6",
+      "role": "eltern",
+      "name": "Mr. White",
+      "kindName": "Pelmeni (Nosochkovna) Schwarz"
+    },
+    {
+      "username": "terripapier@kss.at",
+      "password": "7sTMmZuXiR",
+      "role": "eltern",
+      "name": "Papier Terri",
+      "kindName": "Papier Gub"
+    },
+    {
+      "username": "freddypickachu@kss.at",
+      "password": "klOAQi81Dg",
+      "role": "eltern",
+      "name": "Pickachu Freddy",
+      "kindName": "Pickachu Isysia"
+    },
+    {
+      "username": "evart@kss.at",
+      "password": "UXQ48qLYFk",
+      "role": "eltern",
+      "name": "RT",
+      "kindName": "RT Eva"
+    },
+    {
+      "username": "lisaschupa@kss.at",
+      "password": "Sae3aTyZc4",
+      "role": "eltern",
+      "name": "Schupa Lisa",
+      "kindName": "Schipa Schupa Oliver"
+    },
+    {
+      "username": "sosiskahhru@kss.at",
+      "password": "BrjPs6v4Fa",
+      "role": "eltern",
+      "name": "Hru Sosiska",
+      "kindName": "Schuschundrowna Schuschundrig"
+    },
+    {
+      "username": "veeseeldess@kss.at",
+      "password": "IUhcjUsb20",
+      "role": "eltern",
+      "name": "Seeldess",
+      "kindName": "Seeldess Vee"
+    },
+    {
+      "username": "anastasiashopa@kss.at",
+      "password": "2gfq8F2xmt",
+      "role": "eltern",
+      "name": "Shopa Anastasia",
+      "kindName": "Shopa Biene"
+    },
+    {
+      "username": "bieneshopa@kss.at",
+      "password": "O06Nrqjz3c",
+      "role": "eltern",
+      "name": "Shopa Biene",
+      "kindName": "Shopa Istreybietel",
+      "secondKindName": "Baraschka Kollonen"
+    },
+    {
+      "username": "rhythmsprunki@kss.at",
+      "password": "Hc7EM24ejQ",
+      "role": "eltern",
+      "name": "Sprunki Rhythm",
+      "kindName": "Sprunki Tunner"
+    },
+    {
+      "username": "zaraszzs@kss.at",
+      "password": "A7tYofzzJ1",
+      "role": "eltern",
+      "name": "Szzs Zara",
+      "kindName": "Szzs Oren"
+    },
+    {
+      "username": "hildausch@kss.at",
+      "password": "b1X40O4xJw",
+      "role": "eltern",
+      "name": "Usch Hilda",
+      "kindName": "Usch Tankman"
+    },
+    {
+      "username": "alexx@kss.at",
+      "password": "vplMh4y4AB",
+      "role": "eltern",
+      "name": "X Alex",
+      "kindName": "X Steve"
+    },
+    {
+      "username": "mirazina@kss.at",
+      "password": "v5L7EFBb1L",
+      "role": "eltern",
+      "name": "Zina Mira",
+      "kindName": "Zina Owax"
+    }
+  ],
+  "admin": [
+    {
+      "username": "ert@kss.sso",
+      "password": "kLPF4G4giHGzc",
+      "role": "admin",
+      "name": "ERV SSO System"
+    },
+    {
+      "username": "cookie@kss.sso",
+      "password": "nV9oT5gnVSDsW",
+      "role": "admin",
+      "name": "Cookie"
+    }
+  ]
+}

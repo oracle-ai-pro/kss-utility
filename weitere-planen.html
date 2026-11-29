@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prestige HQ | Weitere Pläne &amp; Vollständiger Stundenplan 7d</title>
+<link rel="stylesheet" href="sidebar.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  background: #f8fafc;
+  color: #0f172a;
+  display: flex;
+  min-height: 100vh;
+}
+
+#mainNav {
+  width: 260px;
+  flex-shrink: 0;
+}
+
+.main-content-wrapper {
+  flex: 1;
+  padding: 1.75rem 1.25rem;
+  overflow-y: auto;
+}
+
+.page-container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* Header */
+.header-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 1.4rem 1.75rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #eff6ff;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.header-left h1 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.header-left p {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.role-pill {
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.55rem 0.85rem;
+  border-radius: 999px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.68rem 1rem;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.65rem 0.95rem;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: #f1f5f9;
+}
+
+/* Plans Section Header + Collapse Arrow */
+.plans-section-bar {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 0.9rem 1.25rem;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.plans-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f172a;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 10px;
+}
+
+.plans-toggle-btn:hover {
+  background: #f1f5f9;
+}
+
+.collapse-arrow {
+  display: inline-flex;
+  transition: transform 0.2s ease;
+}
+
+.collapse-arrow.collapsed {
+  transform: rotate(-90deg);
+}
+
+.plans-collapsible-body.collapsed {
+  display: none;
+}
+
+/* Toolbar & Filters */
+.toolbar-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  border-radius: 11px;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.search-box {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.search-input,
+.filter-select {
+  padding: 0.58rem 0.85rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 11px;
+  font-size: 0.84rem;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+/* Plans Grid */
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 14px;
+  margin-bottom: 1.75rem;
+}
+
+.plan-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 1.25rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.plan-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+}
+
+.plan-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.badge-horizon {
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.badge-status {
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.st-bestaetigt { background: #dcfce7; color: #166534; }
+.st-geplant { background: #fef9c3; color: #854d0e; }
+.st-pruefung { background: #ffedd5; color: #9a3412; }
+.st-verschoben { background: #fee2e2; color: #991b1b; }
+
+.plan-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-top: 8px;
+}
+
+.plan-desc {
+  font-size: 0.86rem;
+  color: #475569;
+  line-height: 1.5;
+  margin-top: 6px;
+}
+
+.plan-meta {
+  font-size: 0.78rem;
+  color: #64748b;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.plan-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.mini-status-select {
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: #f8fafc;
+}
+
+/* Full Stundenplan Section */
+.full-plan-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 1.4rem 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+.full-plan-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+
+.full-plan-head h2 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.full-plan-head p {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.period-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.period-btn {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  border-radius: 10px;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.period-btn.active {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+table.full-grid {
+  width: 100%;
+  min-width: 980px;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+table.full-grid th {
+  background: #1e293b;
+  color: #ffffff;
+  padding: 0.7rem 0.5rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+table.full-grid td {
+  border: 1px solid #e2e8f0;
+  padding: 0.55rem 0.45rem;
+  text-align: center;
+  vertical-align: middle;
+  line-height: 1.35;
+}
+
+table.full-grid td.slot-col {
+  width: 105px;
+  background: #f1f5f9;
+  font-weight: 700;
+  color: #334155;
+}
+
+table.full-grid tr.pause-row td {
+  background: #f8fafc;
+  color: #64748b;
+  font-weight: 700;
+  font-size: 0.76rem;
+}
+
+.span-badge {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.split-cell {
+  display: flex;
+  gap: 6px;
+}
+
+.split-part {
+  flex: 1;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 5px 6px;
+}
+
+.split-part.dimmed,
+.cell-dimmed {
+  opacity: 0.35;
+}
+
+.subj-main {
+  font-weight: 800;
+  color: #0f172a;
+  display: block;
+}
+
+.subj-sub {
+  font-size: 0.72rem;
+  color: #475569;
+  display: block;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(5px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 1200;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal-card {
+  background: #ffffff;
+  border-radius: 20px;
+  max-width: 480px;
+  width: 100%;
+  padding: 1.5rem;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+}
+
+.modal-card h3 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.form-field {
+  margin-bottom: 0.85rem;
+}
+
+.form-field label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: 4px;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 0.86rem;
+}
+
+.modal-btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 1rem;
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  z-index: 1500;
+  display: none;
+}
+
+@media (max-width: 850px) {
+  body { flex-direction: column; }
+  #mainNav { width: 100%; }
+  .main-content-wrapper { padding: 1rem; }
+}
+</style>
+</head>
+<body>
+<div id="mainNav"></div>
+
+<div class="main-content-wrapper">
+  <div class="page-container">
+
+    <div class="header-card">
+      <div class="header-left">
+        <div class="header-icon">
+          <span class="material-symbols-outlined">event_upcoming</span>
+        </div>
+        <div>
+          <h1>Weitere Pläne &amp; Vollständiger Stundenplan</h1>
+          <p>Klasse 7d · Schuljahr 2026/27 · Gesamter Stundenplan &amp; Zukunftsplanung</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="role-pill" id="roleBadge">Rolle: Schüler*in</span>
+        <button type="button" class="btn-secondary" id="jumpToFullPlanBtn">
+          <span class="material-symbols-outlined" style="font-size:18px;">calendar_view_week</span>
+          <span>Vollständiger Stundenplan</span>
+        </button>
+        <button type="button" class="btn-primary" id="openNewPlanBtn" style="display:none;">
+          <span class="material-symbols-outlined" style="font-size:18px;">add</span>
+          <span>Plan erstellen</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Plans Header -->
+    <div class="plans-section-bar">
+      <button type="button" class="plans-toggle-btn" id="togglePlansCollapseBtn" aria-expanded="true">
+        <span class="collapse-arrow" id="plansCollapseArrow">
+          <span class="material-symbols-outlined">expand_more</span>
+        </span>
+        <span>Pläne &amp; Vorhaben (Klasse 7d)</span>
+      </button>
+      <span style="font-size:0.78rem;color:#64748b;" id="plansCollapseHint">Ansicht wird für Gerät &amp; Account gespeichert</span>
+    </div>
+
+    <div class="plans-collapsible-body" id="plansCollapsibleBody">
+      <div class="toolbar-card">
+        <div class="filter-tabs" id="horizonTabs">
+          <button type="button" class="tab-btn active" data-horizon="ALL">Alle Pläne</button>
+          <button type="button" class="tab-btn" data-horizon="Nächste Woche">Nächste Woche</button>
+          <button type="button" class="tab-btn" data-horizon="Monat / Halbjahr">Monat / Halbjahr</button>
+          <button type="button" class="tab-btn" data-horizon="Projekttage & Events">Projekttage &amp; Events</button>
+          <button type="button" class="tab-btn" data-horizon="Entwurf">Entwürfe</button>
+        </div>
+        <div class="search-box">
+          <input type="search" id="planSearchInput" class="search-input" placeholder="Plan oder Fach suchen...">
+          <select id="statusFilterSelect" class="filter-select">
+            <option value="ALL">Alle Status</option>
+            <option value="Bestätigt">Bestätigt</option>
+            <option value="Geplant">Geplant</option>
+            <option value="In Prüfung">In Prüfung</option>
+            <option value="Verschoben">Verschoben</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="plans-grid" id="plansGrid"></div>
+    </div>
+
+    <section class="full-plan-card" id="fullStundenplanSection">
+      <div class="full-plan-head">
+        <div>
+          <h2>Vollständiger Stundenplan 7d (Gesamtübersicht)</h2>
+          <p>Zusammenhängende Blöcke mit einem Lehrer/einer Führung sind in einer Zelle zusammengefasst; G/LZ = Silentium Gruppen Lernzeit.</p>
+        </div>
+        <div class="period-pills" id="periodFilterButtons">
+          <button type="button" class="period-btn active" data-period="all">Gesamtplan</button>
+          <button type="button" class="period-btn" data-period="q12">Q1 / Q2 (Bst.SP / Weiss)</button>
+          <button type="button" class="period-btn" data-period="q34">Q3 / Q4 (Kunst / Frosch)</button>
+          <button type="button" class="period-btn" data-period="glz">LZ &amp; G/LZ (Silentium Gruppen Lernzeit)</button>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="full-grid" id="fullGridTable">
+          <thead>
+            <tr>
+              <th>Stunde</th>
+              <th>Montag</th>
+              <th>Dienstag</th>
+              <th>Mittwoch</th>
+              <th>Donnerstag</th>
+              <th>Freitag</th>
+            </tr>
+          </thead>
+          <tbody id="fullGridBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- Modal: Plan erstellen -->
+<div class="modal-overlay" id="createPlanModal">
+  <div class="modal-card">
+    <h3>Neuen Plan erstellen (Klasse 7d)</h3>
+    <form id="createPlanForm">
+      <div class="form-field">
+        <label for="planTitleInput">Titel</label>
+        <input type="text" id="planTitleInput" required placeholder="z. B. Projekttag Präsentationen Teil 2">
+      </div>
+      <div class="form-field">
+        <label for="planHorizonSelect">Zeitraum / Bereich</label>
+        <select id="planHorizonSelect">
+          <option value="Nächste Woche">Nächste Woche</option>
+          <option value="Monat / Halbjahr">Monat / Halbjahr</option>
+          <option value="Projekttage & Events">Projekttage &amp; Events</option>
+          <option value="Entwurf">Entwurf</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="planDateInput">Datum / Zeitraum</label>
+        <input type="text" id="planDateInput" required placeholder="z. B. Dezember 2026 / 07.12.2026">
+      </div>
+      <div class="form-field">
+        <label for="planStatusSelect">Status</label>
+        <select id="planStatusSelect">
+          <option value="Geplant">Geplant</option>
+          <option value="Bestätigt">Bestätigt</option>
+          <option value="In Prüfung">In Prüfung</option>
+          <option value="Verschoben">Verschoben</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="planDescInput">Beschreibung / Hinweise</label>
+        <textarea id="planDescInput" rows="3" required placeholder="Details zum Ablauf, Raum oder Vorbereitung..."></textarea>
+      </div>
+      <div class="modal-btns">
+        <button type="button" class="btn-secondary" id="closeCreatePlanBtn">Abbrechen</button>
+        <button type="submit" class="btn-primary">Speichern</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal: Plan Details -->
+<div class="modal-overlay" id="detailPlanModal">
+  <div class="modal-card">
+    <h3 id="detailPlanTitle">Plandetails</h3>
+    <p id="detailPlanMeta" style="font-size:0.8rem;color:#64748b;margin-bottom:0.8rem;"></p>
+    <p id="detailPlanDesc" style="font-size:0.9rem;line-height:1.55;color:#1e293b;white-space:pre-line;"></p>
+    <div class="modal-btns">
+      <button type="button" class="btn-secondary" id="closeDetailPlanBtn">Schließen</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toastBox"></div>
+
+<script src="nav.js" defer></script>
+<script>
+(() => {
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwBXIK3UisJjjHo1Ak3n4QuctQ9tzyx-b_gQ5uRcpbI-Ae3yMmqSb2QQ5Kxb9DOTuvt/exec";
+  const STORAGE_PLANS_KEY = "weiterePlaene7d_2026_27";
+  const DEVICE_ID_KEY = "prestigeDeviceId_v1";
+
+  const userRole = String(sessionStorage.getItem("userRole") || "schueler").trim().toLowerCase();
+  const userName = String(sessionStorage.getItem("userName") || "Benutzer").trim();
+  const canManagePlans = (userRole === "lehrer" || userRole === "admin");
+
+  function getDeviceId() {
+    let id = localStorage.getItem(DEVICE_ID_KEY);
+    if (!id) {
+      id = "dev_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
+      localStorage.setItem(DEVICE_ID_KEY, id);
+    }
+    return id;
+  }
+
+  function getAccountCollapseKey() {
+    const safeRole = encodeURIComponent(userRole || "guest");
+    const safeUser = encodeURIComponent(userName || "anon");
+    return `weiterePlaeneCollapsed_v1_${getDeviceId()}_${safeRole}_${safeUser}`;
+  }
+
+  document.getElementById("roleBadge").textContent = `Rolle: ${userRole} (${userName})`;
+  if (canManagePlans) {
+    document.getElementById("openNewPlanBtn").style.display = "inline-flex";
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toastBox");
+    t.textContent = msg;
+    t.style.display = "block";
+    clearTimeout(showToast._tm);
+    showToast._tm = setTimeout(() => { t.style.display = "none"; }, 2800);
+  }
+
+  // Collapse toggle for plans block (persisted per device + account)
+  const plansCollapseKey = getAccountCollapseKey();
+  const togglePlansBtn = document.getElementById("togglePlansCollapseBtn");
+  const plansCollapseArrow = document.getElementById("plansCollapseArrow");
+  const plansCollapsibleBody = document.getElementById("plansCollapsibleBody");
+
+  function applyPlansCollapseState(isCollapsed) {
+    plansCollapsibleBody.classList.toggle("collapsed", isCollapsed);
+    plansCollapseArrow.classList.toggle("collapsed", isCollapsed);
+    togglePlansBtn.setAttribute("aria-expanded", String(!isCollapsed));
+  }
+
+  applyPlansCollapseState(localStorage.getItem(plansCollapseKey) === "true");
+
+  togglePlansBtn.addEventListener("click", () => {
+    const nextCollapsed = !plansCollapsibleBody.classList.contains("collapsed");
+    localStorage.setItem(plansCollapseKey, String(nextCollapsed));
+    applyPlansCollapseState(nextCollapsed);
+  });
+
+  const defaultPlans = [
+    {
+      id: "p-1",
+      title: "Schulfest",
+      horizon: "Projekttage",
+      date: "Oktober 2026",
+      status: "Bestätigt",
+      author: "Elite",
+      desc: "Schulfest für die ganze Schule!"
+    },
+    {
+      id: "p-2",
+      title: "G/LZ (Silentium Gruppen Lernzeit) Rhythmus",
+      horizon: "Monat / Halbjahr",
+      date: "Schuljahr 2026/27",
+      status: "Bestätigt",
+      author: "Elite",
+      desc: "Strukturierte Lern- und Silentium-Phasen (G/LZ = Silentium Gruppen Lernzeit) sowie LZ-Fenster im Wochenplan."
+    }
+  ];
+
+  function loadPlans() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_PLANS_KEY) || "null");
+      if (Array.isArray(saved) && saved.length) return saved;
+    } catch (_) {}
+    return [...defaultPlans];
+  }
+
+  function savePlans(list) {
+    localStorage.setItem(STORAGE_PLANS_KEY, JSON.stringify(list));
+  }
+
+  let plans = loadPlans();
+  let activeHorizon = "ALL";
+  let activeStatus = "ALL";
+  let searchQuery = "";
+
+  function statusClass(st) {
+    switch (st) {
+      case "Bestätigt": return "st-bestaetigt";
+      case "In Prüfung": return "st-pruefung";
+      case "Verschoben": return "st-verschoben";
+      default: return "st-geplant";
+    }
+  }
+
+  function renderPlans() {
+    const grid = document.getElementById("plansGrid");
+    const q = searchQuery.trim().toLowerCase();
+
+    const filtered = plans.filter(p => {
+      const okH = activeHorizon === "ALL" || p.horizon === activeHorizon;
+      const okS = activeStatus === "ALL" || p.status === activeStatus;
+      const okQ = !q ||
+        p.title.toLowerCase().includes(q) ||
+        p.desc.toLowerCase().includes(q) ||
+        p.author.toLowerCase().includes(q) ||
+        p.date.toLowerCase().includes(q);
+      return okH && okS && okQ;
+    });
+
+    if (!filtered.length) {
+      grid.innerHTML = `<div style="grid-column:1/-1;background:#fff;border:1px dashed #cbd5e1;border-radius:16px;padding:2rem;text-align:center;color:#64748b;">Keine Pläne für diesen Filter gefunden.</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(p => `
+      <div class="plan-card" data-plan-id="${p.id}">
+        <div>
+          <div class="plan-top">
+            <span class="badge-horizon">${p.horizon}</span>
+            <span class="badge-status ${statusClass(p.status)}">${p.status}</span>
+          </div>
+          <div class="plan-title">${p.title}</div>
+          <div class="plan-desc">${p.desc}</div>
+        </div>
+        <div>
+          <div class="plan-meta">
+            <span>📅 ${p.date}</span>
+            <span>👤 ${p.author}</span>
+          </div>
+          ${canManagePlans ? `
+          <div class="plan-card-footer" style="margin-top:8px;">
+            <span style="font-size:0.74rem;color:#64748b;">Status ändern:</span>
+            <select class="mini-status-select" data-status-plan-id="${p.id}">
+              <option value="Geplant" ${p.status === "Geplant" ? "selected" : ""}>Geplant</option>
+              <option value="Bestätigt" ${p.status === "Bestätigt" ? "selected" : ""}>Bestätigt</option>
+              <option value="In Prüfung" ${p.status === "In Prüfung" ? "selected" : ""}>In Prüfung</option>
+              <option value="Verschoben" ${p.status === "Verschoben" ? "selected" : ""}>Verschoben</option>
+            </select>
+          </div>` : ""}
+        </div>
+      </div>
+    `).join("");
+
+    grid.querySelectorAll(".plan-card").forEach(card => {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest(".mini-status-select")) return;
+        const found = plans.find(item => item.id === card.dataset.planId);
+        if (!found) return;
+        document.getElementById("detailPlanTitle").textContent = found.title;
+        document.getElementById("detailPlanMeta").textContent = `${found.horizon} · ${found.status} · ${found.date} · ${found.author}`;
+        document.getElementById("detailPlanDesc").textContent = found.desc;
+        document.getElementById("detailPlanModal").classList.add("open");
+      });
+    });
+
+    grid.querySelectorAll(".mini-status-select").forEach(sel => {
+      sel.addEventListener("change", (e) => {
+        e.stopPropagation();
+        const id = sel.dataset.statusPlanId;
+        const target = plans.find(item => item.id === id);
+        if (target) {
+          target.status = sel.value;
+          savePlans(plans);
+          renderPlans();
+          showToast(`Status aktualisiert: ${target.status}`);
+        }
+      });
+    });
+  }
+
+  document.querySelectorAll("#horizonTabs .tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#horizonTabs .tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeHorizon = btn.dataset.horizon;
+      renderPlans();
+    });
+  });
+
+  document.getElementById("statusFilterSelect").addEventListener("change", (e) => {
+    activeStatus = e.target.value;
+    renderPlans();
+  });
+
+  document.getElementById("planSearchInput").addEventListener("input", (e) => {
+    searchQuery = e.target.value;
+    renderPlans();
+  });
+
+  // Create Plan Modal
+  const createModal = document.getElementById("createPlanModal");
+  document.getElementById("openNewPlanBtn").addEventListener("click", () => createModal.classList.add("open"));
+  document.getElementById("closeCreatePlanBtn").addEventListener("click", () => createModal.classList.remove("open"));
+  createModal.addEventListener("click", (e) => { if (e.target === createModal) createModal.classList.remove("open"); });
+
+  document.getElementById("createPlanForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const newPlan = {
+      id: "p-" + Date.now(),
+      title: document.getElementById("planTitleInput").value.trim(),
+      horizon: document.getElementById("planHorizonSelect").value,
+      date: document.getElementById("planDateInput").value.trim(),
+      status: document.getElementById("planStatusSelect").value,
+      author: userName,
+      desc: document.getElementById("planDescInput").value.trim()
+    };
+    plans.unshift(newPlan);
+    savePlans(plans);
+    renderPlans();
+    createModal.classList.remove("open");
+    document.getElementById("createPlanForm").reset();
+    showToast("Plan gespeichert!");
+
+    if (GOOGLE_SCRIPT_URL) {
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "addWochennachricht",
+            autor: userName,
+            titel: `[Plan · ${newPlan.horizon}] ${newPlan.title}`,
+            text: `${newPlan.desc}\nDatum: ${newPlan.date} · Status: ${newPlan.status}`,
+            userRole
+          })
+        });
+      } catch (_) {}
+    }
+  });
+
+  const detailModal = document.getElementById("detailPlanModal");
+  document.getElementById("closeDetailPlanBtn").addEventListener("click", () => detailModal.classList.remove("open"));
+  detailModal.addEventListener("click", (e) => { if (e.target === detailModal) detailModal.classList.remove("open"); });
+
+  document.getElementById("jumpToFullPlanBtn").addEventListener("click", () => {
+    document.getElementById("fullStundenplanSection").scrollIntoView({ behavior: "smooth" });
+  });
+
+  // Helper to create a cell descriptor; consecutive identical cells with same mergeKey combine into a single rowspan card
+  function singleCell(t, s = "", opts = {}) {
+    const mergeKey = opts.mergeKey || `${t}||${s}`;
+    return { type: "single", t, s, mergeKey, tag: opts.tag || "" };
+  }
+
+  function splitCell(parts, mergeKey) {
+    const computedKey = mergeKey || parts.map(p => `${p.t}:${p.s || ""}`).join("|");
+    return { type: "split", parts, mergeKey: computedKey };
+  }
+
+  const FULL_MATRIX = [
+    {
+      slot: "1. Std.",
+      mon: splitCell([{ t: "Physik", s: "" }, { t: "Chemie", s: "" }], "mon-1-phy-chem"),
+      tue: singleCell("Kosmostunde", "Hr. Kosmo", { mergeKey: "tue-kosmo-1-2" }),
+      wed: splitCell([{ t: "Religion", s: "" }, { t: "Ethik", s: "" }], "wed-1-rel-eth"),
+      thu: singleCell("Deutsch", "Hr. Wissenschälfter, 24 zi", { mergeKey: "thu-de-1-2" }),
+      fri: singleCell("Biologie", "", { mergeKey: "fri-1-bio" })
+    },
+    {
+      slot: "2. Std.",
+      mon: singleCell("Deutsch", "", { mergeKey: "mon-2-de" }),
+      tue: singleCell("Kosmostunde", "Hr. Kosmo", { mergeKey: "tue-kosmo-1-2" }),
+      wed: singleCell("—", "", { mergeKey: "wed-2-empty" }),
+      thu: singleCell("Deutsch", "Hr. Wissenschälfter, 24 zi", { mergeKey: "thu-de-1-2" }),
+      fri: singleCell("Musik", "", { mergeKey: "fri-2-mus" })
+    },
+    { pause: "Pause" },
+    {
+      slot: "3. Std.",
+      mon: singleCell("Mathematik", "Hr. Elite, Kl.zi", { mergeKey: "mon-mathe-3-4" }),
+      tue: singleCell("Russisch", "Fr. Knobloch, 23 zi", { mergeKey: "tue-russ-3-4" }),
+      wed: singleCell("Geografie", "", { mergeKey: "wed-3-geo" }),
+      thu: singleCell("Russisch", "", { mergeKey: "thu-russ-3" }),
+      fri: singleCell("Geschichte", "Fr. Pumponchik, Kl.zi", { mergeKey: "fri-gesch-3-4" })
+    },
+    {
+      slot: "4. Std.",
+      mon: singleCell("Mathematik", "Hr. Elite, Kl.zi", { mergeKey: "mon-mathe-3-4" }),
+      tue: singleCell("Russisch", "Fr. Knobloch, 23 zi", { mergeKey: "tue-russ-3-4" }),
+      wed: singleCell("Gemeinschaftskunde", "", { mergeKey: "wed-4-gk" }),
+      thu: singleCell("Mathematik", "", { mergeKey: "thu-4-mathe" }),
+      fri: singleCell("Geschichte", "Fr. Pumponchik, Kl.zi", { mergeKey: "fri-gesch-3-4" })
+    },
+    { pause: "Pause" },
+    {
+      slot: "5. Std.",
+      mon: singleCell("WBS", "Onsk, Kl.zi", { mergeKey: "mon-wbs-5-6" }),
+      tue: splitCell([
+        { t: "Technik", s: "Hr. Astro · 7kl Te1" },
+        { t: "AES", s: "Fr. Hruie · 7kl Kü1" }
+      ], "tue-tech-aes-5-7"),
+      wed: singleCell("Deutsch", "", { mergeKey: "wed-5-de" }),
+      thu: splitCell([
+        { t: "Bst.SP Tu1 / Weiss Q1/2", s: "Q1/Q2", tag: "q12" },
+        { t: "Kunst 30 zi / Frosch Q3/4", s: "Q3/Q4", tag: "q34" }
+      ], "thu-q-5-6"),
+      fri: singleCell("Informatik", "", { mergeKey: "fri-5-inf" })
+    },
+    {
+      slot: "6. Std.",
+      mon: singleCell("WBS", "Onsk, Kl.zi", { mergeKey: "mon-wbs-5-6" }),
+      tue: splitCell([
+        { t: "Technik", s: "Hr. Astro · 7kl Te1" },
+        { t: "AES", s: "Fr. Hruie · 7kl Kü1" }
+      ], "tue-tech-aes-5-7"),
+      wed: singleCell("LZ, 7kl, Österreich, Kl.zi", "Lernzeit", { mergeKey: "wed-6-lz", tag: "glz" }),
+      thu: splitCell([
+        { t: "Bst.SP Tu1 / Weiss Q1/2", s: "Q1/Q2", tag: "q12" },
+        { t: "Kunst 30 zi / Frosch Q3/4", s: "Q3/Q4", tag: "q34" }
+      ], "thu-q-5-6"),
+      fri: singleCell("Klassenstunde", "", { mergeKey: "fri-6-kl" })
+    },
+    {
+      slot: "7. Std.",
+      mon: singleCell("LZ, 7kl, Auto, 24 zi", "Lernzeit", { mergeKey: "mon-7-lz", tag: "glz" }),
+      tue: splitCell([
+        { t: "Technik", s: "Hr. Astro · 7kl Te1" },
+        { t: "AES", s: "Fr. Hruie · 7kl Kü1" }
+      ], "tue-tech-aes-5-7"),
+      wed: singleCell("—", "", { mergeKey: "wed-7-empty" }),
+      thu: singleCell("G/LZ, 7kl, Elite, 30 zi", "Silentium Gruppen Lernzeit", { mergeKey: "thu-7-glz", tag: "glz" }),
+      fri: splitCell([
+        { t: "Förder", s: "" },
+        { t: "Silentium", s: "", tag: "glz" }
+      ], "fri-7-foerder-sil")
+    },
+    {
+      slot: "8. Std.",
+      mon: singleCell("—", "", { mergeKey: "mon-8-empty" }),
+      tue: singleCell("LZ, 7kl, Rakete, 23/30 zi", "Lernzeit", { mergeKey: "tue-8-lz", tag: "glz" }),
+      wed: splitCell([
+        { t: "Sport m", s: "Hr. Astro" },
+        { t: "Sport w", s: "Fr. Kugel" }
+      ], "wed-sport-8-9"),
+      thu: singleCell("—", "", { mergeKey: "thu-8-empty" }),
+      fri: singleCell("—", "", { mergeKey: "fri-8-empty" })
+    },
+    {
+      slot: "9. Std.",
+      mon: singleCell("—", "", { mergeKey: "mon-9-empty" }),
+      tue: singleCell("—", "", { mergeKey: "tue-9-empty" }),
+      wed: splitCell([
+        { t: "Sport m", s: "Hr. Astro" },
+        { t: "Sport w", s: "Fr. Kugel" }
+      ], "wed-sport-8-9"),
+      thu: singleCell("—", "", { mergeKey: "thu-9-empty" }),
+      fri: singleCell("—", "", { mergeKey: "fri-9-empty" })
+    }
+  ];
+
+  let activePeriod = "all";
+
+  function isMatchPeriod(tag) {
+    if (activePeriod === "all") return true;
+    return tag === activePeriod;
+  }
+
+  function renderFullGrid() {
+    const tbody = document.getElementById("fullGridBody");
+    const days = ["mon", "tue", "wed", "thu", "fri"];
+
+    // Reset merge tracking each render
+    const skipCount = { mon: 0, tue: 0, wed: 0, thu: 0, fri: 0 };
+
+    // Precompute consecutive spans for each day
+    const spanMap = {};
+    for (let r = 0; r < FULL_MATRIX.length; r++) {
+      const row = FULL_MATRIX[r];
+      if (row.pause) continue;
+      days.forEach(d => {
+        const key = `${r}_${d}`;
+        const cell = row[d];
+        if (!cell || !cell.mergeKey || cell.t === "—") {
+          spanMap[key] = 1;
+          return;
+        }
+        let run = 1;
+        for (let k = r + 1; k < FULL_MATRIX.length; k++) {
+          const nextRow = FULL_MATRIX[k];
+          if (nextRow.pause) break;
+          const nextCell = nextRow[d];
+          if (nextCell && nextCell.mergeKey === cell.mergeKey) {
+            run++;
+          } else {
+            break;
+          }
+        }
+        spanMap[key] = run;
+      });
+    }
+
+    tbody.innerHTML = FULL_MATRIX.map((row, rIdx) => {
+      if (row.pause) {
+        return `<tr class="pause-row"><td colspan="6">${row.pause}</td></tr>`;
+      }
+
+      const cellsHtml = days.map(d => {
+        if (skipCount[d] > 0) {
+          skipCount[d]--;
+          return "";
+        }
+
+        const cell = row[d];
+        const span = spanMap[`${rIdx}_${d}`] || 1;
+        if (span > 1) {
+          skipCount[d] = span - 1;
+        }
+        const rowspanAttr = span > 1 ? ` rowspan="${span}"` : "";
+        const spanBadge = span > 1 ? `<span class="span-badge">${span} Std.</span>` : "";
+
+        if (!cell) return `<td${rowspanAttr}>—</td>`;
+
+        if (cell.type === "split") {
+          const partsHtml = cell.parts.map(pt => {
+            const dim = activePeriod !== "all" && !isMatchPeriod(pt.tag);
+            return `
+              <div class="split-part ${dim ? "dimmed" : ""}">
+                <span class="subj-main">${pt.t}</span>
+                ${pt.s ? `<span class="subj-sub">${pt.s}</span>` : ""}
+              </div>
+            `;
+          }).join("");
+          return `<td${rowspanAttr}>${spanBadge}<div class="split-cell">${partsHtml}</div></td>`;
+        }
+
+        const dim = activePeriod !== "all" && !isMatchPeriod(cell.tag);
+        return `
+          <td${rowspanAttr} class="${dim ? "cell-dimmed" : ""}">
+            ${spanBadge}
+            <span class="subj-main">${cell.t}</span>
+            ${cell.s ? `<span class="subj-sub">${cell.s}</span>` : ""}
+          </td>
+        `;
+      }).join("");
+
+      return `<tr><td class="slot-col">${row.slot}</td>${cellsHtml}</tr>`;
+    }).join("");
+  }
+
+  document.querySelectorAll("#periodFilterButtons .period-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#periodFilterButtons .period-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activePeriod = btn.dataset.period;
+      renderFullGrid();
+    });
+  });
+
+  renderPlans();
+  renderFullGrid();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Prestige HQ | Login</title>
+    <link rel="icon" type="image/png" href="kss-mini-logo.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #0f172a;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Красный toast вверху экрана */
+        .top-toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translate(-50%, -140%);
+            background: #dc2626;
+            color: #ffffff;
+            padding: 12px 18px;
+            border-radius: 12px;
+            box-shadow: 0 12px 28px rgba(220, 38, 38, 0.35);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            z-index: 2000;
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            max-width: calc(100% - 32px);
+        }
+
+        .top-toast.show {
+            transform: translate(-50%, 0);
+            opacity: 1;
+        }
+
+        /* Мобильный топбар и бургер-меню */
+        .mobile-topbar {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1rem;
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            width: 100%;
+            position: sticky;
+            top: 0;
+            z-index: 900;
+        }
+
+        .mobile-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mobile-burger-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .mobile-burger-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .mobile-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            z-index: 950;
+        }
+
+        .mobile-backdrop.open {
+            display: block;
+        }
+
+        /* Боковое меню на странице входа */
+        .login-sidebar {
+            width: 250px;
+            background: #ffffff;
+            border-right: 1px solid #e2e8f0;
+            padding: 1.25rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            flex-shrink: 0;
+            z-index: 1000;
+        }
+
+        .sidebar-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 0.25rem;
+        }
+
+        .brand-logo-img {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .year-badge {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 0.25rem 0.6rem;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.8rem;
+        }
+
+        .brand-name {
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: #0f172a;
+        }
+
+        .login-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            background: #eff6ff;
+            color: #2563eb;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+        }
+
+        /* Основная область с формой */
+        .login-main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: #ffffff;
+            padding: 30px;
+            width: 100%;
+            max-width: 410px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+        }
+
+        .login-card h1 {
+            font-size: 22px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 5px;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="password"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group input[type="password"]:focus {
+            border-color: #2563eb;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin: 14px 0 6px;
+            font-size: 13px;
+            color: #334155;
+            line-height: 1.35;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            margin-top: 2px;
+            accent-color: #2563eb;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .checkbox-group label {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background: #1a252f;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 13px;
+            margin-top: 12px;
+            text-align: center;
+            display: none;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                flex-direction: column;
+            }
+            .mobile-topbar {
+                display: flex;
+            }
+            .login-sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 260px;
+                transform: translateX(-100%);
+                transition: transform 0.22s ease;
+                box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+            }
+            .login-sidebar.mobile-open {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Красный toast при отсутствии пользователя в базе -->
+    <div id="topToast" class="top-toast" role="alert" aria-live="assertive">
+        <span class="material-symbols-outlined">error</span>
+        <span id="topToastText">Diese Benutzer ist nicht gefunden!</span>
+    </div>
+
+    <!-- Верхняя панель с бургером для телефонов -->
+    <header class="mobile-topbar">
+        <div class="mobile-brand">
+            <img src="assets/kss-logo.png" alt="KSS Logo" class="brand-logo-img">
+            <span class="year-badge">2026/27</span>
+            <span class="brand-name">Prestige HQ</span>
+        </div>
+        <button type="button" class="mobile-burger-btn" id="mobileBurgerBtn" aria-label="Menü öffnen" onclick="toggleLoginMenu()">
+            <span class="material-symbols-outlined" id="mobileBurgerIcon">menu</span>
+        </button>
+    </header>
+
+    <div class="mobile-backdrop" id="mobileBackdrop" onclick="closeLoginMenu()"></div>
+
+    <aside class="login-sidebar" id="loginSidebar">
+        <div class="sidebar-top">
+            <img src="assets/kss-logo.png" alt="KSS Logo" class="brand-logo-img">
+            <span class="year-badge">2026/27</span>
+            <span class="brand-name">Prestige HQ</span>
+        </div>
+        <nav>
+            <a href="login.html" class="login-nav-item" onclick="closeLoginMenu()">
+                <span class="material-symbols-outlined">login</span>
+                <span>Anmelden</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="login-main">
+        <div class="login-card">
+            <h1>Anmelden</h1>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">E-Mail / Benutzername</label>
+                    <input type="text" id="username" required autocomplete="username" placeholder="schueler@kss.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Passwort</label>
+                    <input type="password" id="password" required autocomplete="current-password" placeholder="••••••••">
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="rememberBeforeLogout">
+                    <label for="rememberBeforeLogout">Don't forget your login and password after logging out</label>
+                </div>
+
+                <button type="submit" class="login-btn">Anmelden</button>
+                <div id="error" class="error-message">Falsches Passwort!</div>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        (function setupLoginBrandingAndMenu() {
+            const favLink = document.querySelector('link[rel="icon"]');
+            if (favLink) {
+                const probe = new Image();
+                probe.onload = () => { favLink.href = "assets/kss-mini-logo.png"; };
+                probe.onerror = () => { favLink.href = "kss-mini-logo.png"; };
+                probe.src = "assets/kss-mini-logo.png";
+            }
+
+            document.querySelectorAll(".brand-logo-img").forEach(img => {
+                img.addEventListener("error", () => {
+                    if (!img.dataset.fb) {
+                        img.dataset.fb = "1";
+                        img.src = "kss-logo.png";
+                    } else {
+                        img.style.display = "none";
+                    }
+                });
+            });
+        })();
+
+        function toggleLoginMenu() {
+            const sidebar = document.getElementById("loginSidebar");
+            const backdrop = document.getElementById("mobileBackdrop");
+            const icon = document.getElementById("mobileBurgerIcon");
+            if (!sidebar || !backdrop) return;
+
+            const isOpen = sidebar.classList.toggle("mobile-open");
+            backdrop.classList.toggle("open", isOpen);
+            if (icon) icon.textContent = isOpen ? "close" : "menu";
+        }
+
+        function closeLoginMenu() {
+            const sidebar = document.getElementById("loginSidebar");
+            const backdrop = document.getElementById("mobileBackdrop");
+            const icon = document.getElementById("mobileBurgerIcon");
+            if (sidebar) sidebar.classList.remove("mobile-open");
+            if (backdrop) backdrop.classList.remove("open");
+            if (icon) icon.textContent = "menu";
+        }
+
+        const STORAGE_KEYS = {
+            KEEP_UNTIL_LOGOUT: "keepLoggedInUntilLogout",
+            REMEMBERED_CREDS: "rememberedCredentials"
+        };
+
+        let toastTimer = null;
+        function showRedToast(message) {
+            const toast = document.getElementById("topToast");
+            const toastText = document.getElementById("topToastText");
+            toastText.textContent = message;
+            toast.classList.add("show");
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove("show");
+            }, 3500);
+        }
+
+        function applySession(user) {
+            sessionStorage.setItem("isLoggedIn", "true");
+            sessionStorage.setItem("userRole", user.role);
+            sessionStorage.setItem("userName", user.name || user.username);
+            sessionStorage.setItem("userData", JSON.stringify(user));
+        }
+
+        async function loadAllUsers() {
+            const response = await fetch("data.json");
+            if (!response.ok) throw new Error("Network error");
+            const data = await response.json();
+
+            const groups = ["schueler", "lehrer", "eltern", "admin"];
+            const allUsers = [];
+
+            for (const groupName of groups) {
+                const list = Array.isArray(data[groupName]) ? data[groupName] : [];
+                for (const u of list) {
+                    allUsers.push({
+                        ...u,
+                        role: (u.role || groupName).toString().trim().toLowerCase()
+                    });
+                }
+            }
+            return allUsers;
+        }
+
+        // Автопроверка при открытии login.html
+        (async function checkAutoLoginAndRedirect() {
+            const isLoggedIn = sessionStorage.getItem("isLoggedIn") === "true";
+            const keepUntilLogout = localStorage.getItem(STORAGE_KEYS.KEEP_UNTIL_LOGOUT) === "true";
+
+            if (isLoggedIn) {
+                window.location.replace("index.html");
+                return;
+            }
+
+            let savedCreds = null;
+            try {
+                savedCreds = JSON.parse(localStorage.getItem(STORAGE_KEYS.REMEMBERED_CREDS) || "null");
+            } catch (e) {
+                savedCreds = null;
+            }
+
+            if (savedCreds && savedCreds.username) {
+                document.getElementById("username").value = savedCreds.username;
+                if (savedCreds.password) {
+                    document.getElementById("password").value = savedCreds.password;
+                }
+                document.getElementById("rememberBeforeLogout").checked = keepUntilLogout;
+            }
+
+            // Если стоит галочка и пользователь не нажимал Abmelden — автоматически входим и кидаем на index.html
+            if (keepUntilLogout && savedCreds && savedCreds.username && savedCreds.password) {
+                try {
+                    const allUsers = await loadAllUsers();
+                    const match = allUsers.find(u =>
+                        String(u.username || "").trim().toLowerCase() === savedCreds.username.trim().toLowerCase() &&
+                        String(u.password || "") === savedCreds.password
+                    );
+                    if (match) {
+                        applySession(match);
+                        window.location.replace("index.html");
+                    }
+                } catch (err) {
+                    console.error("Auto-login check failed:", err);
+                }
+            }
+        })();
+
+        document.getElementById("loginForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const userVal = document.getElementById("username").value.trim().toLowerCase();
+            const passVal = document.getElementById("password").value;
+            const keepChecked = document.getElementById("rememberBeforeLogout").checked;
+            const errorDiv = document.getElementById("error");
+            errorDiv.style.display = "none";
+
+            try {
+                const allUsers = await loadAllUsers();
+
+                // 1. Сначала проверяем, есть ли вообще такой email в базе
+                const userByEmail = allUsers.find(u =>
+                    String(u.username || "").trim().toLowerCase() === userVal
+                );
+
+                if (!userByEmail) {
+                    showRedToast("Diese Benutzer ist nicht gefunden!");
+                    return;
+                }
+
+                // 2. Проверяем пароль
+                if (String(userByEmail.password || "") !== passVal) {
+                    errorDiv.textContent = "Falsches Passwort!";
+                    errorDiv.style.display = "block";
+                    return;
+                }
+
+                // Сохраняем настройки галочки до нажатия Abmelden
+                if (keepChecked) {
+                    localStorage.setItem(STORAGE_KEYS.KEEP_UNTIL_LOGOUT, "true");
+                    localStorage.setItem(STORAGE_KEYS.REMEMBERED_CREDS, JSON.stringify({
+                        username: userByEmail.username,
+                        password: passVal
+                    }));
+                } else {
+                    localStorage.removeItem(STORAGE_KEYS.KEEP_UNTIL_LOGOUT);
+                    localStorage.removeItem(STORAGE_KEYS.REMEMBERED_CREDS);
+                }
+
+                applySession(userByEmail);
+                window.location.href = "index.html";
+            } catch (err) {
+                console.error("Fehler beim Laden von data.json:", err);
+                errorDiv.textContent = "Fehler beim Laden von data.json!";
+                errorDiv.style.display = "block";
+            }
+        });
+    </script>
+
+</body>
+</html>

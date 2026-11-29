@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prestige HQ | Allgemein</title>
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        #mainNav {
+            width: 260px;
+            flex-shrink: 0;
+        }
+
+        .main-content-wrapper {
+            flex: 1;
+            padding: 1.75rem 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 960px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        /* Top Header Card */
+        .top-header-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 1.25rem 1.75rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .header-left h1 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .header-left p {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .today-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #16a34a;
+            background: #dcfce7;
+            padding: 0.45rem 0.95rem;
+            border-radius: 20px;
+        }
+
+        /* Admin / Lehrer Panel */
+        .admin-controls {
+            background: #fef3c7;
+            border: 1px solid #fcd34d;
+            border-radius: 16px;
+            padding: 0.9rem 1.25rem;
+            font-size: 0.85rem;
+            color: #92400e;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .admin-actions-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-admin-action {
+            background: #d97706;
+            color: white;
+            border: none;
+            padding: 0.5rem 0.9rem;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: background 0.2s;
+        }
+
+        .btn-admin-action:hover { background: #b45309; }
+        .btn-urgent { background: #dc2626; }
+        .btn-urgent:hover { background: #b91c1c; }
+
+        /* 24h Urgent Alert Box */
+        .urgent-banner {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-left: 5px solid #dc2626;
+            border-radius: 16px;
+            padding: 1rem 1.25rem;
+            display: none;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .urgent-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #dc2626;
+            font-weight: 800;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .urgent-item {
+            background: #ffffff;
+            border: 1px solid #fee2e2;
+            padding: 0.7rem 0.9rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            color: #1e293b;
+        }
+
+        .urgent-meta {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-top: 3px;
+        }
+
+        /* Dashboard Grid: Aktuell Heute */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 1.25rem;
+        }
+
+        .right-column-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 1.4rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.7rem;
+            border-bottom: 1px solid #f1f5f9;
+            gap: 10px;
+        }
+
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .link-chip {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #2563eb;
+            text-decoration: none;
+            background: #eff6ff;
+            padding: 0.3rem 0.7rem;
+            border-radius: 8px;
+        }
+
+        .link-chip:hover { background: #dbeafe; }
+
+        /* Daily Schedule List */
+        .daily-lesson-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .lesson-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.65rem 0.85rem;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            gap: 10px;
+        }
+
+        .lesson-time {
+            font-weight: 800;
+            color: #475569;
+            min-width: 95px;
+            font-size: 0.8rem;
+        }
+
+        .lesson-subject {
+            flex: 1;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .lesson-subject s {
+            color: #ef4444;
+            font-weight: 500;
+            margin-right: 6px;
+        }
+
+        .lesson-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: #dcfce7;
+            color: #15803d;
+            white-space: nowrap;
+        }
+
+        .lesson-badge.frei {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        /* Dienste List */
+        .dienst-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.65rem 0.85rem;
+            background: #f8fafc;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+            gap: 8px;
+        }
+
+        .dienst-role {
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .dienst-person {
+            color: #2563eb;
+            font-weight: 700;
+            background: #eff6ff;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            text-align: right;
+        }
+
+        /* Messages */
+        .message-preview {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 0.9rem;
+            border-radius: 14px;
+            margin-bottom: 0.65rem;
+        }
+
+        .avatar-kss {
+            width: 40px;
+            height: 40px;
+            background: #881337;
+            color: white;
+            font-size: 0.68rem;
+            font-weight: 800;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            line-height: 1.1;
+            flex-shrink: 0;
+        }
+
+        .message-info h4 {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .message-info p {
+            font-size: 0.84rem;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        /* Prüfungen Table */
+        .tabs-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .tab-btn {
+            padding: 0.4rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        .tab-btn.active {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .prufungen-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .prufungen-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        .prufungen-table th {
+            text-align: left;
+            font-size: 0.78rem;
+            color: #64748b;
+            padding: 8px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .prufungen-table td {
+            padding: 11px 8px;
+            font-size: 0.85rem;
+            color: #334155;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0.45rem 0.95rem;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #334155;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Modals */
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 1rem;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.75rem;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.12);
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
+        .modal-card h3 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: #0f172a;
+        }
+
+        .form-group { margin-bottom: 0.9rem; }
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #475569;
+            margin-bottom: 0.35rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.65rem 0.85rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            color: #0f172a;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .datetime-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        /* Custom Select Dropdown */
+        .custom-select-box {
+            position: relative;
+            user-select: none;
+        }
+
+        .custom-select-btn {
+            width: 100%;
+            padding: 0.68rem 0.85rem;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #0f172a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+
+        .custom-select-box.open .custom-select-btn {
+            background: #ffffff;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .custom-select-arrow {
+            font-size: 0.7rem;
+            color: #64748b;
+            transition: transform 0.2s;
+        }
+
+        .custom-select-box.open .custom-select-arrow {
+            transform: rotate(180deg);
+        }
+
+        .custom-select-menu {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+            z-index: 1200;
+            display: none;
+            max-height: 210px;
+            overflow-y: auto;
+        }
+
+        .custom-select-box.open .custom-select-menu {
+            display: block;
+        }
+
+        .custom-select-option {
+            padding: 0.65rem 0.85rem;
+            font-size: 0.88rem;
+            color: #1e293b;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .custom-select-option:hover,
+        .custom-select-option.selected {
+            background: #eff6ff;
+            color: #2563eb;
+            font-weight: 700;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 1.2rem;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        /* Bottom Toast */
+        .bottom-toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translate(-50%, 140%);
+            background: #0f172a;
+            color: #ffffff;
+            padding: 0.85rem 1.35rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 2500;
+            opacity: 0;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+
+        .bottom-toast.show {
+            transform: translate(-50%, 0);
+            opacity: 1;
+        }
+
+        @media (max-width: 850px) {
+            body { flex-direction: column; }
+            #mainNav { width: 100%; }
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .datetime-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Боковое меню из nav.js -->
+    <div id="mainNav"></div>
+
+    <div class="main-content-wrapper">
+        <div class="main-container">
+
+            <!-- Верхняя шапка -->
+            <div class="top-header-card">
+                <div class="header-left">
+                    <h1>Aktuell Heute — Übersicht</h1>
+                    <p id="welcomeSubtitle">Willkommen zurück bei Prestige HQ</p>
+                </div>
+
+                <div class="header-right">
+                    <div class="today-badge">
+                        <span class="material-symbols-outlined" style="font-size: 18px;">calendar_today</span>
+                        <span id="currentDateText">Heute ...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Панель управления для Lehrer и Admin -->
+            <div class="admin-controls" id="adminPanel" style="display: none;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span class="material-symbols-outlined">admin_panel_settings</span>
+                    <span><b>Schnellaktionen:</b> Neue Infos veröffentlichen</span>
+                </div>
+                <div class="admin-actions-group">
+                    <button class="btn-admin-action btn-urgent" onclick="openModal('urgentModal')">
+                        <span class="material-symbols-outlined" style="font-size: 16px;">notification_important</span> 24h Eilmeldung
+                    </button>
+                    <button class="btn-admin-action" onclick="openModal('msgModal')">
+                        <span class="material-symbols-outlined" style="font-size: 16px;">add</span> Wochennachricht
+                    </button>
+                    <button class="btn-admin-action" onclick="openModal('prufungModal')">
+                        <span class="material-symbols-outlined" style="font-size: 16px;">add</span> Prüfung
+                    </button>
+                </div>
+            </div>
+
+            <!-- Срочные сообщения на 24 часа -->
+            <div class="urgent-banner" id="urgentBanner">
+                <div class="urgent-header">
+                    <span class="material-symbols-outlined" style="font-size: 20px;">campaign</span>
+                    Dringende Mitteilung (24 Stunden aktiv)
+                </div>
+                <div id="urgentList"></div>
+            </div>
+
+            <!-- Сетка "Актуально Сегодня": Расписание дня + Дежурства и Быстрая Entschuldigung -->
+            <div class="dashboard-grid">
+                <!-- Левая колонка: Täglicher Stundenplan -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <span class="material-symbols-outlined" style="color: #2563eb;">schedule</span>
+                            <span id="dailyScheduleTitle">Täglicher Stundenplan</span>
+                        </div>
+                        <a href="stundenplan.html" class="link-chip">Ganze Woche →</a>
+                    </div>
+                    <div class="daily-lesson-list" id="dailyLessonsContainer"></div>
+                </div>
+
+                <!-- Правая колонка: Dienste + Entschuldigung (только не для schueler) -->
+                <div class="right-column-stack">
+                    <!-- Dienste auf heute -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <span class="material-symbols-outlined" style="color: #7c3aed;">cleaning_services</span>
+                                Aktuelle Dienste
+                            </div>
+                            <a href="dienste.html" class="link-chip">Alle →</a>
+                        </div>
+                        <div id="diensteList">
+                            <div class="dienst-item">
+                                <span class="dienst-role">Tafeldienst</span>
+                                <span class="dienst-person">Baraschka Frosch &amp; Drons J</span>
+                            </div>
+                            <div class="dienst-item">
+                                <span class="dienst-role">Ordnungsdienst (Zi. 28)</span>
+                                <span class="dienst-person">Zina Owax &amp; X Steve</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Entschuldigung einreichen (запрещено для schueler) -->
+                    <div class="card" id="entschuldigungCard">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <span class="material-symbols-outlined" style="color: #ea580c;">edit_document</span>
+                                Entschuldigung
+                            </div>
+                            <button class="btn-secondary" onclick="openModal('entschuldigungModal')">
+                                <span class="material-symbols-outlined" style="font-size: 16px;">send</span> Schreiben
+                            </button>
+                        </div>
+                        <p style="font-size: 0.83rem; color: #64748b; line-height: 1.45;">
+                            Abwesenheit begründen, um den Status auf <b>„entschuldigt“</b> zu setzen.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wochennachrichten -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <span class="material-symbols-outlined" style="color: #0284c7;">mail</span>
+                        Wochennachrichten
+                    </div>
+                    <a href="mitteilungen.html" class="link-chip">Alle Mitteilungen →</a>
+                </div>
+                <div id="wochennachrichtenList">
+                    <div class="message-preview">
+                        <div class="avatar-kss">K<br>S S</div>
+                        <div class="message-info">
+                            <h4>Frau Österreich &amp; Herr Elite</h4>
+                            <p>Vorbereitung auf das Schulfest läuft! Bitte aktuellen Stundenplan beachten.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prüfungen -->
+            <div class="card">
+                <div class="card-header" style="margin-bottom: 0.4rem;">
+                    <div class="card-title">
+                        <span class="material-symbols-outlined" style="color: #16a34a;">assignment</span>
+                        Prüfungen &amp; Tests
+                    </div>
+                    <a href="pruefungen.html" class="link-chip">Übersicht →</a>
+                </div>
+
+                <div class="tabs-row">
+                    <button class="tab-btn active" id="tabZukunft" onclick="switchPrufTab('zukunft')">In Zukunft</button>
+                    <button class="tab-btn" id="tabAbgeschlossen" onclick="switchPrufTab('abgeschlossen')">Abgeschlossene</button>
+                </div>
+
+                <div class="prufungen-table-wrapper">
+                    <table class="prufungen-table">
+                        <thead>
+                            <tr>
+                                <th>Fach</th>
+                                <th>Prüfungsart</th>
+                                <th>Semester</th>
+                                <th>Lehrer*in</th>
+                                <th>Raum</th>
+                                <th>Datum</th>
+                                <th>Stunde</th>
+                            </tr>
+                        </thead>
+                        <tbody id="prufungenTbody">
+                            <tr>
+                                <td colspan="7" style="text-align: center; color: #94a3b8; padding: 1.5rem;">Keine Prüfungen vorhanden</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MODAL: Срочное сообщение (24h) -->
+    <div class="modal-backdrop" id="urgentModal">
+        <div class="modal-card">
+            <h3>Dringende Eilmeldung (24 Stunden)</h3>
+            <form id="urgentForm">
+                <div class="form-group">
+                    <label>Lehrer*in / Autor</label>
+                    <input type="text" id="urgentAutor" required>
+                </div>
+                <div class="form-group">
+                    <label>Dringende Nachricht (verschwindet nach 24h)</label>
+                    <textarea id="urgentText" rows="3" required placeholder="z.B. Morgen 1. Stunde entfällt wegen Konferenz!"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('urgentModal')">Abbrechen</button>
+                    <button type="submit" class="btn-primary" style="background: #dc2626;">Veröffentlichen</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Новая новость -->
+    <div class="modal-backdrop" id="msgModal">
+        <div class="modal-card">
+            <h3>Neue Wochennachricht</h3>
+            <form id="msgForm">
+                <div class="form-group">
+                    <label>Autor / Verantwortlicher</label>
+                    <input type="text" id="msgAutor" required placeholder="z.B. Frau Österreich">
+                </div>
+                <div class="form-group">
+                    <label>Titel</label>
+                    <input type="text" id="msgTitel" required placeholder="Titel der Nachricht">
+                </div>
+                <div class="form-group">
+                    <label>Nachricht</label>
+                    <textarea id="msgText" rows="4" required placeholder="Inhalt eingeben..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('msgModal')">Abbrechen</button>
+                    <button type="submit" class="btn-primary">Senden</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Новый тест -->
+    <div class="modal-backdrop" id="prufungModal">
+        <div class="modal-card">
+            <h3>Neue Prüfung hinzufügen</h3>
+            <form id="prufungForm">
+                <div class="form-group">
+                    <label>Fach</label>
+                    <input type="text" id="prufFach" required placeholder="z.B. Mathematik">
+                </div>
+                <div class="form-group">
+                    <label>Prüfungsart</label>
+                    <input type="text" id="prufArt" required placeholder="z.B. Klassenarbeit">
+                </div>
+                <div class="form-group">
+                    <label>Lehrer*in</label>
+                    <input type="text" id="prufLehrer" required placeholder="z.B. Herr Elite">
+                </div>
+                <div class="form-group">
+                    <label>Raum</label>
+                    <input type="text" id="prufRaum" placeholder="z.B. Zi. 28">
+                </div>
+                <div class="form-group">
+                    <label>Datum</label>
+                    <input type="date" id="prufDatum" required>
+                </div>
+                <div class="form-group">
+                    <label>Stunde</label>
+                    <input type="text" id="prufStunde" placeholder="z.B. 3. Stunde">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('prufungModal')">Abbrechen</button>
+                    <button type="submit" class="btn-primary">Speichern</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Объяснительная (Entschuldigung) -->
+    <div class="modal-backdrop" id="entschuldigungModal">
+        <div class="modal-card">
+            <h3>Entschuldigung einreichen</h3>
+            <form id="entschuldigungForm">
+                <!-- Кастомный select "Wählen ihre Kind" для родителя / поле для других ролей -->
+                <div class="form-group">
+                    <label id="childFieldLabel">Wählen ihre Kind</label>
+
+                    <div class="custom-select-box" id="childCustomSelect" style="display: none;">
+                        <div class="custom-select-btn" id="childSelectBtn" tabindex="0">
+                            <span id="childSelectValue">Kind auswählen</span>
+                            <span class="custom-select-arrow">▼</span>
+                        </div>
+                        <div class="custom-select-menu" id="childSelectMenu"></div>
+                    </div>
+
+                    <input type="text" id="entStudentName" required placeholder="Name des Schülers">
+                </div>
+
+                <div class="datetime-grid">
+                    <div class="form-group">
+                        <label for="entVon">Von (Datum)</label>
+                        <input type="date" id="entVon" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="entVonZeit">Von (Uhrzeit)</label>
+                        <input type="time" id="entVonZeit" value="07:30" required>
+                    </div>
+                </div>
+
+                <div class="datetime-grid">
+                    <div class="form-group">
+                        <label for="entBis">Bis (Datum)</label>
+                        <input type="date" id="entBis" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="entBisZeit">Bis (Uhrzeit)</label>
+                        <input type="time" id="entBisZeit" value="15:30" required>
+                    </div>
+                </div>
+
+                <!-- Кастомный select Grund + возможность выбрать из списка или написать свой -->
+                <div class="form-group">
+                    <label>Grund (Aus Liste wählen oder eigenen Grund schreiben)</label>
+                    <div class="custom-select-box" id="grundCustomSelect">
+                        <div class="custom-select-btn" id="grundSelectBtn" tabindex="0">
+                            <span id="grundSelectValue">Krankheit</span>
+                            <span class="custom-select-arrow">▼</span>
+                        </div>
+                        <div class="custom-select-menu" id="grundSelectMenu">
+                            <div class="custom-select-option selected" data-value="Krankheit">Krankheit</div>
+                            <div class="custom-select-option" data-value="Arzttermin">Arzttermin</div>
+                            <div class="custom-select-option" data-value="Familienangelegenheit">Familienangelegenheit</div>
+                            <div class="custom-select-option" data-value="Verspätung / Bus">Verspätung / Bus</div>
+                            <div class="custom-select-option" data-value="__CUSTOM__">Eigener Grund...</div>
+                        </div>
+                    </div>
+
+                    <textarea id="entGrund" rows="2" required placeholder="Eigener Grund oder Kommentar..." style="margin-top: 0.55rem;">Krankheit</textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('entschuldigungModal')">Abbrechen</button>
+                    <button type="submit" class="btn-primary">Absenden</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Нижний Toast -->
+    <div class="bottom-toast" id="bottomToast">
+        <span class="material-symbols-outlined" style="color: #4ade80; font-size: 20px;">check_circle</span>
+        <span id="bottomToastText">Erlediigt...</span>
+    </div>
+
+    <script src="nav.js" defer></script>
+    <script>
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwBXIK3UisJjjHo1Ak3n4QuctQ9tzyx-b_gQ5uRcpbI-Ae3yMmqSb2QQ5Kxb9DOTuvt/exec";
+        let allPrufungen = [];
+        let toastTimer = null;
+
+        function showBottomToast(message = "Erlediigt...") {
+            const toast = document.getElementById("bottomToast");
+            const textEl = document.getElementById("bottomToastText");
+            textEl.textContent = message;
+            toast.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove("show");
+            }, 3000);
+        }
+
+        function getTodayIsoDate() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, "0");
+            const d = String(now.getDate()).padStart(2, "0");
+            return `${y}-${m}-${d}`;
+        }
+
+        function setDefaultEntschuldigungValues() {
+            const today = getTodayIsoDate();
+            document.getElementById("entVon").value = today;
+            document.getElementById("entBis").value = today;
+            document.getElementById("entVonZeit").value = "07:30";
+            document.getElementById("entBisZeit").value = "15:30";
+
+            // Сбрасываем Grund на первый вариант из списка
+            const grundMenu = document.getElementById("grundSelectMenu");
+            const firstOpt = grundMenu.querySelector('.custom-select-option[data-value="Krankheit"]');
+            if (firstOpt) {
+                grundMenu.querySelectorAll(".custom-select-option").forEach(o => o.classList.remove("selected"));
+                firstOpt.classList.add("selected");
+                document.getElementById("grundSelectValue").textContent = "Krankheit";
+                document.getElementById("entGrund").value = "Krankheit";
+            }
+        }
+
+        function getParentChildrenList() {
+            let userData = {};
+            try {
+                userData = JSON.parse(sessionStorage.getItem("userData") || "{}");
+            } catch (e) {
+                userData = {};
+            }
+
+            let savedList = [];
+            try {
+                savedList = JSON.parse(sessionStorage.getItem("parentChildren") || "[]");
+            } catch (e) {
+                savedList = [];
+            }
+
+            const raw = [
+                ...(Array.isArray(savedList) ? savedList : []),
+                userData.kindName,
+                userData.secondKindName,
+                userData.secondkindName
+            ];
+
+            return Array.from(new Set(
+                raw.map(v => (typeof v === "string" ? v.trim() : "")).filter(Boolean)
+            ));
+        }
+
+        // 1. АВТОРИЗАЦИЯ И РОЛИ
+        const isLoggedIn = sessionStorage.getItem("isLoggedIn");
+        const rawRole = (sessionStorage.getItem("userRole") || "schueler").toLowerCase();
+        const userRole = (rawRole === "student" || rawRole === "child" || rawRole === "schüler") ? "schueler" : rawRole;
+        const userName = sessionStorage.getItem("userName") || "Benutzer";
+
+        if (!isLoggedIn || isLoggedIn !== "true") {
+            window.location.href = "login.html";
+        } else {
+            document.getElementById("welcomeSubtitle").textContent = `Angemeldet als ${userName}`;
+            document.getElementById("urgentAutor").value = userName;
+            document.getElementById("msgAutor").value = userName;
+
+            if (userRole === "admin" || userRole === "lehrer") {
+                document.getElementById("adminPanel").style.display = "flex";
+            }
+
+            // Ученик не имеет права подавать объяснительную
+            const entCard = document.getElementById("entschuldigungCard");
+            if (userRole === "schueler" && entCard) {
+                entCard.style.display = "none";
+            }
+
+            setupChildCustomSelect();
+            setupGrundCustomSelect();
+            setDefaultEntschuldigungValues();
+            updateChildContext();
+            window.addEventListener("activeChildChanged", updateChildContext);
+        }
+
+        function setupChildCustomSelect() {
+            const box = document.getElementById("childCustomSelect");
+            const btn = document.getElementById("childSelectBtn");
+            const menu = document.getElementById("childSelectMenu");
+            const valueLabel = document.getElementById("childSelectValue");
+            const hiddenInput = document.getElementById("entStudentName");
+            const fieldLabel = document.getElementById("childFieldLabel");
+
+            if (userRole !== "eltern") {
+                fieldLabel.textContent = "Name des Schülers";
+                box.style.display = "none";
+                hiddenInput.style.display = "block";
+                return;
+            }
+
+            fieldLabel.textContent = "Wählen ihre Kind";
+            const children = getParentChildrenList();
+
+            if (children.length === 0) {
+                box.style.display = "none";
+                hiddenInput.style.display = "block";
+                hiddenInput.readOnly = false;
+                return;
+            }
+
+            box.style.display = "block";
+            hiddenInput.style.display = "none";
+
+            const activeSaved = sessionStorage.getItem("activeChildName");
+            const initialChild = (activeSaved && children.includes(activeSaved)) ? activeSaved : children[0];
+            hiddenInput.value = initialChild;
+            valueLabel.textContent = initialChild;
+            sessionStorage.setItem("activeChildName", initialChild);
+
+            menu.innerHTML = children.map(child => `
+                <div class="custom-select-option ${child === initialChild ? "selected" : ""}" data-value="${child.replace(/"/g, "&quot;")}">
+                    ${child}
+                </div>
+            `).join("");
+
+            menu.querySelectorAll(".custom-select-option").forEach(opt => {
+                opt.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    const chosen = opt.getAttribute("data-value");
+                    hiddenInput.value = chosen;
+                    valueLabel.textContent = chosen;
+                    sessionStorage.setItem("activeChildName", chosen);
+                    menu.querySelectorAll(".custom-select-option").forEach(o => o.classList.remove("selected"));
+                    opt.classList.add("selected");
+                    box.classList.remove("open");
+                    window.dispatchEvent(new CustomEvent("activeChildChanged", { detail: { childName: chosen } }));
+                });
+            });
+
+            btn.onclick = (e) => {
+                e.stopPropagation();
+                document.getElementById("grundCustomSelect").classList.remove("open");
+                box.classList.toggle("open");
+            };
+        }
+
+        function setupGrundCustomSelect() {
+            const box = document.getElementById("grundCustomSelect");
+            const btn = document.getElementById("grundSelectBtn");
+            const menu = document.getElementById("grundSelectMenu");
+            const valueLabel = document.getElementById("grundSelectValue");
+            const grundTextarea = document.getElementById("entGrund");
+
+            btn.onclick = (e) => {
+                e.stopPropagation();
+                document.getElementById("childCustomSelect").classList.remove("open");
+                box.classList.toggle("open");
+            };
+
+            menu.querySelectorAll(".custom-select-option").forEach(opt => {
+                opt.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    const val = opt.getAttribute("data-value");
+                    menu.querySelectorAll(".custom-select-option").forEach(o => o.classList.remove("selected"));
+                    opt.classList.add("selected");
+                    box.classList.remove("open");
+
+                    if (val === "__CUSTOM__") {
+                        valueLabel.textContent = "Eigener Grund...";
+                        grundTextarea.value = "";
+                        grundTextarea.placeholder = "Schreiben Sie Ihren eigenen Grund...";
+                        grundTextarea.focus();
+                    } else {
+                        valueLabel.textContent = val;
+                        grundTextarea.value = val;
+                    }
+                });
+            });
+
+            grundTextarea.addEventListener("input", () => {
+                const typed = grundTextarea.value.trim();
+                const presetValues = ["Krankheit", "Arzttermin", "Familienangelegenheit", "Verspätung / Bus"];
+                if (!presetValues.includes(typed)) {
+                    valueLabel.textContent = typed ? "Eigener Grund..." : "Eigener Grund...";
+                }
+            });
+
+            document.addEventListener("click", () => {
+                document.getElementById("childCustomSelect").classList.remove("open");
+                document.getElementById("grundCustomSelect").classList.remove("open");
+            });
+        }
+
+        function updateChildContext() {
+            const activeChild = sessionStorage.getItem("activeChildName");
+            const studentInput = document.getElementById("entStudentName");
+            const valueLabel = document.getElementById("childSelectValue");
+            const menu = document.getElementById("childSelectMenu");
+
+            if (userRole === "eltern" && activeChild) {
+                studentInput.value = activeChild;
+                if (valueLabel) valueLabel.textContent = activeChild;
+                if (menu) {
+                    menu.querySelectorAll(".custom-select-option").forEach(opt => {
+                        opt.classList.toggle("selected", opt.getAttribute("data-value") === activeChild);
+                    });
+                }
+            }
+        }
+
+        // 2. ДИНАМИЧЕСКАЯ ДАТА И РАСПИСАНИЕ НА СЕГОДНЯ
+        const weeklyScheduleData = {
+            1: {
+                dayName: "Montag",
+                lessons: [
+                    { time: "1. (07:30)", old: "Physik / Chemie", current: "Entfällt", status: "frei" },
+                    { time: "2. (08:15)", old: "Deutsch", current: "Zusatz: Schulfest (Zi. 28)", status: "aktiv" },
+                    { time: "3.–4. (09:20)", old: "Mathematik", current: "Zusatz: Schulfest (Elite, Zi. 28)", status: "aktiv" },
+                    { time: "5.–6. (11:10)", old: "WBS", current: "Zusatz: Schulfest (Onsk, Zi. 28)", status: "aktiv" },
+                    { time: "7. (12:40)", old: "Lernzeit", current: "Entfällt", status: "frei" }
+                ]
+            },
+            2: {
+                dayName: "Dienstag",
+                lessons: [
+                    { time: "1.–2. (07:30)", old: "", current: "Kosmostunde (Kosmo, PH1)", status: "aktiv" },
+                    { time: "3.–4. (09:20)", old: "", current: "Russisch (Knobloch, Zi. 23)", status: "aktiv" },
+                    { time: "5. (11:10)", old: "", current: "Technik (Astro, Te1 — Anwesend)", status: "aktiv" },
+                    { time: "6. (11:55)", old: "AES", current: "Entfällt", status: "frei" },
+                    { time: "8. (13:45)", old: "Lernzeit", current: "Entfällt", status: "frei" }
+                ]
+            },
+            3: {
+                dayName: "Mittwoch",
+                lessons: [
+                    { time: "1.–2. (07:30)", old: "Religion / Ethik", current: "Zusatz: Wissenschälfter (Zi. 23)", status: "aktiv" },
+                    { time: "3.–5. (09:20)", old: "Geo / GK / Deutsch", current: "Zusatz: Elite (Zi. 23)", status: "aktiv" },
+                    { time: "6. (11:55)", old: "Lernzeit", current: "Entfällt", status: "frei" },
+                    { time: "8. (13:45)", old: "Sport m / w", current: "Entfällt", status: "frei" }
+                ]
+            },
+            4: {
+                dayName: "Donnerstag",
+                lessons: [
+                    { time: "1.–2. (07:30)", old: "Deutsch", current: "Klassenstunde (Elite, Zi. 28)", status: "aktiv" },
+                    { time: "3.–4. (09:20)", old: "Russisch / Mathe", current: "Vertretung: Elite (Zi. 28)", status: "aktiv" },
+                    { time: "5. (11:10)", old: "", current: "Bausteine-Fitness / Kunst", status: "aktiv" },
+                    { time: "6. (11:55)", old: "Bausteine-Fitness", current: "GLZ Wissenschälfter (Zi. 30, 12:15–13:15)", status: "aktiv" },
+                    { time: "7. (12:40)", old: "Lernzeit", current: "Entfällt", status: "frei" }
+                ]
+            },
+            5: {
+                dayName: "Freitag",
+                lessons: [
+                    { time: "1. (07:30)", old: "Biologie", current: "Komplett Frei", status: "frei" },
+                    { time: "2. (08:15)", old: "Musik", current: "20 min Musikpräsentationen (Aquarium)", status: "aktiv" },
+                    { time: "3.–6. (09:20)", old: "Geschichte / Info", current: "Klassenstunde (Elite, Zi. 28)", status: "aktiv" },
+                    { time: "7. (12:40)", old: "Förder / Silentium", current: "Entfällt / Silentium bis 13:10", status: "frei" }
+                ]
+            }
+        };
+
+        function renderTodayOverview() {
+            const now = new Date();
+            const day = String(now.getDate()).padStart(2, "0");
+            const month = String(now.getMonth() + 1).padStart(2, "0");
+            const year = now.getFullYear();
+            const weekDaysDe = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+            const dayIndex = now.getDay();
+
+            document.getElementById("currentDateText").textContent = `${weekDaysDe[dayIndex]}, ${day}.${month}.${year}`;
+
+            const container = document.getElementById("dailyLessonsContainer");
+            const titleEl = document.getElementById("dailyScheduleTitle");
+
+            const targetDay = (dayIndex === 0 || dayIndex === 6) ? 1 : dayIndex;
+            const dayInfo = weeklyScheduleData[targetDay];
+            titleEl.textContent = (dayIndex === 0 || dayIndex === 6)
+                ? "Wochenende — Vorschau Montag"
+                : `Stundenplan Heute (${dayInfo.dayName})`;
+
+            container.innerHTML = dayInfo.lessons.map(l => `
+                <div class="lesson-row">
+                    <span class="lesson-time">${l.time}</span>
+                    <span class="lesson-subject">
+                        ${l.old ? `<s>${l.old}</s>` : ""}
+                        ${l.current}
+                    </span>
+                    <span class="lesson-badge ${l.status === "frei" ? "frei" : ""}">
+                        ${l.status === "frei" ? "Frei / Entfällt" : "Aktiv"}
+                    </span>
+                </div>
+            `).join("");
+        }
+        renderTodayOverview();
+        setInterval(renderTodayOverview, 60000);
+
+        // 3. МОДАЛЬНЫЕ ОКНА (с защитой роли schueler для Entschuldigung)
+        function openModal(id) {
+            if (id === "entschuldigungModal") {
+                if (userRole === "schueler") {
+                    alert("Schüler dürfen keine Entschuldigung einreichen.");
+                    return;
+                }
+                setDefaultEntschuldigungValues();
+                setupChildCustomSelect();
+            }
+            document.getElementById(id).style.display = "flex";
+        }
+        function closeModal(id) {
+            document.getElementById(id).style.display = "none";
+        }
+
+        // 4. ЗАГРУЗКА ДАННЫХ ИЗ GOOGLE SPREADSHEET
+        async function fetchEilmeldungen() {
+            let localAlerts = JSON.parse(localStorage.getItem("localEilmeldungen") || "[]");
+            const now = Date.now();
+            localAlerts = localAlerts.filter(a => (now - a.ts) <= 24 * 60 * 60 * 1000);
+            localStorage.setItem("localEilmeldungen", JSON.stringify(localAlerts));
+
+            let combinedAlerts = [...localAlerts];
+
+            if (GOOGLE_SCRIPT_URL) {
+                try {
+                    const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=getEilmeldungen`);
+                    const json = await res.json();
+                    if (json.status === "success" && Array.isArray(json.data)) {
+                        combinedAlerts = [...json.data, ...localAlerts];
+                    }
+                } catch (err) {
+                    console.error("Eilmeldungen fetch error:", err);
+                }
+            }
+
+            const banner = document.getElementById("urgentBanner");
+            const list = document.getElementById("urgentList");
+
+            if (combinedAlerts.length > 0) {
+                banner.style.display = "flex";
+                list.innerHTML = combinedAlerts.map(a => `
+                    <div class="urgent-item">
+                        <div><b>${a.text}</b></div>
+                        <div class="urgent-meta">Von ${a.autor} • ${a.zeit || "Gerade eben"} (gültig 24 Std.)</div>
+                    </div>
+                `).join("");
+            } else {
+                banner.style.display = "none";
+            }
+        }
+
+        async function fetchDienste() {
+            if (!GOOGLE_SCRIPT_URL) return;
+            try {
+                const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=getDienste`);
+                const json = await res.json();
+                if (json.status === "success" && json.data.length > 0) {
+                    document.getElementById("diensteList").innerHTML = json.data.map(d => `
+                        <div class="dienst-item">
+                            <span class="dienst-role">${d.dienst}</span>
+                            <span class="dienst-person">${d.personen}</span>
+                        </div>
+                    `).join("");
+                }
+            } catch (err) { console.error("Dienste fetch error:", err); }
+        }
+
+        async function fetchWochennachrichten() {
+            if (!GOOGLE_SCRIPT_URL) return;
+            try {
+                const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=getWochennachrichten`);
+                const json = await res.json();
+                if (json.status === "success" && json.data.length > 0) {
+                    const listContainer = document.getElementById("wochennachrichtenList");
+                    listContainer.innerHTML = json.data.map(m => `
+                        <div class="message-preview">
+                            <div class="avatar-kss">K<br>S S</div>
+                            <div class="message-info">
+                                <h4>${m.autor} <small style="color:#94a3b8">(${m.datum})</small></h4>
+                                <p><b>${m.titel}:</b> ${m.text}</p>
+                            </div>
+                        </div>
+                    `).join("");
+                }
+            } catch (err) { console.error("Fehler beim Laden der Nachrichten:", err); }
+        }
+
+        async function fetchPrufungen() {
+            if (!GOOGLE_SCRIPT_URL) return;
+            try {
+                const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=getPrufungen`);
+                const json = await res.json();
+                if (json.status === "success") {
+                    allPrufungen = json.data;
+                    renderPrufungen("zukunft");
+                }
+            } catch (err) { console.error("Fehler beim Laden der Prüfungen:", err); }
+        }
+
+        function renderPrufungen(filterStatus) {
+            const tbody = document.getElementById("prufungenTbody");
+            const filtered = allPrufungen.filter(p => p.status === filterStatus);
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #94a3b8; padding: 1.5rem;">Keine Prüfungen vorhanden</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(p => `
+                <tr>
+                    <td><b>${p.fach}</b></td>
+                    <td>${p.art}</td>
+                    <td>${p.semester}</td>
+                    <td>${p.lehrer}</td>
+                    <td>${p.raum}</td>
+                    <td>${p.datum}</td>
+                    <td>${p.stunde}</td>
+                </tr>
+            `).join("");
+        }
+
+        function switchPrufTab(tabType) {
+            document.getElementById("tabAbgeschlossen").classList.toggle("active", tabType === "abgeschlossen");
+            document.getElementById("tabZukunft").classList.toggle("active", tabType === "zukunft");
+            renderPrufungen(tabType);
+        }
+
+        // 5. ОТПРАВКА ФОРМ
+        document.getElementById("urgentForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+            const autor = document.getElementById("urgentAutor").value;
+            const text = document.getElementById("urgentText").value;
+
+            const localAlerts = JSON.parse(localStorage.getItem("localEilmeldungen") || "[]");
+            localAlerts.unshift({ autor, text, ts: Date.now(), zeit: "Heute" });
+            localStorage.setItem("localEilmeldungen", JSON.stringify(localAlerts));
+
+            await sendToGoogle({ action: "addEilmeldung", autor, text, userRole });
+            closeModal("urgentModal");
+            document.getElementById("urgentText").value = "";
+            fetchEilmeldungen();
+            showBottomToast("Erlediigt...");
+        });
+
+        document.getElementById("msgForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+            const payload = {
+                action: "addWochennachricht",
+                autor: document.getElementById("msgAutor").value,
+                titel: document.getElementById("msgTitel").value,
+                text: document.getElementById("msgText").value,
+                userRole
+            };
+            await sendToGoogle(payload);
+            closeModal("msgModal");
+            fetchWochennachrichten();
+            showBottomToast("Erlediigt...");
+        });
+
+        document.getElementById("prufungForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+            const payload = {
+                action: "addPrufung",
+                fach: document.getElementById("prufFach").value,
+                art: document.getElementById("prufArt").value,
+                lehrer: document.getElementById("prufLehrer").value,
+                raum: document.getElementById("prufRaum").value,
+                datum: document.getElementById("prufDatum").value,
+                stunde: document.getElementById("prufStunde").value,
+                userRole
+            };
+            await sendToGoogle(payload);
+            closeModal("prufungModal");
+            fetchPrufungen();
+            showBottomToast("Erlediigt...");
+        });
+
+        document.getElementById("entschuldigungForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+            if (userRole === "schueler") {
+                alert("Schüler dürfen keine Entschuldigung einreichen.");
+                closeModal("entschuldigungModal");
+                return;
+            }
+
+            const vonDate = document.getElementById("entVon").value;
+            const vonTime = document.getElementById("entVonZeit").value || "07:30";
+            const bisDate = document.getElementById("entBis").value;
+            const bisTime = document.getElementById("entBisZeit").value || "15:30";
+            const grund = document.getElementById("entGrund").value.trim();
+
+            const payload = {
+                action: "addEntschuldigung",
+                studentName: document.getElementById("entStudentName").value.trim(),
+                von: vonDate,
+                vonZeit: vonTime,
+                bis: bisDate,
+                bisZeit: bisTime,
+                grund: `${grund} (${vonTime} – ${bisTime})`,
+                userRole
+            };
+
+            await sendToGoogle(payload);
+            closeModal("entschuldigungModal");
+            showBottomToast("Erlediigt...");
+        });
+
+        async function sendToGoogle(data) {
+            if (!GOOGLE_SCRIPT_URL) return;
+            try {
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data)
+                });
+            } catch (err) {
+                console.error("Fehler beim Senden:", err);
+            }
+        }
+
+        // Инициализация
+        fetchEilmeldungen();
+        fetchDienste();
+        fetchWochennachrichten();
+        fetchPrufungen();
+    </script>
+</body>
+</html>

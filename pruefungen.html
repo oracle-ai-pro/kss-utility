@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prestige HQ | Prüfungen 7d</title>
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        #mainNav {
+            width: 260px;
+            flex-shrink: 0;
+        }
+
+        .main-content-wrapper {
+            flex: 1;
+            padding: 1.75rem 1.25rem;
+            overflow-y: auto;
+        }
+
+        .page-shell {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 1.35rem 1.75rem;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .header-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: #eff6ff;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .page-header h1 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .page-header p {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .container {
+            width: 100%;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+            overflow: visible;
+            animation: fadeIn 0.35s ease-out;
+        }
+
+        /* --- Top Bar Navigation --- */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.1rem 1.4rem;
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            border-radius: 20px 20px 0 0;
+            gap: 12px;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .nav-btn {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            cursor: pointer;
+            color: #334155;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            transition: all 0.15s;
+        }
+
+        .nav-btn:hover {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+
+        .date-display {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 0.55rem 1.1rem;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #1e293b;
+            min-width: 195px;
+            text-align: center;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+        }
+
+        .date-display:hover {
+            background: #dbeafe;
+            border-color: #93c5fd;
+        }
+
+        .today-btn {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            padding: 0.55rem 0.9rem;
+            border-radius: 12px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .today-btn:hover {
+            background: #f1f5f9;
+        }
+
+        /* Custom Calendar Popover */
+        .calendar-popover {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 44px;
+            width: 296px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 16px;
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+            padding: 12px;
+            z-index: 400;
+        }
+
+        .calendar-popover.open {
+            display: block;
+        }
+
+        .cal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .cal-month-title {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .cal-mini-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .cal-mini-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .cal-weekdays,
+        .cal-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            text-align: center;
+        }
+
+        .cal-weekdays span {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #64748b;
+            padding: 4px 0;
+        }
+
+        .cal-day-btn {
+            height: 32px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            background: #f8fafc;
+            color: #1e293b;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .cal-day-btn:hover {
+            background: #eff6ff;
+            border-color: #93c5fd;
+        }
+
+        .cal-day-btn.muted {
+            color: #94a3b8;
+            background: transparent;
+        }
+
+        .cal-day-btn.selected {
+            background: #2563eb;
+            color: #ffffff;
+            font-weight: 800;
+        }
+
+        /* --- Custom Selects --- */
+        .custom-select-wrapper {
+            position: relative;
+            user-select: none;
+        }
+
+        .custom-select-trigger {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.55rem 1rem;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #334155;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .custom-select-trigger:after {
+            content: '▼';
+            font-size: 0.65rem;
+            color: #64748b;
+            transition: transform 0.2s;
+        }
+
+        .custom-select-wrapper.open .custom-select-trigger {
+            background: #ffffff;
+            border-color: #2563eb;
+        }
+
+        .custom-select-wrapper.open .custom-select-trigger:after {
+            transform: rotate(180deg);
+        }
+
+        .custom-options {
+            position: absolute;
+            top: calc(100% + 6px);
+            right: 0;
+            min-width: 155px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s ease;
+        }
+
+        .custom-select-wrapper.open .custom-options {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .custom-option {
+            padding: 0.65rem 1rem;
+            cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #334155;
+            transition: background 0.15s;
+        }
+
+        .custom-option:hover {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        /* --- Filter & Collapse Section --- */
+        .filter-section {
+            padding: 1.15rem 1.4rem 0.6rem 1.4rem;
+            background: #ffffff;
+        }
+
+        .title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 0.9rem;
+        }
+
+        .collapse-title-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            border: none;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #0f172a;
+            cursor: pointer;
+            padding: 4px 6px;
+            border-radius: 10px;
+        }
+
+        .collapse-title-btn:hover {
+            background: #f1f5f9;
+        }
+
+        .collapse-arrow {
+            display: inline-flex;
+            transition: transform 0.2s ease;
+        }
+
+        .collapse-arrow.collapsed {
+            transform: rotate(-90deg);
+        }
+
+        .collapsible-body.collapsed {
+            display: none;
+        }
+
+        .controls-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 0.85rem;
+        }
+
+        .status-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0.52rem 1rem;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            border: 1px solid #cbd5e1;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #f8fafc;
+            color: #475569;
+        }
+
+        .tab-btn.active-completed {
+            background: #22c55e;
+            border-color: #22c55e;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.25);
+        }
+
+        .tab-btn.active-future {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        .type-filter-select {
+            padding: 0.52rem 0.85rem;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a;
+            font-size: 0.86rem;
+            font-weight: 700;
+        }
+
+        /* --- Table Styling --- */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .prufungen-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            min-width: 820px;
+        }
+
+        .prufungen-table th {
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 0.85rem 1.2rem;
+            border-bottom: 1px solid #e2e8f0;
+            white-space: nowrap;
+        }
+
+        .prufungen-table td {
+            padding: 0.95rem 1.2rem;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.9rem;
+            color: #1e293b;
+        }
+
+        .prufungen-table tr:hover {
+            background: #f8fafc;
+        }
+
+        .type-pill {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        .grade-badge {
+            display: inline-block;
+            background: #dcfce7;
+            color: #15803d;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+        }
+
+        .empty-row {
+            text-align: center;
+            color: #64748b;
+            padding: 2.2rem 1rem !important;
+            font-weight: 600;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 850px) {
+            body {
+                flex-direction: column;
+            }
+            #mainNav {
+                width: 100%;
+            }
+            .main-content-wrapper {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="mainNav"></div>
+
+    <div class="main-content-wrapper">
+        <div class="page-shell">
+            <div class="page-header">
+                <div class="header-title-wrap">
+                    <div class="header-icon">
+                        <span class="material-symbols-outlined">assignment</span>
+                    </div>
+                    <div>
+                        <h1>Prüfungen · Tests, Klassenarbeiten &amp; Vorträge</h1>
+                        <p>Abgeschlossene und zukünftige Leistungsnachweise · Klasse 7d</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container">
+                <!-- Top Navigation -->
+                <div class="top-bar">
+                    <div class="nav-controls">
+                        <button type="button" class="nav-btn" onclick="navigateDate(-1)" title="Zurück">
+                            <span class="material-symbols-outlined">arrow_back</span>
+                        </button>
+
+                        <div class="date-display" id="currentDateDisplay" title="Kalender öffnen"></div>
+
+                        <button type="button" class="nav-btn" onclick="navigateDate(1)" title="Weiter">
+                            <span class="material-symbols-outlined">arrow_forward</span>
+                        </button>
+
+                        <button type="button" class="today-btn" id="jumpTodayBtn">Heute</button>
+
+                        <!-- Custom Calendar Popover -->
+                        <div class="calendar-popover" id="calendarPopover">
+                            <div class="cal-head">
+                                <button type="button" class="cal-mini-btn" id="calPrevMonthBtn">&lt;</button>
+                                <div class="cal-month-title" id="calMonthTitle">November 2026</div>
+                                <button type="button" class="cal-mini-btn" id="calNextMonthBtn">&gt;</button>
+                            </div>
+                            <div class="cal-weekdays">
+                                <span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
+                            </div>
+                            <div class="cal-days" id="calDaysGrid"></div>
+                        </div>
+                    </div>
+
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                        <!-- Custom View Select -->
+                        <div class="custom-select-wrapper" id="viewSelect">
+                            <div class="custom-select-trigger" id="viewSelectTrigger">Semester</div>
+                            <div class="custom-options">
+                                <div class="custom-option" onclick="selectView('Woche')">Woche</div>
+                                <div class="custom-option" onclick="selectView('Monat')">Monat</div>
+                                <div class="custom-option" onclick="selectView('Semester')">Semester</div>
+                            </div>
+                        </div>
+
+                        <!-- Reports Dropdown -->
+                        <div class="custom-select-wrapper" id="reportsSelect">
+                            <div class="custom-select-trigger">Berichte</div>
+                            <div class="custom-options">
+                                <div class="custom-option" onclick="window.print()">Übersicht drucken</div>
+                                <div class="custom-option" onclick="switchTab('completed')">Abgeschlossene zeigen</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter & Header -->
+                <div class="filter-section">
+                    <div class="title-row">
+                        <button type="button" class="collapse-title-btn" id="togglePrufungenCollapseBtn" aria-expanded="true">
+                            <span class="collapse-arrow" id="prufungenCollapseArrow">
+                                <span class="material-symbols-outlined">expand_more</span>
+                            </span>
+                            <span id="totalTitle">Prüfungen (0)</span>
+                        </button>
+                        <span style="font-size:0.78rem;color:#64748b;">Ansicht wird für Gerät &amp; Account gespeichert</span>
+                    </div>
+
+                    <div class="collapsible-body" id="prufungenCollapsibleBody">
+                        <div class="controls-row">
+                            <div class="status-tabs">
+                                <button type="button" class="tab-btn active-completed" id="btnAbgeschlossen" onclick="switchTab('completed')">
+                                    Abgeschlossene (<span id="countCompleted">0</span>)
+                                </button>
+                                <button type="button" class="tab-btn" id="btnZukunft" onclick="switchTab('future')">
+                                    In Zukunft (<span id="countFuture">0</span>)
+                                </button>
+                            </div>
+
+                            <select id="typeFilterSelect" class="type-filter-select" onchange="renderPrufungen()">
+                                <option value="ALL">Alle Arten (Test, KA, Vortrag)</option>
+                                <option value="Test">Test</option>
+                                <option value="Klassenarbeit">Klassenarbeit</option>
+                                <option value="Vortrag">Vortrag</option>
+                            </select>
+                        </div>
+
+                        <!-- Table View -->
+                        <div class="table-responsive">
+                            <table class="prufungen-table">
+                                <thead>
+                                    <tr>
+                                        <th>Fächer</th>
+                                        <th>Prüfungsart</th>
+                                        <th>Klasse</th>
+                                        <th>Lehrkraft</th>
+                                        <th>Raum</th>
+                                        <th>Datum | Text</th>
+                                        <th>Note</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="prufungenTbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="nav.js" defer></script>
+    <script>
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwBXIK3UisJjjHo1Ak3n4QuctQ9tzyx-b_gQ5uRcpbI-Ae3yMmqSb2QQ5Kxb9DOTuvt/exec";
+        const DEVICE_ID_KEY = "prestigeDeviceId_v1";
+
+        const userRole = String(sessionStorage.getItem("userRole") || "schueler").trim().toLowerCase();
+        const userName = String(sessionStorage.getItem("userName") || "Benutzer").trim();
+
+        function getDeviceId() {
+            let id = localStorage.getItem(DEVICE_ID_KEY);
+            if (!id) {
+                id = "dev_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
+                localStorage.setItem(DEVICE_ID_KEY, id);
+            }
+            return id;
+        }
+
+        function getCollapseKey() {
+            return `pruefungenCollapsed_v1_${getDeviceId()}_${encodeURIComponent(userRole)}_${encodeURIComponent(userName)}`;
+        }
+
+        function startOfDay(d) {
+            return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        }
+
+        function toIsoDate(d) {
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
+        function parseIsoDate(iso) {
+            const [y, m, d] = String(iso).split('-').map(Number);
+            return new Date(y, (m || 1) - 1, d || 1);
+        }
+
+        function normalizeArt(rawArt) {
+            const val = String(rawArt || '').trim();
+            const low = val.toLowerCase();
+            if (low.includes('test')) return 'Test';
+            if (low.includes('klassenarbeit') || low === 'ka') return 'Klassenarbeit';
+            if (low.includes('vortrag') || low.includes('präsentation')) return 'Vortrag';
+            return val || 'Test';
+        }
+
+        // Fallback items if remote table is empty or unreachable
+        let prufungenData = [
+            {
+                fach: "Mathematik",
+                art: "Klassenarbeit",
+                klasse: "7d",
+                lehrkraft: "Hr. Elite",
+                raum: "Kl.zi",
+                dateObj: new Date("2026-10-20"),
+                datumText: "20.10.2026 - Terme & Gleichungen",
+                note: "-"
+            },
+            {
+                fach: "Deutsch",
+                art: "Vortrag",
+                klasse: "7d",
+                lehrkraft: "Hr. Wissenschälfter",
+                raum: "24",
+                dateObj: new Date("2026-11-18"),
+                datumText: "18.11.2026 - Referat / Kurzvortrag",
+                note: "-"
+            },
+            {
+                fach: "Geschichte",
+                art: "Test",
+                klasse: "7d",
+                lehrkraft: "Fr. Pumponchik",
+                raum: "Kl.zi",
+                dateObj: new Date("2026-12-08"),
+                datumText: "08.12.2026 - Kurzkontrolle Mittelalter",
+                note: "-"
+            },
+            {
+                fach: "Biologie",
+                art: "Klassenarbeit",
+                klasse: "7d",
+                lehrkraft: "Schule",
+                raum: "Kl.zi",
+                dateObj: new Date("2026-12-15"),
+                datumText: "15.12.2026 - Klassenarbeit",
+                note: "-"
+            }
+        ];
+
+        function computeStatus(item) {
+            if (item.status === 'completed' || item.status === 'future') return item.status;
+            const today = startOfDay(new Date());
+            const itemDay = startOfDay(item.dateObj);
+            return itemDay <= today ? 'completed' : 'future';
+        }
+
+        let currentTab = 'completed';
+        let currentMode = 'Semester';
+        let currentDate = startOfDay(new Date());
+        let calendarViewDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setupCollapse();
+            setupCustomSelects();
+            setupCalendarPopover();
+            updateDateRangeDisplay();
+            renderPrufungen();
+            loadRemotePrufungen();
+        });
+
+        function setupCollapse() {
+            const key = getCollapseKey();
+            const btn = document.getElementById('togglePrufungenCollapseBtn');
+            const arrow = document.getElementById('prufungenCollapseArrow');
+            const body = document.getElementById('prufungenCollapsibleBody');
+
+            function setState(collapsed) {
+                body.classList.toggle('collapsed', collapsed);
+                arrow.classList.toggle('collapsed', collapsed);
+                btn.setAttribute('aria-expanded', String(!collapsed));
+            }
+
+            setState(localStorage.getItem(key) === 'true');
+            btn.addEventListener('click', () => {
+                const next = !body.classList.contains('collapsed');
+                localStorage.setItem(key, String(next));
+                setState(next);
+            });
+        }
+
+        async function loadRemotePrufungen() {
+            if (!GOOGLE_SCRIPT_URL) return;
+            try {
+                const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=getPrufungen`);
+                const json = await res.json();
+                if (json && json.status === 'success' && Array.isArray(json.data) && json.data.length > 0) {
+                    const mapped = json.data.map(row => {
+                        const rawDate = row.datum || row.date || '2026-11-01';
+                        const parsed = /^\d{4}-\d{2}-\d{2}$/.test(String(rawDate).trim())
+                            ? parseIsoDate(String(rawDate).trim())
+                            : new Date(rawDate);
+                        const validDate = isNaN(parsed.getTime()) ? new Date() : parsed;
+                        return {
+                            fach: row.fach || 'Fach',
+                            art: normalizeArt(row.art || row.typ || 'Test'),
+                            klasse: row.klasse || '7d',
+                            lehrkraft: row.lehrkraft || row.lehrer || '-',
+                            raum: row.raum || '-',
+                            dateObj: validDate,
+                            datumText: row.datumText || `${formatDate(validDate)}${row.text ? ' - ' + row.text : ''}`,
+                            note: row.note && String(row.note).trim() !== '' ? String(row.note).trim() : '-'
+                        };
+                    });
+                    prufungenData = mapped;
+                    renderPrufungen();
+                }
+            } catch (_) {}
+        }
+
+        function formatDate(d) {
+            const day = String(d.getDate()).padStart(2, '0');
+            const month = String(d.getMonth() + 1).padStart(2, '0');
+            return `${day}.${month}.${d.getFullYear()}`;
+        }
+
+        function getDateRange() {
+            let start = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate());
+            let end = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate(), 23, 59, 59, 999);
+
+            if (currentMode === 'Monat') {
+                start = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
+                end = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0, 23, 59, 59, 999);
+            } else if (currentMode === 'Woche') {
+                const day = start.getDay();
+                const diffToMonday = start.getDate() - day + (day === 0 ? -6 : 1);
+                start.setDate(diffToMonday);
+                start.setHours(0, 0, 0, 0);
+
+                end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6, 23, 59, 59, 999);
+            } else if (currentMode === 'Semester') {
+                if (currentDate.getMonth() >= 7 || currentDate.getMonth() === 0) {
+                    const year = currentDate.getMonth() === 0 ? currentDate.getFullYear() - 1 : currentDate.getFullYear();
+                    start = new Date(year, 7, 1);
+                    end = new Date(year + 1, 0, 31, 23, 59, 59, 999);
+                } else {
+                    start = new Date(currentDate.getFullYear(), 1, 1);
+                    end = new Date(currentDate.getFullYear(), 6, 31, 23, 59, 59, 999);
+                }
+            }
+            return { start, end };
+        }
+
+        function updateDateRangeDisplay() {
+            const range = getDateRange();
+            document.getElementById('currentDateDisplay').textContent = `${formatDate(range.start)} - ${formatDate(range.end)}`;
+        }
+
+        function renderPrufungen() {
+            const tbody = document.getElementById('prufungenTbody');
+            tbody.innerHTML = '';
+
+            const range = getDateRange();
+            const selectedArt = document.getElementById('typeFilterSelect').value;
+
+            const filteredByDateAndArt = prufungenData
+                .map(item => ({ ...item, art: normalizeArt(item.art), _st: computeStatus(item) }))
+                .filter(p => {
+                    const inRange = p.dateObj >= range.start && p.dateObj <= range.end;
+                    const artOk = selectedArt === 'ALL' || p.art === selectedArt;
+                    return inRange && artOk;
+                });
+
+            const completedList = filteredByDateAndArt.filter(p => p._st === 'completed');
+            const futureList = filteredByDateAndArt.filter(p => p._st === 'future');
+
+            document.getElementById('countCompleted').textContent = completedList.length;
+            document.getElementById('countFuture').textContent = futureList.length;
+            document.getElementById('totalTitle').textContent = `Prüfungen (${filteredByDateAndArt.length})`;
+
+            const activeList = currentTab === 'completed' ? completedList : futureList;
+
+            if (activeList.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="empty-row">
+                            Keine ${currentTab === 'completed' ? 'abgeschlossenen' : 'zukünftigen'} Prüfungen (${selectedArt === 'ALL' ? 'Test / Klassenarbeit / Vortrag' : selectedArt}) in diesem Zeitraum (${currentMode})
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            activeList.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><b>${item.fach}</b></td>
+                    <td><span class="type-pill">${item.art}</span></td>
+                    <td>${item.klasse}</td>
+                    <td>${item.lehrkraft}</td>
+                    <td>${item.raum}</td>
+                    <td>${item.datumText}</td>
+                    <td>${item.note && item.note !== '-' ? `<span class="grade-badge">${item.note}</span>` : '-'}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            const btnComp = document.getElementById('btnAbgeschlossen');
+            const btnFut = document.getElementById('btnZukunft');
+
+            if (tab === 'completed') {
+                btnComp.className = 'tab-btn active-completed';
+                btnFut.className = 'tab-btn';
+            } else {
+                btnComp.className = 'tab-btn';
+                btnFut.className = 'tab-btn active-future';
+            }
+
+            renderPrufungen();
+        }
+
+        function navigateDate(direction) {
+            if (currentMode === 'Monat') {
+                currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + direction, 1);
+            } else if (currentMode === 'Woche') {
+                currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate() + (direction * 7));
+            } else if (currentMode === 'Semester') {
+                currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + (direction * 6), 1);
+            }
+
+            updateDateRangeDisplay();
+            renderPrufungen();
+        }
+
+        function selectView(mode) {
+            currentMode = mode;
+            document.getElementById('viewSelectTrigger').textContent = mode;
+            updateDateRangeDisplay();
+            renderPrufungen();
+        }
+
+        function setupCustomSelects() {
+            document.querySelectorAll('.custom-select-wrapper').forEach(wrapper => {
+                const trigger = wrapper.querySelector('.custom-select-trigger');
+                trigger.onclick = (e) => {
+                    e.stopPropagation();
+                    const wasOpen = wrapper.classList.contains('open');
+                    document.querySelectorAll('.custom-select-wrapper').forEach(w => w.classList.remove('open'));
+                    if (!wasOpen) wrapper.classList.add('open');
+                };
+            });
+
+            document.addEventListener('click', () => {
+                document.querySelectorAll('.custom-select-wrapper').forEach(w => w.classList.remove('open'));
+            });
+        }
+
+        function setupCalendarPopover() {
+            const displayEl = document.getElementById('currentDateDisplay');
+            const popoverEl = document.getElementById('calendarPopover');
+            const prevBtn = document.getElementById('calPrevMonthBtn');
+            const nextBtn = document.getElementById('calNextMonthBtn');
+            const todayBtn = document.getElementById('jumpTodayBtn');
+
+            displayEl.addEventListener('click', (e) => {
+                e.stopPropagation();
+                calendarViewDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
+                renderCalendarGrid();
+                popoverEl.classList.toggle('open');
+            });
+
+            popoverEl.addEventListener('click', (e) => e.stopPropagation());
+            document.addEventListener('click', () => popoverEl.classList.remove('open'));
+
+            prevBtn.addEventListener('click', () => {
+                calendarViewDate = new Date(calendarViewDate.getFullYear(), calendarViewDate.getMonth() - 1, 1);
+                renderCalendarGrid();
+            });
+
+            nextBtn.addEventListener('click', () => {
+                calendarViewDate = new Date(calendarViewDate.getFullYear(), calendarViewDate.getMonth() + 1, 1);
+                renderCalendarGrid();
+            });
+
+            todayBtn.addEventListener('click', () => {
+                currentDate = startOfDay(new Date());
+                calendarViewDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
+                popoverEl.classList.remove('open');
+                updateDateRangeDisplay();
+                renderPrufungen();
+            });
+        }
+
+        function renderCalendarGrid() {
+            const monthNames = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+            const year = calendarViewDate.getFullYear();
+            const month = calendarViewDate.getMonth();
+            document.getElementById('calMonthTitle').textContent = `${monthNames[month]} ${year}`;
+
+            const grid = document.getElementById('calDaysGrid');
+            const firstOfMonth = new Date(year, month, 1);
+            const firstWeekday = (firstOfMonth.getDay() + 6) % 7;
+            const startCellDate = new Date(year, month, 1 - firstWeekday);
+
+            const selectedIso = toIsoDate(currentDate);
+            let html = '';
+
+            for (let i = 0; i < 42; i++) {
+                const cellDate = new Date(startCellDate.getFullYear(), startCellDate.getMonth(), startCellDate.getDate() + i);
+                const iso = toIsoDate(cellDate);
+                const isOtherMonth = cellDate.getMonth() !== month;
+                const isSelected = iso === selectedIso;
+
+                const classes = ['cal-day-btn'];
+                if (isOtherMonth) classes.push('muted');
+                if (isSelected) classes.push('selected');
+
+                html += `<button type="button" class="${classes.join(' ')}" data-iso="${iso}">${cellDate.getDate()}</button>`;
+            }
+
+            grid.innerHTML = html;
+
+            grid.querySelectorAll('.cal-day-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentDate = parseIsoDate(btn.dataset.iso);
+                    document.getElementById('calendarPopover').classList.remove('open');
+                    updateDateRangeDisplay();
+                    renderPrufungen();
+                });
+            });
+        }
+    </script>
+</body>
+</html>

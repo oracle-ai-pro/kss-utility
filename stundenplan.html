@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prestige HQ | Stundenplan 7d – Festvertretung</title>
+<link rel="stylesheet" href="sidebar.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:0;font-family:'Inter',"Segoe UI",Arial,sans-serif;background:#f3f5f8;color:#283444;display:flex;min-height:100vh}
+#mainNav{width:260px;flex-shrink:0}
+.main-content-wrapper{flex:1;padding:18px;overflow-y:auto}
+.page-shell{max-width:1280px;margin:0 auto}
+
+header{text-align:center;margin:4px 0 14px}
+h1{font-size:24px;color:#2c3e50;margin:0;font-weight:800}
+.subtitle{font-size:13px;color:#687587;margin-top:5px}
+
+/* Calendar Bar */
+.calendar-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid #e1e6ed;border-radius:14px;padding:10px 14px;margin-bottom:14px;box-shadow:0 4px 16px #0000000a;flex-wrap:wrap}
+.calendar-nav-group{display:flex;align-items:center;gap:10px}
+.cal-btn{width:36px;height:36px;border-radius:10px;border:1px solid #d5dce5;background:#f8fafc;color:#2c3e50;font-weight:800;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .15s}
+.cal-btn:hover{background:#e2e8f0}
+.cal-range{font-size:14px;font-weight:800;color:#1e293b;padding:4px 10px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px}
+.cal-role-pill{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:#f1f5f9;color:#475569}
+
+.week-locked-box{background:#fff;border:1px solid #e1e6ed;border-radius:14px;padding:42px 20px;text-align:center;box-shadow:0 4px 18px #0000000c;margin-bottom:14px}
+.week-locked-box .lock-big{font-size:36px;display:block;margin-bottom:8px}
+.week-locked-box h2{margin:0 0 6px;font-size:18px;color:#334155}
+.week-locked-box p{margin:0;font-size:13px;color:#64748b}
+
+.table-wrap{width:100%;overflow-x:auto;background:#fff;border-radius:12px;box-shadow:0 4px 18px #00000012}
+table{width:100%;min-width:1100px;border-collapse:collapse;table-layout:fixed;font-size:12px}
+th{background:#2c3e50;color:#fff;padding:12px 7px}
+td{border:1px solid #e1e6ed;text-align:center;vertical-align:middle;padding:8px 6px;overflow-wrap:anywhere}
+th:first-child,td.time{width:112px}
+td.time{background:#f0f3f6;color:#495667;font-weight:700;white-space:nowrap}
+td.lesson{background:#fff;cursor:pointer;transition:background .15s,box-shadow .15s,border-color .15s;position:relative}
+td.lesson:hover{background:#edf4fb}
+td.lesson.passed{color:#9299a3;background:#fafbfc}
+td.lesson.passed .detail{color:#a6acb5}
+td.lesson.passed:hover{background:#f4f5f7}
+td.lesson.passed .subject{color:#9299a3}
+td.lesson:focus-visible{outline:3px solid #5796dc;outline-offset:-3px}
+
+/* Top shape marker inside lesson card */
+.top-shape-wrap{display:flex;justify-content:center;align-items:center;margin-bottom:5px;min-height:14px}
+.shape-square{width:11px;height:11px;background:#16a34a;border-radius:2px;display:inline-block}
+.shape-circle{width:12px;height:12px;background:#eab308;border-radius:50%;display:inline-block}
+.shape-triangle{width:0;height:0;border-left:6.5px solid transparent;border-right:6.5px solid transparent;border-bottom:12px solid #dc2626;display:inline-block}
+
+/* Active highlight states controlled by bottom filter bar */
+body.hl-aenderung td.lesson[data-kind="aenderung"]{background:#f0fdf4;box-shadow:inset 0 0 0 2px #22c55e}
+body.hl-aenderung td.lesson[data-kind="aenderung"]:hover{background:#dcfce7}
+body.hl-aenderung td.lesson[data-kind="aenderung"] .subject{color:#14532d}
+
+body.hl-pruefung td.lesson[data-kind="pruefung"]{background:#fefce8;box-shadow:inset 0 0 0 2px #eab308}
+body.hl-pruefung td.lesson[data-kind="pruefung"]:hover{background:#fef9c3}
+body.hl-pruefung td.lesson[data-kind="pruefung"] .subject{color:#854d0e}
+
+body.hl-entfall td.lesson[data-kind="entfall"]{background:#fef2f2;box-shadow:inset 0 0 0 2px #ef4444}
+body.hl-entfall td.lesson[data-kind="entfall"]:hover{background:#fee2e2}
+body.hl-entfall td.lesson[data-kind="entfall"] .subject{color:#991b1b}
+
+.subject{font-size:13px;font-weight:750;display:block;margin-bottom:3px}
+.detail{font-size:11px;color:#5c6878;display:block;line-height:1.4}
+.pause td{background:#edf0f4;color:#657184;font-weight:750;padding:9px}
+.splitline{display:flex;align-items:stretch;justify-content:center;margin:5px 0}
+.splitline>div{flex:1;min-width:0;padding:5px 3px}
+.splitline>div+div{border-left:2px solid #8997a8}
+.splitlabel{font-size:12px;font-weight:750;display:block}
+.splitline .detail{font-size:10px}
+
+/* Bottom Highlight Control Panel + Tutorial (?) */
+.bottom-control-bar{margin-top:12px;background:#fff;border:1px solid #e1e6ed;border-radius:14px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:0 4px 16px #0000000a}
+.highlight-switches{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hl-toggle-btn{border:1.5px solid #cbd5e1;background:#f8fafc;color:#334155;border-radius:10px;padding:7px 12px;font-size:12px;font-weight:750;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:all .15s}
+.hl-toggle-btn.active[data-hl="aenderung"]{background:#dcfce7;border-color:#16a34a;color:#14532d}
+.hl-toggle-btn.active[data-hl="pruefung"]{background:#fef9c3;border-color:#ca8a04;color:#854d0e}
+.hl-toggle-btn.active[data-hl="entfall"]{background:#fee2e2;border-color:#dc2626;color:#991b1b}
+.hl-toggle-btn:not(.active){opacity:0.55}
+
+.mini-sq{width:9px;height:9px;background:#16a34a;border-radius:2px;display:inline-block}
+.mini-ci{width:10px;height:10px;background:#eab308;border-radius:50%;display:inline-block}
+.mini-tr{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:10px solid #dc2626;display:inline-block}
+
+.tutorial-btn{width:34px;height:34px;border-radius:50%;border:1.5px solid #93c5fd;background:#eff6ff;color:#1d4ed8;font-weight:800;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .15s}
+.tutorial-btn:hover{background:#dbeafe}
+
+.note{font-size:11px;color:#748094;margin-top:10px}
+
+/* Weitere Funktionen Panel (Teacher / Admin) */
+.teacher-extra-bar{margin-top:14px;background:#fff;border:1px solid #e1e6ed;border-radius:14px;padding:14px 16px;box-shadow:0 4px 16px #0000000a;display:none}
+.teacher-extra-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.teacher-extra-title{font-size:14px;font-weight:800;color:#1e293b;display:flex;align-items:center;gap:8px}
+.btn-weitere{background:#2c3e50;color:#fff;border:none;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn-weitere:hover{background:#1e293b}
+.weitere-actions{display:none;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid #e2e8f0}
+.weitere-actions.open{display:flex}
+.btn-tool{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:10px;padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn-tool:hover{background:#dbeafe}
+.btn-tool.checker{background:#f0fdf4;color:#15803d;border-color:#bbf7d0}
+.btn-tool.checker:hover{background:#dcfce7}
+.btn-tool.promote{background:#fff7ed;color:#c2410c;border-color:#fed7aa;display:none}
+.btn-tool.promote:hover{background:#ffedd5}
+
+/* Fullscreen Lesson View — respects nav.js sidebar (260px desktop, 58px mobile topbar) */
+.lesson-fullscreen{display:none;position:fixed;top:0;left:260px;right:0;bottom:0;background:#f8fafc;z-index:800;flex-direction:column;overflow:hidden}
+.lesson-fullscreen.open{display:flex}
+.lfs-header{background:#ffffff;border-bottom:1px solid #e2e8f0;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lfs-title-wrap h2{margin:0;font-size:18px;font-weight:800;color:#0f172a}
+.lfs-title-wrap p{margin:2px 0 0;font-size:12px;color:#64748b}
+.lfs-header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lfs-btn{border:1px solid #cbd5e1;background:#fff;color:#1e293b;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.lfs-btn:hover{background:#f1f5f9}
+.lfs-btn.primary{background:#2563eb;color:#fff;border-color:#2563eb}
+.lfs-btn.primary:hover{background:#1d4ed8}
+.lfs-btn.warn{background:#fff7ed;color:#c2410c;border-color:#fed7aa}
+
+.lfs-body{flex:1;overflow-y:auto;padding:18px 20px 32px;max-width:1200px;width:100%;margin:0 auto}
+.access-denied-card{background:#fff;border:1px solid #fecaca;border-left:5px solid #dc2626;border-radius:14px;padding:24px;text-align:center;max-width:560px;margin:40px auto;box-shadow:0 8px 24px #0000000d}
+.access-denied-card h3{margin:0 0 8px;color:#b91c1c;font-size:18px}
+.access-denied-card p{margin:0;color:#475569;font-size:14px}
+
+.admin-quick-bar{display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:10px 14px}
+
+.kontrolle-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;background:#fff;padding:12px 16px;border-radius:12px;border:1px solid #e2e8f0}
+.kontrolle-stats{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;font-weight:700}
+.stat-chip{padding:4px 10px;border-radius:8px;background:#f1f5f9;color:#334155}
+
+.students-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:12px}
+.student-card{background:#fff;border:1.5px solid #e2e8f0;border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;transition:transform .12s,border-color .15s,box-shadow .15s;position:relative;user-select:none}
+.student-card:hover{transform:translateY(-1px);box-shadow:0 6px 16px #0000000c}
+.student-card.st-nicht-kontrolliert{border-color:#cbd5e1;background:#fff}
+.student-card.st-dabei{border-color:#22c55e;background:#f0fdf4}
+.student-card.st-krank{border-color:#16a34a;background:#dcfce7}
+.student-card.st-verspaetung{border-color:#eab308;background:#fefce8}
+.student-card.st-entlasst{border-color:#f97316;background:#fff7ed}
+.student-card.st-nicht-entschuldigt{border-color:#ef4444;background:#fef2f2}
+
+.student-info{min-width:0;flex:1}
+.student-name{font-size:14px;font-weight:800;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.student-sub{font-size:11px;color:#64748b;margin-top:2px}
+.st-pill{display:inline-block;margin-top:6px;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:800}
+.pill-nk{background:#e2e8f0;color:#334155}
+.pill-dabei{background:#bbf7d0;color:#14532d}
+.pill-krank{background:#86efac;color:#14532d}
+.pill-versp{background:#fef08a;color:#854d0e}
+.pill-entlasst{background:#fed7aa;color:#9a3412}
+.pill-ne{background:#fecaca;color:#991b1b}
+
+/* Three vertical dots menu */
+.dots-wrap{position:relative;flex-shrink:0}
+.dots-btn{width:32px;height:32px;border-radius:8px;border:1px solid transparent;background:transparent;color:#475569;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.dots-btn:hover{background:#e2e8f0;color:#0f172a}
+.dots-menu{display:none;position:absolute;right:0;top:36px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 12px 24px #00000024;z-index:950;min-width:165px;padding:4px}
+.dots-menu.open{display:block}
+.dots-item{width:100%;border:none;background:transparent;text-align:left;padding:8px 10px;border-radius:7px;font-size:12px;font-weight:700;color:#1e293b;cursor:pointer;display:flex;align-items:center;gap:6px}
+.dots-item:hover{background:#eff6ff;color:#1d4ed8}
+
+/* Modals — strictly higher z-index (1200) than fullscreen lesson view (800) */
+.modal{display:none;position:fixed;inset:0;background:#1019238c;backdrop-filter:blur(4px);z-index:1200;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal-card{position:relative;width:min(100%,490px);max-height:86vh;overflow:auto;background:#fff;border-radius:16px;padding:22px;box-shadow:0 18px 50px #00000040;z-index:1201}
+.close{position:absolute;right:12px;top:10px;border:0;background:#edf1f5;border-radius:50%;width:32px;height:32px;font-size:22px;cursor:pointer}
+.modal-card h2{font-size:18px;color:#2c3e50;padding:0 35px 10px 0;margin:0 0 13px;border-bottom:2px solid #3498db}
+#modalText{font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+
+.tutorial-list{display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.55;color:#334155}
+.tutorial-row{display:flex;align-items:flex-start;gap:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px}
+
+.erstellen-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.erstellen-choice{padding:12px;border:1.5px solid #cbd5e1;border-radius:12px;background:#f8fafc;font-weight:800;font-size:13px;color:#0f172a;cursor:pointer;text-align:left}
+.erstellen-choice:hover,.erstellen-choice.active{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}
+
+.form-group{margin-bottom:10px}
+.form-group label{display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:4px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:13px;font-family:inherit}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.btn-cancel{padding:8px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-weight:700;cursor:pointer}
+.btn-primary{padding:8px 14px;border-radius:10px;border:none;background:#2563eb;color:#fff;font-weight:700;cursor:pointer}
+
+.hw-table{width:100%;border-collapse:collapse;font-size:13px}
+.hw-table th,.hw-table td{border:1px solid #e2e8f0;padding:8px;text-align:center}
+.hw-table th{background:#f1f5f9;color:#1e293b;font-size:12px}
+.hw-table td:first-child{text-align:left;font-weight:700}
+.hw-table input[type="checkbox"]{width:18px;height:18px;cursor:pointer}
+
+.toast{position:fixed;bottom:20px;right:20px;background:#0f172a;color:#fff;padding:10px 14px;border-radius:10px;font-size:13px;font-weight:700;z-index:1500;display:none;box-shadow:0 10px 24px #00000033}
+
+@media(max-width:850px){
+  body{flex-direction:column}
+  #mainNav{width:100%}
+  .main-content-wrapper{padding:10px}
+  .lesson-fullscreen{top:58px;left:0}
+}
+@media(max-width:600px){
+  h1{font-size:20px}
+  table{min-width:1050px}
+  td{padding:7px 4px}
+  .subject{font-size:12px}
+  .detail{font-size:10px}
+  .erstellen-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body class="hl-aenderung hl-pruefung hl-entfall">
+<div id="mainNav"></div>
+
+<div class="main-content-wrapper">
+<div class="page-shell">
+<header>
+  <h1>Stundenplan 7d – 2026/27</h1>
+  <div class="subtitle">Festvertretung · aktualisierter Wochenplan</div>
+</header>
+
+<div class="calendar-bar">
+  <div class="calendar-nav-group">
+    <button type="button" class="cal-btn" id="prevWeekBtn" title="Vorherige Woche">&lt;</button>
+    <div class="cal-range" id="calendarRangeLabel">09.11.2026 - 13.11.2026</div>
+    <button type="button" class="cal-btn" id="nextWeekBtn" title="Nächste Woche">&gt;</button>
+  </div>
+  <div class="cal-role-pill" id="roleModeLabel">Ansicht: Schüler*in / Eltern</div>
+</div>
+
+<div id="lockedWeekPanel" class="week-locked-box" hidden>
+  <span class="lock-big">🔒</span>
+  <h2 id="lockedWeekTitle">Woche gesperrt</h2>
+  <p id="lockedWeekDesc">Es wird immer nur eine Woche angezeigt.</p>
+</div>
+
+<div class="table-wrap" id="activeWeekWrap">
+<table id="scheduleTable" aria-label="Stundenplan 7d">
+<thead><tr><th>Zeit</th><th>Montag</th><th>Dienstag</th><th>Mittwoch</th><th>Donnerstag</th><th>Freitag</th></tr></thead>
+<tbody>
+<!-- 1. Stunde -->
+<tr>
+<td class="time">1. Stunde<br>07:30–08:15</td>
+<td class="lesson passed" tabindex="0" data-kind="normal" data-teacher="Botanscha" data-title="Montag · 1. Stunde" data-info="Chemie / Physik|Botanscha"><span class="subject">Chemie / Physik</span><div class="splitline"><div><span class="splitlabel">Chemie</span></div><div><span class="splitlabel">Physik</span></div></div><span class="detail">Botanscha</span></td>
+<td class="lesson passed" rowspan="2" tabindex="0" data-kind="normal" data-teacher="Kosmo" data-title="Dienstag · 1.–2. Stunde" data-info="Kosmostunde|Kosmo · PH1"><span class="subject">Kosmostunde</span><span class="detail">Kosmo · PH1</span></td>
+<td class="lesson passed" tabindex="0" data-kind="normal" data-teacher="Doleschal / JaST" data-title="Mittwoch · 1. Stunde" data-info="Religion / Ethik|Doleschal / JaST · 21 / Mu"><span class="subject">Religion / Ethik</span><span class="detail">Doleschal / JaST · 21 / Mu</span></td>
+<td class="lesson" tabindex="0" data-kind="aenderung" data-teacher="Wissenschälfter" data-title="Donnerstag · 1. Stunde" data-info="Deutsch|Wissenschälfter · Zimmer 24|Änderung: Originalunterricht entfällt / Anpassung"><span class="subject">Deutsch</span><span class="detail">Wissenschälfter · Zimmer 24</span></td>
+<td class="lesson" tabindex="0" data-kind="aenderung" data-teacher="Elite" data-title="Freitag · 1. Stunde" data-info="Biologie|Elite · BIO-Saal|Änderung: Zusätzlicher Unterricht · Stunde 1–5 · Projekttage Vorträge"><span class="subject">Biologie</span><span class="detail">Elite · BIO-Saal</span></td>
+</tr>
+<!-- 2. Stunde -->
+<tr>
+<td class="time">2. Stunde<br>08:15–09:00</td>
+<td class="lesson passed" tabindex="0" data-kind="normal" data-teacher="Wissenschälfter" data-title="Montag · 2. Stunde" data-info="Deutsch|Wissenschälfter · Zimmer 28"><span class="subject">Deutsch</span><span class="detail">Wissenschälfter · Zimmer 28</span></td>
+<td></td>
+<td class="lesson" tabindex="0" data-kind="aenderung" data-teacher="Wissenschälfter" data-title="Donnerstag · 2. Stunde" data-info="Deutsch|Wissenschälfter · Zimmer 24|Änderung: Originalunterricht angepasst"><span class="subject">Deutsch</span><span class="detail">Wissenschälfter · Zimmer 24</span></td>
+<td class="lesson" tabindex="0" data-kind="aenderung" data-teacher="Muha" data-title="Freitag · 2. Stunde" data-info="Musik|Muha · Aquarium|Änderung: Vertretung Musikpräsentationen (20 Min.) & Projekttage Vorträge"><span class="subject">Musik</span><span class="detail">Muha · Aquarium</span></td>
+</tr>
+<tr class="pause"><td colspan="6">1. große Pause · 09:00–09:20</td></tr>
+<!-- 3. Stunde -->
+<tr>
+<td class="time">3. Stunde<br>09:20–10:05</td>
+<td class="lesson passed" rowspan="2" tabindex="0" data-kind="normal" data-teacher="Elite" data-title="Montag · 3.–4. Stunde" data-info="Mathematik|Elite · Zimmer 28"><span class="subject">Mathematik</span><span class="detail">Elite · Zimmer 28</span></td>
+<td class="lesson passed" rowspan="2" tabindex="0" data-kind="normal" data-teacher="Knobloch" data-title="Dienstag · 3.–4. Stunde" data-info="Russisch|Knobloch · Zimmer 23"><span class="subject">Russisch</span><span class="detail">Knobloch · Zimmer 23</span></td>
+<td class="lesson passed" tabindex="0" data-kind="normal" data-teacher="Direktor" data-title="Mittwoch · 3. Stunde" data-info="Geografie|Direktor · Zimmer 23"><span class="subject">Geografie</span><span class="detail">Direktor · Zimmer 23</span></td>
+<td class="lesson" tabindex="0" data-kind="aenderung" data-teacher="Elite" data-title="Donnerstag · 3. Stunde" data-info="Russisch (Original: Knobloch · Zimmer 23)|Änderung: Klassenstunde · Elite · Zimmer 28"><span class="subject">Russisch</span><span class="detail">Knobloch · Zimmer 23</span></td>
+<td class="lesson" rowspan="2" tabindex="0" data-kind="aenderung" data-teacher="Pumponchik" data-title="Freitag · 3.–4. Stunde" data-info="Geschichte|Pumponchik · Zimmer 28|Änderung: Projekttage Vorträge (Stunde 1–5)"><span class="subject">Geschichte</span><span class="detail">Pumponchik · Zimmer 28</span></td>
+</tr>
+<!-- 4. Stunde -->
+<tr>
+<td class="time">4. Stunde<br>10:05–10:50</td>
+<td class="lesson passed" tabindex="0" data-kind="normal" data-teacher="Dörimänen" data-title="Mittwoch · 4. Stunde" data-info="GK|Dörimänen · Zimmer 28"><span class="subject">GK</span><span class="detail">Dörimänen · Zimmer 28</span></td>
+<td class="lesson" tabindex="0" data-kind="aenderung" data-teacher="Elite" data-title="Donnerstag · 4. Stunde" data-info="Mathematik|Elite · Zimmer 28|Änderung: Projekttage Vorträge"><span class="subject">Mathematik</span><span class="detail">Elite · Zimmer 28</span></td>
+</tr>
+<tr class="pause"><td colspan="6">2. große Pause · 10:50–11:10</td></tr>
+<!-- 5. Stunde -->
+<tr>
+<td class="time">5. Stunde<br>11:10–11:55</td>
+<td class="lesson" tabindex="0" data-kind="aenderung" data-teacher="Blüme" data-title="Montag · 5. Stunde" data-info="WBS|Originallehrer: Onsk|Änderung / Vertretung: Blüme · Zimmer 30"><span class="subject">WBS</span><span class="detail">Onsk → Blüme · Zimmer 30</span></td>
+<td class="lesson passed" tabindex="0" data-kind="normal" data-teacher="Astro / Hruie" data-title="Dienstag · 5. Stunde" data-info="Wahlpflichtfach · Technik / AES|Technik: Astro · Te1|AES: Hruie · Kü1"><span class="subject">Wahlpflichtfach · Technik / AES</span><div class="splitline"><div><span class="splitlabel">Technik</span><span class="detail">Astro · Te1</span></div><div><span class="splitlabel">AES</span><span class="detail">Hruie · Kü1</span></div></div></td>
+<td class="lesson passed" tabindex="0" data-kind="normal" data-teacher="Wissenschälfter" data-title="Mittwoch · 5. Stunde" data-info="Deutsch|Wissenschälfter · Zimmer 28"><span class="subject">Deutsch</span><span class="detail">Wissenschälfter · Zimmer 28</span></td>
+<td class="lesson" tabindex="0" data-kind="aenderung" data-teacher="Weiss" data-title="Donnerstag · 5. Stunde" data-info="Bausteine Fitness|Weiss · Tu1|Änderung: Projekttage Vorträge"><span class="subject">Bausteine Fitness</span><span class="detail">Weiss · Tu1</span></td>
+<td class="lesson" tabindex="0" data-kind="aenderung" data-teacher="Österreich" data-title="Freitag · 5. Stunde" data-info="Informatik|Österreich · PC-Raum|Änderung: Projekttage Vorträge"><span class="subject">Informatik</span><span class="detail">Österreich · PC-Raum</span></td>
+</tr>
+<!-- 6. Stunde -->
+<tr>
+<td class="time">6. Stunde<br>11:55–12:40</td>
+<td class="lesson" tabindex="0" data-kind="entfall" data-teacher="Onsk" data-title="Montag · 6. Stunde" data-info="WBS|Entfall: Unterricht fällt vollständig aus"><span class="subject">WBS</span><span class="detail">Onsk · Entfall</span></td>
+<td class="lesson passed" rowspan="2" tabindex="0" data-kind="normal" data-teacher="Astro / Hruie" data-title="Dienstag · 6.–7. Stunde" data-info="Wahlpflichtfach · Technik / AES|Technik: Astro · Te1|AES: Hruie · Kü1"><span class="subject">Wahlpflichtfach · Technik / AES</span><div class="splitline"><div><span class="splitlabel">Technik</span><span class="detail">Astro · Te1</span></div><div><span class="splitlabel">AES</span><span class="detail">Hruie · Kü1</span></div></div></td>
+<td class="lesson passed" tabindex="0" data-kind="normal" data-teacher="Österreich" data-title="Mittwoch · 6. Stunde" data-info="Lernzeit|Österreich · Zimmer 28"><span class="subject">Lernzeit</span><span class="detail">Österreich · Zimmer 28</span></td>
+<td class="lesson" tabindex="0" data-kind="aenderung" data-teacher="Wissenschälfter" data-title="Donnerstag · 6. Stunde" data-info="Bausteine Fitness|Weiss · Tu1|Änderung: Lernzeit (GLZ) · Wissenschälfter · Zimmer 24 · 12:15–13:15"><span class="subject">Bausteine Fitness</span><span class="detail">Weiss · Tu1</span></td>
+<td class="lesson" tabindex="0" data-kind="normal" data-teacher="Elite" data-title="Freitag · 6. Stunde" data-info="Klassenstunde|Elite · Zimmer 28|Regulär"><span class="subject">Klassenstunde</span><span class="detail">Elite · Zimmer 28</span></td>
+</tr>
+<!-- 7. Stunde -->
+<tr>
+<td class="time">7. Stunde<br>12:40–13:25</td>
+<td class="lesson passed" tabindex="0" data-kind="normal" data-teacher="Auto" data-title="Montag · 7. Stunde" data-info="Lernzeit|Auto · Zimmer 24"><span class="subject">Lernzeit</span><span class="detail">Auto · Zimmer 24</span></td>
+<td></td>
+<td class="lesson" tabindex="0" data-kind="aenderung" data-teacher="Elite" data-title="Donnerstag · 7. Stunde" data-info="GLZ|Elite · Zimmer 30|Änderung im Stundenplan"><span class="subject">GLZ</span><span class="detail">Elite · Zimmer 30</span></td>
+<td class="lesson" tabindex="0" data-kind="aenderung" data-teacher="Sliver" data-title="Freitag · 7. Stunde" data-info="Deutsch Förderkurs|JaST · Zimmer 28|Änderung: Silentium · Sliver · Zimmer 26 · bis 13:10 Uhr"><span class="subject">Deutsch Förderkurs</span><span class="detail">JaST · Zimmer 28</span></td>
+</tr>
+<!-- 8. Stunde -->
+<tr>
+<td class="time">8. Stunde<br>13:45–14:45</td>
+<td></td>
+<td class="lesson passed" tabindex="0" data-kind="normal" data-teacher="Rakete" data-title="Dienstag · 8. Stunde" data-info="Lernzeit|Rakete · Zimmer 23 / 30"><span class="subject">Lernzeit</span><span class="detail">Rakete · Zimmer 23 / 30</span></td>
+<td class="lesson passed" rowspan="2" tabindex="0" data-kind="normal" data-teacher="Rakete / Kugel" data-title="Mittwoch · 8.–9. Stunde" data-info="Sport|Sport m: Rakete · Sp1|Sport w: Kugel · Sp2"><span class="subject">Sport</span><div class="splitline"><div><span class="splitlabel">Sport m</span><span class="detail">Rakete · Sp1</span></div><div><span class="splitlabel">Sport w</span><span class="detail">Kugel · Sp2</span></div></div></td>
+<td></td><td></td>
+</tr>
+<!-- 9. Stunde -->
+<tr>
+<td class="time">9. Stunde<br>14:45–15:30</td>
+<td></td><td></td>
+<td></td><td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- Bottom Highlight Bar + Tutorial (?) -->
+<div class="bottom-control-bar" aria-label="Hervorhebung und Hilfe">
+  <div class="highlight-switches" role="group" aria-label="Markierungen ein- oder ausschalten">
+    <button type="button" class="hl-toggle-btn active" data-hl="aenderung" aria-pressed="true">
+      <span class="mini-sq"></span>
+      <span>Änderung</span>
+    </button>
+    <button type="button" class="hl-toggle-btn active" data-hl="pruefung" aria-pressed="true">
+      <span class="mini-ci"></span>
+      <span>Prüfung</span>
+    </button>
+    <button type="button" class="hl-toggle-btn active" data-hl="entfall" aria-pressed="true">
+      <span class="mini-tr"></span>
+      <span>Entfall</span>
+    </button>
+  </div>
+
+  <button type="button" class="tutorial-btn" id="openTutorialBtn" title="Tutorial / Hilfe zum Stundenplan" aria-label="Tutorial öffnen">?</button>
+</div>
+
+<div class="note">Schüler*innen und Eltern sehen den Wochenplan; Lehrkräfte öffnen per Klick den Unterrichts-Kontrollbogen für Klasse 7d.</div>
+
+<!-- Weitere Funktionen (Teacher / Admin) -->
+<div class="teacher-extra-bar" id="teacherExtraBar">
+  <div class="teacher-extra-top">
+    <div class="teacher-extra-title">
+      <span class="material-symbols-outlined" style="color:#2563eb;">widgets</span>
+      <span>Weitere Funktionen (Klasse 7d)</span>
+    </div>
+    <button type="button" class="btn-weitere" id="weitereFunktionenBtn">
+      <span class="material-symbols-outlined" style="font-size:18px;">tune</span>
+      <span>Weitere Funktionen</span>
+    </button>
+  </div>
+  <div class="weitere-actions" id="weitereActionsPanel">
+    <button type="button" class="btn-tool" id="openErstellenModalBtn">
+      <span class="material-symbols-outlined" style="font-size:18px;">add_circle</span>
+      <span>Erstellen...</span>
+    </button>
+    <button type="button" class="btn-tool checker" id="openHwCheckerBtn">
+      <span class="material-symbols-outlined" style="font-size:18px;">fact_check</span>
+      <span>Hausafgaben Checker</span>
+    </button>
+    <button type="button" class="btn-tool promote" id="promoteNextMondayBtn">
+      <span class="material-symbols-outlined" style="font-size:18px;">sync_alt</span>
+      <span>wait next monday → Aktuelle Woche</span>
+    </button>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- Fullscreen Lesson View for Teachers (z-index: 800, respects nav.js) -->
+<div class="lesson-fullscreen" id="lessonFullscreen" role="dialog" aria-modal="true" aria-labelledby="lfsTitle">
+  <div class="lfs-header">
+    <div class="lfs-title-wrap">
+      <h2 id="lfsTitle">Abhacken Schüler und Schülerinnen</h2>
+      <p id="lfsSubtitle">Klasse 7d · Unterrichtskontrolle</p>
+    </div>
+    <div class="lfs-header-actions" id="lfsActions">
+      <button type="button" class="lfs-btn warn" id="markAllUncheckedAbsentBtn">Ungeprüfte → nicht entschuldigt</button>
+      <button type="button" class="lfs-btn primary" id="saveKontrolleBtn">Speichern</button>
+      <button type="button" class="lfs-btn" id="closeLessonFullscreenBtn">✕ Schließen</button>
+    </div>
+  </div>
+  <div class="lfs-body" id="lfsBody"></div>
+</div>
+
+<!-- Detail Modal for Schüler / Eltern (z-index: 1200) -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <button class="close" id="closeModal" aria-label="Schließen">×</button>
+    <h2 id="modalTitle">Stundendetails</h2>
+    <div id="modalText"></div>
+  </div>
+</div>
+
+<!-- Tutorial Modal (?) (z-index: 1200) -->
+<div class="modal" id="tutorialModal" role="dialog" aria-modal="true" aria-labelledby="tutorialModalTitle">
+  <div class="modal-card">
+    <button class="close" id="closeTutorialModal" aria-label="Schließen">×</button>
+    <h2 id="tutorialModalTitle">Tutorial · Stundenplan 7d</h2>
+    <div class="tutorial-list">
+      <div class="tutorial-row">
+        <span class="mini-sq" style="margin-top:4px;flex-shrink:0;"></span>
+        <div><b>Änderung (Grün + Quadrat):</b> Vertretung, Raumwechsel oder geänderter Ablauf. Details erscheinen beim Klick auf die Stunde.</div>
+      </div>
+      <div class="tutorial-row">
+        <span class="mini-ci" style="margin-top:4px;flex-shrink:0;"></span>
+        <div><b>Prüfung (Gelb + Kreis):</b> Klassenarbeit oder Test in diesem Fach/Zeitraum.</div>
+      </div>
+      <div class="tutorial-row">
+        <span class="mini-tr" style="margin-top:4px;flex-shrink:0;"></span>
+        <div><b>Entfall (Rot + Dreieck):</b> Der Unterricht fällt vollständig aus.</div>
+      </div>
+      <div class="tutorial-row">
+        <span>📅</span>
+        <div><b>Wochenkalender:</b> Oben wird immer genau eine Woche angezeigt. Vergangene Wochen sind gesperrt, zukünftige öffnen ab ihrem Montag.</div>
+      </div>
+      <div class="tutorial-row">
+        <span>✅</span>
+        <div><b>Lehrkräfte &amp; Admin:</b> Ein Klick auf den Unterricht öffnet den Kontrollbogen (<i>Dabei</i>, <i>Krank</i>, <i>Verspätung</i>, <i>Entlasst</i>, <i>nicht entschuldigt</i>) sowie <i>Weitere Funktionen</i>.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Ändern Status (z-index: 1200) -->
+<div class="modal" id="statusModal" role="dialog" aria-modal="true" aria-labelledby="statusModalTitle">
+  <div class="modal-card">
+    <button class="close" id="closeStatusModal" aria-label="Schließen">×</button>
+    <h2 id="statusModalTitle">Ändern Status</h2>
+    <form id="statusForm">
+      <div class="form-group">
+        <label>Schüler*in</label>
+        <input type="text" id="statusStudentName" readonly>
+      </div>
+      <div class="form-group">
+        <label for="statusSelect">Neuer Status</label>
+        <select id="statusSelect">
+          <option value="Dabei">Dabei</option>
+          <option value="Verspätung">Verspätung (zu spät gekommen)</option>
+          <option value="Krank">Krank</option>
+          <option value="Entlasst">Entlasst (bis Tagesende)</option>
+          <option value="nicht entschuldigt">nicht entschuldigt</option>
+          <option value="Nicht Kontrolliert">Nicht Kontrolliert</option>
+        </select>
+      </div>
+      <div class="form-group" id="lateTimeGroup" style="display:none;">
+        <label for="lateTimeInput">Uhrzeit (z. B. 07:45)</label>
+        <input type="text" id="lateTimeInput" placeholder="07:45">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" id="cancelStatusBtn">Abbrechen</button>
+        <button type="submit" class="btn-primary">Übernehmen</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal: Erstellen... (z-index: 1200) -->
+<div class="modal" id="erstellenModal" role="dialog" aria-modal="true" aria-labelledby="erstellenModalTitle">
+  <div class="modal-card">
+    <button class="close" id="closeErstellenModal" aria-label="Schließen">×</button>
+    <h2 id="erstellenModalTitle">Erstellen... (Klasse 7d)</h2>
+    <div class="erstellen-grid" id="erstellenTypeGrid">
+      <button type="button" class="erstellen-choice active" data-create-type="Klassenarbeit">📝 Klassenarbeit</button>
+      <button type="button" class="erstellen-choice" data-create-type="Test">📋 Test</button>
+      <button type="button" class="erstellen-choice" data-create-type="Hausafgabe">📚 Hausafgabe</button>
+      <button type="button" class="erstellen-choice" data-create-type="Mitteilung">✉️ Mitteilung</button>
+    </div>
+    <form id="erstellenForm">
+      <div class="form-group">
+        <label for="createTitle">Titel / Fach / Thema</label>
+        <input type="text" id="createTitle" required placeholder="z. B. Mathematik – Test">
+      </div>
+      <div class="form-group">
+        <label for="createDate">Datum</label>
+        <input type="date" id="createDate" value="2026-11-30" required>
+      </div>
+      <div class="form-group">
+        <label for="createDesc">Details / Beschreibung</label>
+        <textarea id="createDesc" rows="3" required placeholder="Text eingeben..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" id="cancelErstellenBtn">Abbrechen</button>
+        <button type="submit" class="btn-primary">Erstellen</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal: Hausafgaben Checker (z-index: 1200) -->
+<div class="modal" id="hwCheckerModal" role="dialog" aria-modal="true" aria-labelledby="hwModalTitle">
+  <div class="modal-card" style="width:min(100%,640px)">
+    <button class="close" id="closeHwModal" aria-label="Schließen">×</button>
+    <h2 id="hwModalTitle">Hausafgaben Checker · Klasse 7d</h2>
+    <div style="overflow-x:auto">
+      <table class="hw-table">
+        <thead>
+          <tr>
+            <th>Schüler*in</th>
+            <th>Gemacht</th>
+            <th>Nicht gemacht</th>
+            <th>Nicht da / Nicht hier</th>
+          </tr>
+        </thead>
+        <tbody id="hwCheckerTbody"></tbody>
+      </table>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="cancelHwBtn">Schließen</button>
+      <button type="button" class="btn-primary" id="saveHwBtn">Speichern</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="nav.js" defer></script>
+<script>
+(()=>{
+ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyhOl2NTsulPmUi2V5VxZpYZF37aA6ZiFZMucWuYZ_cYJRcAaXzHxA-g-O3qW4mRl1O/exec";
+ const SCHEDULE_JSON_URL = "stundenplan-7d.json";
+ const LOCAL_SCHEDULE_KEY = "stundenplan7dJsonOverride";
+
+ const rawRole = String(sessionStorage.getItem("userRole") || "schueler").trim().toLowerCase();
+ const userRole = (rawRole === "student" || rawRole === "child" || rawRole === "schüler") ? "schueler" : rawRole;
+ const userName = String(sessionStorage.getItem("userName") || "Benutzer").trim();
+ const isTeacherOrAdmin = (userRole === "lehrer" || userRole === "admin");
+
+ const roleLabelEl = document.getElementById("roleModeLabel");
+ if (roleLabelEl) {
+  roleLabelEl.textContent = isTeacherOrAdmin
+   ? `Lehrkraft-Kontrollmodus (${userName})`
+   : "Ansicht: Schüler*in / Eltern";
+ }
+
+ if (isTeacherOrAdmin) {
+  document.getElementById("teacherExtraBar").style.display = "block";
+ }
+ if (userRole === "admin") {
+  document.getElementById("promoteNextMondayBtn").style.display = "inline-flex";
+ }
+
+ function showToast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => { t.style.display = "none"; }, 3200);
+ }
+
+ // Inject top shape markers (square for Änderung, circle for Prüfung, triangle for Entfall)
+ const highlightState = { aenderung: true, pruefung: true, entfall: true };
+
+ function syncCardMarkers(){
+  document.body.classList.toggle("hl-aenderung", highlightState.aenderung);
+  document.body.classList.toggle("hl-pruefung", highlightState.pruefung);
+  document.body.classList.toggle("hl-entfall", highlightState.entfall);
+
+  document.querySelectorAll("td.lesson").forEach(cell => {
+   let wrap = cell.querySelector(".top-shape-wrap");
+   if (!wrap) {
+    wrap = document.createElement("div");
+    wrap.className = "top-shape-wrap";
+    cell.prepend(wrap);
+   }
+   wrap.innerHTML = "";
+   const kind = cell.dataset.kind || "normal";
+   if (kind === "aenderung" && highlightState.aenderung) {
+    wrap.innerHTML = '<span class="shape-square" title="Änderung"></span>';
+   } else if (kind === "pruefung" && highlightState.pruefung) {
+    wrap.innerHTML = '<span class="shape-circle" title="Prüfung"></span>';
+   } else if (kind === "entfall" && highlightState.entfall) {
+    wrap.innerHTML = '<span class="shape-triangle" title="Entfall"></span>';
+   }
+  });
+ }
+
+ document.querySelectorAll(".hl-toggle-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+   const key = btn.dataset.hl;
+   highlightState[key] = !highlightState[key];
+   btn.classList.toggle("active", highlightState[key]);
+   btn.setAttribute("aria-pressed", String(highlightState[key]));
+   syncCardMarkers();
+  });
+ });
+
+ syncCardMarkers();
+
+ // Tutorial Modal (?)
+ const tutorialModal = document.getElementById("tutorialModal");
+ document.getElementById("openTutorialBtn").addEventListener("click", () => tutorialModal.classList.add("open"));
+ document.getElementById("closeTutorialModal").addEventListener("click", () => tutorialModal.classList.remove("open"));
+ tutorialModal.addEventListener("click", e => { if (e.target === tutorialModal) tutorialModal.classList.remove("open"); });
+
+ // Optional stundenplan-7d.json loader + waitNextMonday promotion
+ const scheduleTable = document.getElementById("scheduleTable");
+ const DAY_ORDER = ["monday", "tuesday", "wednesday", "thursday", "friday"];
+ const LESSON_SLOTS = [
+  { num: 1, label: "1. Stunde", time: "07:30–08:15", type: "lesson" },
+  { num: 2, label: "2. Stunde", time: "08:15–09:00", type: "lesson" },
+  { pause: "1. große Pause · 09:00–09:20" },
+  { num: 3, label: "3. Stunde", time: "09:20–10:05", type: "lesson" },
+  { num: 4, label: "4. Stunde", time: "10:05–10:50", type: "lesson" },
+  { pause: "2. große Pause · 10:50–11:10" },
+  { num: 5, label: "5. Stunde", time: "11:10–11:55", type: "lesson" },
+  { num: 6, label: "6. Stunde", time: "11:55–12:40", type: "lesson" },
+  { num: 7, label: "7. Stunde", time: "12:40–13:25", type: "lesson" },
+  { num: 8, label: "8. Stunde", time: "13:45–14:45", type: "lesson" },
+  { num: 9, label: "9. Stunde", time: "14:45–15:30", type: "lesson" }
+ ];
+ let scheduleJsonData = null;
+
+ async function loadScheduleJsonData(){
+  try {
+   const saved = localStorage.getItem(LOCAL_SCHEDULE_KEY);
+   if (saved) return JSON.parse(saved);
+  } catch (_) {}
+  try {
+   const res = await fetch(SCHEDULE_JSON_URL, { cache: "no-store" });
+   if (res.ok) return await res.json();
+  } catch (_) {}
+  return null;
+ }
+
+ function resolveLessonCellView(entry){
+  const from = Number(entry.from || 1);
+  const to = Number(entry.to || from);
+  const span = Math.max(1, to - from + 1);
+  const status = String(entry.status || "normally").toLowerCase();
+  const kind = entry.kind || (
+   status === "entfall" ? "entfall" :
+   status === "pruefung" ? "pruefung" :
+   (status === "aenderung" || entry.vertretet) ? "aenderung" : "normal"
+  );
+
+  let displaySubject = entry.lesson || "";
+  let displayTeacher = entry.teacher || "";
+  const activeTeacherForAccess = entry.vertretet || entry.teacher || "";
+
+  if (status === "entfall" && entry.vertretet && entry.hideOriginal !== false) {
+   displaySubject = `Vertretet: ${entry.vertretet}`;
+   displayTeacher = entry.room ? `${entry.vertretet} · ${entry.room}` : entry.vertretet;
+  } else if (status === "entfall" && !entry.vertretet) {
+   displaySubject = entry.lesson || "Unterricht";
+   displayTeacher = "Entfällt";
+  } else if (entry.vertretet && status !== "normally") {
+   displaySubject = entry.lesson || "";
+   displayTeacher = `Vertretet: ${entry.vertretet}${entry.room ? " · " + entry.room : ""}`;
+  } else {
+   displayTeacher = [entry.teacher, entry.room].filter(Boolean).join(" · ");
+  }
+
+  const infoParts = [
+   entry.lesson || "",
+   `Stunde: ${from === to ? from + "." : from + "–" + to + "."}`,
+   `Status: ${status}`,
+   entry.teacher ? `Lehrer: ${entry.teacher}` : "",
+   entry.vertretet ? `Vertretet: ${entry.vertretet}` : "",
+   entry.room ? `Raum: ${entry.room}` : "",
+   entry.note || ""
+  ].filter(Boolean);
+
+  return {
+   span,
+   kind,
+   teacher: activeTeacherForAccess,
+   subject: displaySubject,
+   detail: displayTeacher,
+   info: infoParts.join("|")
+  };
+ }
+
+ function renderScheduleFromJson(data){
+  if (!data || !data.currentWeek || !data.currentWeek.days) return;
+  const tbody = scheduleTable.tBodies[0];
+  tbody.innerHTML = "";
+
+  const dayEntriesMap = {};
+  const occupiedSpans = { monday: 0, tuesday: 0, wednesday: 0, thursday: 0, friday: 0 };
+
+  DAY_ORDER.forEach(d => {
+   dayEntriesMap[d] = {};
+   const list = Array.isArray(data.currentWeek.days[d]) ? data.currentWeek.days[d] : [];
+   list.forEach(item => {
+    dayEntriesMap[d][Number(item.from || 1)] = item;
+   });
+  });
+
+  LESSON_SLOTS.forEach(slot => {
+   if (slot.pause) {
+    const trPause = document.createElement("tr");
+    trPause.className = "pause";
+    trPause.innerHTML = `<td colspan="6">${slot.pause}</td>`;
+    tbody.appendChild(trPause);
+    return;
+   }
+
+   const tr = document.createElement("tr");
+   const tdTime = document.createElement("td");
+   tdTime.className = "time";
+   tdTime.innerHTML = `${slot.label}<br>${slot.time}`;
+   tr.appendChild(tdTime);
+
+   DAY_ORDER.forEach(day => {
+    if (occupiedSpans[day] > 0) {
+     occupiedSpans[day]--;
+     return;
+    }
+    const entry = dayEntriesMap[day][slot.num];
+    if (!entry) {
+     tr.appendChild(document.createElement("td"));
+     return;
+    }
+    const view = resolveLessonCellView(entry);
+    const td = document.createElement("td");
+    td.className = "lesson";
+    td.tabIndex = 0;
+    td.dataset.kind = view.kind;
+    td.dataset.teacher = view.teacher;
+    td.dataset.title = `${day.charAt(0).toUpperCase() + day.slice(1)} · ${slot.label}`;
+    td.dataset.info = view.info;
+    if (view.span > 1) {
+     td.rowSpan = view.span;
+     occupiedSpans[day] = view.span - 1;
+    }
+    td.innerHTML = `<span class="subject">${view.subject}</span><span class="detail">${view.detail}</span>`;
+    tr.appendChild(td);
+   });
+
+   tbody.appendChild(tr);
+  });
+
+  syncCardMarkers();
+ }
+
+ loadScheduleJsonData().then(data => {
+  if (data && data.currentWeek && data.currentWeek.days) {
+   scheduleJsonData = data;
+   if (data.currentWeek.range) {
+    weeks[1].range = data.currentWeek.range;
+   }
+   if (data.currentWeek.mondayDate) {
+    weeks[1].monday = data.currentWeek.mondayDate;
+   }
+   renderWeekCalendar();
+   renderScheduleFromJson(scheduleJsonData);
+  }
+ });
+
+ document.getElementById("promoteNextMondayBtn").addEventListener("click", () => {
+  if (!scheduleJsonData || !scheduleJsonData.waitNextMonday) {
+   showToast("Kein waitNextMonday-Block in stundenplan-7d.json gefunden.");
+   return;
+  }
+  const nextW = scheduleJsonData.waitNextMonday;
+  scheduleJsonData = {
+   ...scheduleJsonData,
+   currentWeek: {
+    range: nextW.range || weeks[1].range,
+    mondayDate: nextW.mondayDate || weeks[1].monday,
+    days: JSON.parse(JSON.stringify(nextW.days || {}))
+   },
+   waitNextMonday: {
+    range: "Neue Woche vorbereiten",
+    mondayDate: "",
+    days: { monday: [], tuesday: [], wednesday: [], thursday: [], friday: [] }
+   }
+  };
+  localStorage.setItem(LOCAL_SCHEDULE_KEY, JSON.stringify(scheduleJsonData));
+  if (scheduleJsonData.currentWeek.range) weeks[1].range = scheduleJsonData.currentWeek.range;
+  renderWeekCalendar();
+  renderScheduleFromJson(scheduleJsonData);
+  showToast("wait next monday in aktuelle Woche übernommen!");
+ });
+
+ // Calendar weeks (only 1 shown at a time; past locked, future waits for its Monday)
+ const weeks = [
+  { id: "w-past", range: "02.11.2026 - 06.11.2026", state: "past", monday: "2026-11-02" },
+  { id: "w-curr", range: "09.11.2026 - 13.11.2026", state: "active", monday: "2026-11-09" },
+  { id: "w-next", range: "16.11.2026 - 20.11.2026", state: "future", monday: "2026-11-16" }
+ ];
+ let weekIndex = 1;
+
+ const rangeLabel = document.getElementById("calendarRangeLabel");
+ const activeWeekWrap = document.getElementById("activeWeekWrap");
+ const lockedWeekPanel = document.getElementById("lockedWeekPanel");
+ const lockedWeekTitle = document.getElementById("lockedWeekTitle");
+ const lockedWeekDesc = document.getElementById("lockedWeekDesc");
+
+ function renderWeekCalendar(){
+  const w = weeks[weekIndex];
+  rangeLabel.textContent = w.range;
+
+  if (w.state === "active") {
+   activeWeekWrap.hidden = false;
+   lockedWeekPanel.hidden = true;
+  } else if (w.state === "past") {
+   activeWeekWrap.hidden = true;
+   lockedWeekPanel.hidden = false;
+   lockedWeekTitle.textContent = `Woche ${w.range} unter Schloss`;
+   lockedWeekDesc.textContent = "Vergangene Woche ist gesperrt. Angezeigt wird immer nur eine Woche.";
+  } else {
+   activeWeekWrap.hidden = true;
+   lockedWeekPanel.hidden = false;
+   lockedWeekTitle.textContent = `Woche ${w.range} gesperrt`;
+   lockedWeekDesc.textContent = `Diese Woche wartet, bis ihr Montag (${w.monday}) anbricht.`;
+  }
+ }
+
+ document.getElementById("prevWeekBtn").addEventListener("click", () => {
+  weekIndex = (weekIndex - 1 + weeks.length) % weeks.length;
+  renderWeekCalendar();
+ });
+ document.getElementById("nextWeekBtn").addEventListener("click", () => {
+  weekIndex = (weekIndex + 1) % weeks.length;
+  renderWeekCalendar();
+ });
+ renderWeekCalendar();
+
+ // Full 21 students list for class 7d (from Abhackungsliste)
+ const FALLBACK_STUDENTS_7D = [
+  "Baraschka Frosch",
+  "Baraschka Kollonen",
+  "Blackwut Cool Kid",
+  "Drons J",
+  "Drons N",
+  "Nosochkovna Fun Bot",
+  "Nosochkovna Jevin",
+  "Nosochkovna Schwarz",
+  "Papier Gub",
+  "Pickachu Isysia",
+  "RT Eva",
+  "Schipa Schupa Oliver",
+  "Schuschundrowna Schuschundrig",
+  "Seeldess Vee",
+  "Shopa Biene",
+  "Shopa Istreybietel",
+  "Sprunki Tunner",
+  "Szzs Oren",
+  "Usch Tankmann",
+  "X Steve",
+  "Zina Owax"
+ ];
+ let students7d = [...FALLBACK_STUDENTS_7D];
+
+ async function loadStudentsFromJson(){
+  try {
+   const res = await fetch("data.json", { cache: "no-store" });
+   if (!res.ok) return;
+   const json = await res.json();
+   const list = Array.isArray(json)
+    ? json
+    : (json.students7d || json["7d"] || json.abhackungsliste || json.Abhackungsliste || json.students || []);
+   const names = list
+    .map(item => {
+     if (typeof item === "string") return item.trim();
+     const cls = String(item.klasse || item.class || item.stufe || "").toLowerCase();
+     if (cls && cls !== "7d") return "";
+     return String(item.name || item.studentName || item.schuelerName || "").trim();
+    })
+    .filter(Boolean);
+   if (names.length > 0) {
+    students7d = Array.from(new Set(names));
+   }
+  } catch (_) {}
+ }
+ loadStudentsFromJson();
+
+ // Parent excuses / absences & Entlasst till end of day
+ function getParentExcuseMap(){
+  const map = {};
+  try {
+   const localAbs = JSON.parse(localStorage.getItem("localEntschuldigungenCache") || "[]");
+   if (Array.isArray(localAbs)) {
+    localAbs.forEach(item => {
+     const name = String(item.studentName || item.schuelerName || "").trim();
+     if (!name) return;
+     const grund = String(item.grund || item.status || "").toLowerCase();
+     if (grund.includes("verspät") || grund.includes("spaet") || grund.includes("spät") || grund.includes("arzt")) {
+      map[name] = "Verspätung";
+     } else {
+      map[name] = "Krank";
+     }
+    });
+   }
+  } catch (_) {}
+
+  if (!map["Drons N"]) map["Drons N"] = "Krank";
+  if (!map["Sprunki Tunner"]) map["Sprunki Tunner"] = "Verspätung";
+  return map;
+ }
+
+ function getEntlasstTodayMap(){
+  const todayKey = new Date().toISOString().slice(0, 10);
+  try {
+   const raw = JSON.parse(localStorage.getItem("entlasstZettel7d_" + todayKey) || "{}");
+   return (raw && typeof raw === "object") ? raw : {};
+  } catch (_) {
+   return {};
+  }
+ }
+
+ function setEntlasstToday(studentName){
+  const todayKey = new Date().toISOString().slice(0, 10);
+  const map = getEntlasstTodayMap();
+  map[studentName] = true;
+  localStorage.setItem("entlasstZettel7d_" + todayKey, JSON.stringify(map));
+ }
+
+ // Lesson Fullscreen Controller
+ const lfsEl = document.getElementById("lessonFullscreen");
+ const lfsTitleEl = document.getElementById("lfsTitle");
+ const lfsSubtitleEl = document.getElementById("lfsSubtitle");
+ const lfsBodyEl = document.getElementById("lfsBody");
+
+ let currentLessonKey = "";
+ let currentLessonTeacher = "";
+ let currentRoster = [];
+ let pendingStatusStudent = null;
+ let activeRosterFilter = "all"; // "all" | "nk_krank" | "nk_only"
+
+ function canTeacherAccessLesson(lessonTeacher){
+  if (userRole === "admin") return true;
+  const cleanUser = userName.toLowerCase();
+  const cleanTeacher = String(lessonTeacher || "").toLowerCase();
+  if (!cleanTeacher || !cleanUser) return false;
+  return cleanTeacher.includes(cleanUser) || cleanUser.includes(cleanTeacher);
+ }
+
+ function openTeacherLessonView(cell){
+  const title = cell.dataset.title || "Unterricht 7d";
+  const info = cell.dataset.info || "";
+  const lessonTeacher = cell.dataset.teacher || "";
+  currentLessonKey = `${weeks[weekIndex].id}::${title}`;
+  currentLessonTeacher = lessonTeacher;
+  activeRosterFilter = "all";
+
+  lfsTitleEl.textContent = title;
+  lfsSubtitleEl.textContent = `Klasse 7d · Lehrkraft: ${lessonTeacher || "—"} · ${info.replace(/\|/g, " · ")}`;
+
+  if (!canTeacherAccessLesson(lessonTeacher)) {
+   document.getElementById("markAllUncheckedAbsentBtn").style.display = "none";
+   document.getElementById("saveKontrolleBtn").style.display = "none";
+   lfsBodyEl.innerHTML = `
+    <div class="access-denied-card">
+     <h3>🔒 Sie haben keine Zugang auf diese Unterricht</h3>
+     <p>Dieser Unterricht gehört <b>${lessonTeacher || "einer anderen Lehrkraft"}</b>. Sie sind angemeldet als <b>${userName}</b>.</p>
+    </div>
+   `;
+   lfsEl.classList.add("open");
+   return;
+  }
+
+  document.getElementById("markAllUncheckedAbsentBtn").style.display = "inline-flex";
+  document.getElementById("saveKontrolleBtn").style.display = "inline-flex";
+
+  const excuseMap = getParentExcuseMap();
+  const entlasstMap = getEntlasstTodayMap();
+
+  let savedRoster = null;
+  try {
+   savedRoster = JSON.parse(sessionStorage.getItem("kontrolle7d_" + currentLessonKey) || "null");
+  } catch (_) {}
+
+  currentRoster = students7d.map(name => {
+   if (entlasstMap[name]) {
+    return { name, status: "Entlasst", note: "Entlass-Zettel (bis Tagesende)", timeValue: "" };
+   }
+   const existing = Array.isArray(savedRoster) ? savedRoster.find(r => r.name === name) : null;
+   if (existing && existing.status) {
+    return { name, status: existing.status, note: existing.note || "", timeValue: existing.timeValue || "" };
+   }
+   if (excuseMap[name]) {
+    return { name, status: excuseMap[name], note: "Eltern-Entschuldigung", timeValue: "" };
+   }
+   return { name, status: "Nicht Kontrolliert", note: "", timeValue: "" };
+  });
+
+  renderRosterCards();
+  lfsEl.classList.add("open");
+ }
+
+ function statusMeta(st){
+  switch(st){
+   case "Dabei":
+    return { cardCls: "st-dabei", pillCls: "pill-dabei", label: "Dabei" };
+   case "Krank":
+    return { cardCls: "st-krank", pillCls: "pill-krank", label: "Krank" };
+   case "Verspätung":
+    return { cardCls: "st-verspaetung", pillCls: "pill-versp", label: "Verspätung" };
+   case "Entlasst":
+    return { cardCls: "st-entlasst", pillCls: "pill-entlasst", label: "Entlasst" };
+   case "nicht entschuldigt":
+    return { cardCls: "st-nicht-entschuldigt", pillCls: "pill-ne", label: "nicht entschuldigt" };
+   default:
+    return { cardCls: "st-nicht-kontrolliert", pillCls: "pill-nk", label: "Nicht Kontrolliert" };
+  }
+ }
+
+ function renderRosterCards(){
+  const total = currentRoster.length;
+  const dabeiCount = currentRoster.filter(s => s.status === "Dabei").length;
+  const nkCount = currentRoster.filter(s => s.status === "Nicht Kontrolliert").length;
+  const neCount = currentRoster.filter(s => s.status === "nicht entschuldigt").length;
+
+  const visibleItems = currentRoster
+   .map((stObj, idx) => ({ stObj, idx }))
+   .filter(({ stObj }) => {
+    if (userRole !== "admin" || activeRosterFilter === "all") return true;
+    if (activeRosterFilter === "nk_krank") {
+     return stObj.status === "Nicht Kontrolliert" || stObj.status === "Krank";
+    }
+    if (activeRosterFilter === "nk_only") {
+     return stObj.status === "Nicht Kontrolliert";
+    }
+    return true;
+   });
+
+  const cardsHtml = visibleItems.map(({ stObj, idx }) => {
+   const meta = statusMeta(stObj.status);
+   const pillText = (stObj.status === "Verspätung" && stObj.timeValue)
+    ? `Spät ${stObj.timeValue}`
+    : meta.label;
+   return `
+    <div class="student-card ${meta.cardCls}" data-idx="${idx}">
+     <div class="student-info">
+      <div class="student-name">${stObj.name}</div>
+      <div class="student-sub">${stObj.note || "Zum Abhaken antippen"}</div>
+      <span class="st-pill ${meta.pillCls}">${pillText}</span>
+     </div>
+     <div class="dots-wrap">
+      <button type="button" class="dots-btn" title="Optionen" aria-label="Optionen" data-dots-idx="${idx}">
+       <span class="material-symbols-outlined" style="font-size:20px;">more_vert</span>
+      </button>
+      <div class="dots-menu" id="dotsMenu-${idx}">
+       <button type="button" class="dots-item" data-action="change-status" data-idx="${idx}">
+        <span class="material-symbols-outlined" style="font-size:16px;">edit</span>
+        <span>Ändern Status</span>
+       </button>
+      </div>
+     </div>
+    </div>
+   `;
+  }).join("");
+
+  const adminBarHtml = (userRole === "admin") ? `
+   <div class="admin-quick-bar" style="display:flex;">
+    <div style="font-size:12px;font-weight:700;color:#1e3a8a;">
+     🛡️ Admin-Modus: Alle Unterrichte freigeschaltet · Fokus auf <b>Nicht Kontrolliert</b> &amp; <b>Krank</b>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;" id="adminFilterButtons">
+     <button type="button" class="lfs-btn ${activeRosterFilter === "all" ? "primary" : ""}" data-roster-filter="all">Alle (${total})</button>
+     <button type="button" class="lfs-btn ${activeRosterFilter === "nk_krank" ? "primary" : ""}" data-roster-filter="nk_krank">Nicht Kontrolliert &amp; Krank</button>
+     <button type="button" class="lfs-btn ${activeRosterFilter === "nk_only" ? "primary" : ""}" data-roster-filter="nk_only">Nur Nicht Kontrolliert</button>
+    </div>
+   </div>
+  ` : "";
+
+  lfsBodyEl.innerHTML = `
+   ${adminBarHtml}
+   <div class="kontrolle-top">
+    <div>
+     <b>Abhacken Schüler und Schülerinnen</b>
+     <div style="font-size:12px;color:#64748b;margin-top:2px;">Karte antippen für „Dabei“ · Drei Punkte (⋮) für „Ändern Status“</div>
+    </div>
+    <div class="kontrolle-stats">
+     <span class="stat-chip">Gesamt: ${total}</span>
+     <span class="stat-chip" style="background:#dcfce7;color:#15803d;">Dabei: ${dabeiCount}</span>
+     <span class="stat-chip" style="background:#f1f5f9;color:#334155;">Nicht Kontrolliert: ${nkCount}</span>
+     <span class="stat-chip" style="background:#fee2e2;color:#b91c1c;">nicht entschuldigt: ${neCount}</span>
+    </div>
+   </div>
+   <div class="students-grid" id="studentsGrid">${cardsHtml}</div>
+  `;
+
+  lfsBodyEl.querySelectorAll("#adminFilterButtons button[data-roster-filter]").forEach(btn => {
+   btn.addEventListener("click", () => {
+    activeRosterFilter = btn.dataset.rosterFilter;
+    renderRosterCards();
+   });
+  });
+
+  lfsBodyEl.querySelectorAll(".student-card").forEach(card => {
+   card.addEventListener("click", (e) => {
+    if (e.target.closest(".dots-wrap")) return;
+    const idx = Number(card.dataset.idx);
+    const cur = currentRoster[idx];
+    if (!cur) return;
+    cur.status = "Dabei";
+    cur.timeValue = "";
+    cur.note = "Geprüft · Anwesend";
+    renderRosterCards();
+   });
+  });
+
+  lfsBodyEl.querySelectorAll(".dots-btn").forEach(btn => {
+   btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const idx = btn.dataset.dotsIdx;
+    lfsBodyEl.querySelectorAll(".dots-menu").forEach(m => {
+     if (m.id !== "dotsMenu-" + idx) m.classList.remove("open");
+    });
+    const menu = document.getElementById("dotsMenu-" + idx);
+    if (menu) menu.classList.toggle("open");
+   });
+  });
+
+  lfsBodyEl.querySelectorAll('.dots-item[data-action="change-status"]').forEach(item => {
+   item.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const idx = Number(item.dataset.idx);
+    openStatusModal(idx);
+   });
+  });
+ }
+
+ document.addEventListener("click", () => {
+  document.querySelectorAll(".dots-menu.open").forEach(m => m.classList.remove("open"));
+ });
+
+ // Status Modal (z-index: 1200)
+ const statusModal = document.getElementById("statusModal");
+ const statusSelect = document.getElementById("statusSelect");
+ const lateTimeGroup = document.getElementById("lateTimeGroup");
+ const lateTimeInput = document.getElementById("lateTimeInput");
+
+ statusSelect.addEventListener("change", () => {
+  lateTimeGroup.style.display = (statusSelect.value === "Verspätung") ? "block" : "none";
+ });
+
+ function openStatusModal(idx){
+  pendingStatusStudent = idx;
+  const stObj = currentRoster[idx];
+  if (!stObj) return;
+  document.getElementById("statusStudentName").value = stObj.name;
+  statusSelect.value = stObj.status;
+  lateTimeInput.value = stObj.timeValue || "";
+  lateTimeGroup.style.display = (stObj.status === "Verspätung") ? "block" : "none";
+  document.querySelectorAll(".dots-menu.open").forEach(m => m.classList.remove("open"));
+  statusModal.classList.add("open");
+ }
+ function closeStatusModal(){
+  statusModal.classList.remove("open");
+  pendingStatusStudent = null;
+ }
+ document.getElementById("closeStatusModal").addEventListener("click", closeStatusModal);
+ document.getElementById("cancelStatusBtn").addEventListener("click", closeStatusModal);
+
+ document.getElementById("statusForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (pendingStatusStudent === null) return;
+  const stObj = currentRoster[pendingStatusStudent];
+  const chosen = statusSelect.value;
+  const prevStatus = stObj.status;
+  stObj.status = chosen;
+  stObj.timeValue = (chosen === "Verspätung") ? lateTimeInput.value.trim() : "";
+
+  if (chosen === "Entlasst") {
+   setEntlasstToday(stObj.name);
+   stObj.note = "Entlasst (bis Tagesende)";
+  } else if (chosen === "Verspätung") {
+   stObj.note = stObj.timeValue ? `Spät ${stObj.timeValue}` : "Zu spät / Verspätung";
+  } else if (chosen === "nicht entschuldigt") {
+   stObj.note = "Ohne Entschuldigung";
+  } else if (chosen === "Krank") {
+   stObj.note = (userRole === "admin" && prevStatus === "Nicht Kontrolliert")
+    ? "Bestätigt (Sekretariat / Eltern)"
+    : "Krank gemeldet";
+  } else {
+   stObj.note = "";
+  }
+  renderRosterCards();
+  closeStatusModal();
+  showToast(`Status für ${stObj.name}: ${chosen}`);
+ });
+
+ // Sheet payload builder: Row 1 = Name: | Tag: --.--.---- ; Row 2+ = Name, Status, ..., entschuldigt (Col F)
+ function formatGermanDate(dateObj = new Date()){
+  const dd = String(dateObj.getDate()).padStart(2, "0");
+  const mm = String(dateObj.getMonth() + 1).padStart(2, "0");
+  const yyyy = dateObj.getFullYear();
+  return `${dd}.${mm}.${yyyy}`;
+ }
+
+ function mapStatusForSheet(stObj){
+  const st = String(stObj.status || "").trim();
+  if (st === "Verspätung") {
+   return stObj.timeValue ? `Spät ${stObj.timeValue}` : "Verspätung";
+  }
+  return st;
+ }
+
+ function isEntschuldigtStatus(statusStr){
+  const s = String(statusStr || "").trim().toLowerCase();
+  return s === "krank" || s === "entlasst" || s === "entschuldigt" || s.startsWith("spät") || s.includes("verspät");
+ }
+
+ function buildKontrolleSheetRows(roster){
+  const todayFormatted = formatGermanDate(new Date());
+  const rows = [
+   ["Name:", `Tag: ${todayFormatted}`, "", "", "", ""]
+  ];
+  roster.forEach(stObj => {
+   const sheetStatus = mapStatusForSheet(stObj);
+   const colF = isEntschuldigtStatus(sheetStatus) ? "entschuldigt" : "";
+   rows.push([stObj.name, sheetStatus, "", "", "", colF]);
+  });
+  return {
+   dateLabel: `Tag: ${todayFormatted}`,
+   rows
+  };
+ }
+
+ async function sendKontrolleToSheet(roster){
+  if (!GOOGLE_SCRIPT_URL) return;
+  const payload = {
+   action: "saveKontrolle7dSheet",
+   klasse: "7d",
+   lessonKey: currentLessonKey,
+   lessonTeacher: currentLessonTeacher,
+   submittedBy: userName,
+   userRole,
+   ...buildKontrolleSheetRows(roster)
+  };
+  try {
+   await fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+   });
+  } catch (_) {}
+ }
+
+ function pushNichtEntschuldigtToAbwesenheiten(absentNames){
+  if (!absentNames.length) return;
+  const todayStr = new Date().toISOString().slice(0, 10);
+  let cache = [];
+  try {
+   cache = JSON.parse(localStorage.getItem("localEntschuldigungenCache") || "[]");
+   if (!Array.isArray(cache)) cache = [];
+  } catch (_) {
+   cache = [];
+  }
+
+  absentNames.forEach(name => {
+   cache.unshift({
+    studentName: name,
+    von: todayStr,
+    bis: todayStr,
+    grund: currentLessonKey || "Unterricht 7d",
+    status: "nicht entschuldigt",
+    text: `Nicht kontrolliert durch ${userName}`
+   });
+   if (GOOGLE_SCRIPT_URL) {
+    fetch(GOOGLE_SCRIPT_URL, {
+     method: "POST",
+     mode: "no-cors",
+     headers: { "Content-Type": "application/json" },
+     body: JSON.stringify({
+      action: "addAbwesenheit",
+      studentName: name,
+      von: todayStr,
+      bis: todayStr,
+      grund: currentLessonKey || "Unterricht 7d",
+      status: "nicht entschuldigt",
+      text: `Nicht kontrolliert durch ${userName}`,
+      userRole
+     })
+    }).catch(() => {});
+   }
+  });
+
+  localStorage.setItem("localEntschuldigungenCache", JSON.stringify(cache.slice(0, 100)));
+ }
+
+ document.getElementById("markAllUncheckedAbsentBtn").addEventListener("click", () => {
+  const uncheckedNames = [];
+  currentRoster.forEach(stObj => {
+   if (stObj.status === "Nicht Kontrolliert") {
+    stObj.status = "nicht entschuldigt";
+    stObj.note = "Nicht kontrolliert -> nicht entschuldigt";
+    uncheckedNames.push(stObj.name);
+   }
+  });
+  pushNichtEntschuldigtToAbwesenheiten(uncheckedNames);
+  renderRosterCards();
+  showToast(uncheckedNames.length ? `Markiert: ${uncheckedNames.length}x „nicht entschuldigt“` : "Keine ungeprüften Schüler mehr.");
+ });
+
+ document.getElementById("saveKontrolleBtn").addEventListener("click", async () => {
+  const uncheckedNames = [];
+  currentRoster.forEach(stObj => {
+   if (stObj.status === "Nicht Kontrolliert") {
+    stObj.status = "nicht entschuldigt";
+    stObj.note = "Nicht kontrolliert -> nicht entschuldigt";
+    uncheckedNames.push(stObj.name);
+   }
+  });
+  sessionStorage.setItem("kontrolle7d_" + currentLessonKey, JSON.stringify(currentRoster));
+  pushNichtEntschuldigtToAbwesenheiten(uncheckedNames);
+  await sendKontrolleToSheet(currentRoster);
+  renderRosterCards();
+  showToast("Kontrolliste gespeichert & in Tabelle gesendet!");
+ });
+
+ document.getElementById("closeLessonFullscreenBtn").addEventListener("click", () => {
+  lfsEl.classList.remove("open");
+ });
+
+ // Detail Modal for Schüler / Eltern
+ const modal = document.getElementById("modal");
+ const modalTitle = document.getElementById("modalTitle");
+ const modalText = document.getElementById("modalText");
+ function showDetails(cell){
+  modalTitle.textContent = cell.dataset.title || "Stundendetails";
+  modalText.replaceChildren();
+  (cell.dataset.info || "").split("|").forEach((line, i) => {
+   if (i) modalText.appendChild(document.createElement("br"));
+   modalText.appendChild(document.createTextNode(line));
+  });
+  const activeChild = sessionStorage.getItem("activeChildName");
+  if (userRole === "eltern" && activeChild) {
+   const p = document.createElement("p");
+   p.style.marginTop = "10px";
+   p.style.fontSize = "12px";
+   p.style.color = "#2563eb";
+   p.style.fontWeight = "700";
+   p.textContent = `Ausgewähltes Kind: ${activeChild}`;
+   modalText.appendChild(p);
+  }
+  modal.classList.add("open");
+ }
+
+ scheduleTable.addEventListener("click", e => {
+  const cell = e.target.closest("td.lesson[data-info]");
+  if (!cell) return;
+  if (isTeacherOrAdmin) {
+   openTeacherLessonView(cell);
+  } else {
+   showDetails(cell);
+  }
+ });
+ scheduleTable.addEventListener("keydown", e => {
+  const cell = e.target.closest("td.lesson[data-info]");
+  if (cell && (e.key === "Enter" || e.key === " ")) {
+   e.preventDefault();
+   if (isTeacherOrAdmin) openTeacherLessonView(cell);
+   else showDetails(cell);
+  }
+ });
+
+ document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
+ modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+
+ // Weitere Funktionen toggle
+ document.getElementById("weitereFunktionenBtn").addEventListener("click", () => {
+  document.getElementById("weitereActionsPanel").classList.toggle("open");
+ });
+
+ // Erstellen... Modal (z-index: 1200)
+ const erstellenModal = document.getElementById("erstellenModal");
+ let selectedCreateType = "Klassenarbeit";
+
+ document.getElementById("openErstellenModalBtn").addEventListener("click", () => {
+  erstellenModal.classList.add("open");
+ });
+ document.getElementById("closeErstellenModal").addEventListener("click", () => erstellenModal.classList.remove("open"));
+ document.getElementById("cancelErstellenBtn").addEventListener("click", () => erstellenModal.classList.remove("open"));
+
+ document.querySelectorAll(".erstellen-choice").forEach(btn => {
+  btn.addEventListener("click", () => {
+   document.querySelectorAll(".erstellen-choice").forEach(b => b.classList.remove("active"));
+   btn.classList.add("active");
+   selectedCreateType = btn.dataset.createType;
+  });
+ });
+
+ document.getElementById("erstellenForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const payload = {
+   action: "createTeacherItem7d",
+   klasse: "7d",
+   type: selectedCreateType,
+   title: document.getElementById("createTitle").value.trim(),
+   date: document.getElementById("createDate").value,
+   description: document.getElementById("createDesc").value.trim(),
+   autor: userName,
+   userRole
+  };
+  if (GOOGLE_SCRIPT_URL) {
+   try {
+    await fetch(GOOGLE_SCRIPT_URL, {
+     method: "POST",
+     mode: "no-cors",
+     headers: { "Content-Type": "application/json" },
+     body: JSON.stringify(payload)
+    });
+   } catch (_) {}
+  }
+  erstellenModal.classList.remove("open");
+  document.getElementById("erstellenForm").reset();
+  showToast(`${selectedCreateType} für 7d erstellt!`);
+ });
+
+ // Hausafgaben Checker Modal (z-index: 1200)
+ const hwModal = document.getElementById("hwCheckerModal");
+ const hwTbody = document.getElementById("hwCheckerTbody");
+ let hwState = {};
+
+ function renderHwCheckerTable(){
+  hwTbody.innerHTML = students7d.map(name => {
+   const cur = hwState[name] || "gemacht";
+   return `
+    <tr>
+     <td>${name}</td>
+     <td><input type="checkbox" data-hw-name="${name}" data-hw-val="gemacht" ${cur === "gemacht" ? "checked" : ""}></td>
+     <td><input type="checkbox" data-hw-name="${name}" data-hw-val="nicht_gemacht" ${cur === "nicht_gemacht" ? "checked" : ""}></td>
+     <td><input type="checkbox" data-hw-name="${name}" data-hw-val="nicht_da" ${cur === "nicht_da" ? "checked" : ""}></td>
+    </tr>
+   `;
+  }).join("");
+
+  hwTbody.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+   cb.addEventListener("change", () => {
+    const sName = cb.dataset.hwName;
+    const val = cb.dataset.hwVal;
+    hwTbody.querySelectorAll(`input[data-hw-name="${sName}"]`).forEach(other => {
+     if (other !== cb) other.checked = false;
+    });
+    if (cb.checked) {
+     hwState[sName] = val;
+    } else {
+     delete hwState[sName];
+    }
+   });
+  });
+ }
+
+ document.getElementById("openHwCheckerBtn").addEventListener("click", () => {
+  try {
+   hwState = JSON.parse(sessionStorage.getItem("hwChecker7d") || "{}") || {};
+  } catch (_) {
+   hwState = {};
+  }
+  renderHwCheckerTable();
+  hwModal.classList.add("open");
+ });
+
+ document.getElementById("closeHwModal").addEventListener("click", () => hwModal.classList.remove("open"));
+ document.getElementById("cancelHwBtn").addEventListener("click", () => hwModal.classList.remove("open"));
+ document.getElementById("saveHwBtn").addEventListener("click", () => {
+  sessionStorage.setItem("hwChecker7d", JSON.stringify(hwState));
+  hwModal.classList.remove("open");
+  showToast("Hausafgaben Checker gespeichert!");
+ });
+
+ document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+   if (statusModal.classList.contains("open")) closeStatusModal();
+   else if (erstellenModal.classList.contains("open")) erstellenModal.classList.remove("open");
+   else if (hwModal.classList.contains("open")) hwModal.classList.remove("open");
+   else if (tutorialModal.classList.contains("open")) tutorialModal.classList.remove("open");
+   else if (modal.classList.contains("open")) modal.classList.remove("open");
+   else if (lfsEl.classList.contains("open")) lfsEl.classList.remove("open");
+  }
+ });
+})();
+</script>
+</body>
+</html>
