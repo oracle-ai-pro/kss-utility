@@ -267,6 +267,11 @@
             white-space: nowrap;
         }
 
+        .lesson-badge.aenderung {
+            background: #fef9c3;
+            color: #854d0e;
+        }
+
         .lesson-badge.frei {
             background: #fee2e2;
             color: #dc2626;
@@ -851,7 +856,6 @@
         <div class="modal-card">
             <h3>Entschuldigung einreichen</h3>
             <form id="entschuldigungForm">
-                <!-- Кастомный select "Wählen ihre Kind" для родителя / поле для других ролей -->
                 <div class="form-group">
                     <label id="childFieldLabel">Wählen ihre Kind</label>
 
@@ -888,7 +892,6 @@
                     </div>
                 </div>
 
-                <!-- Кастомный select Grund + возможность выбрать из списка или написать свой -->
                 <div class="form-group">
                     <label>Grund (Aus Liste wählen oder eigenen Grund schreiben)</label>
                     <div class="custom-select-box" id="grundCustomSelect">
@@ -954,7 +957,6 @@
             document.getElementById("entVonZeit").value = "07:30";
             document.getElementById("entBisZeit").value = "15:30";
 
-            // Сбрасываем Grund на первый вариант из списка
             const grundMenu = document.getElementById("grundSelectMenu");
             const firstOpt = grundMenu.querySelector('.custom-select-option[data-value="Krankheit"]');
             if (firstOpt) {
@@ -1009,7 +1011,6 @@
                 document.getElementById("adminPanel").style.display = "flex";
             }
 
-            // Ученик не имеет права подавать объяснительную
             const entCard = document.getElementById("entschuldigungCard");
             if (userRole === "schueler" && entCard) {
                 entCard.style.display = "none";
@@ -1147,54 +1148,58 @@
             }
         }
 
-        // 2. ДИНАМИЧЕСКАЯ ДАТА И РАСПИСАНИЕ НА СЕГОДНЯ
+        // 2. ДИНАМИЧЕСКАЯ ДАТА И РАСПИСАНИЕ НА СЕГОДНЯ (Woche 11 · 30.11.2026 – 04.12.2026)
         const weeklyScheduleData = {
             1: {
                 dayName: "Montag",
                 lessons: [
-                    { time: "1. (07:30)", old: "Physik / Chemie", current: "Entfällt", status: "frei" },
-                    { time: "2. (08:15)", old: "Deutsch", current: "Zusatz: Schulfest (Zi. 28)", status: "aktiv" },
-                    { time: "3.–4. (09:20)", old: "Mathematik", current: "Zusatz: Schulfest (Elite, Zi. 28)", status: "aktiv" },
-                    { time: "5.–6. (11:10)", old: "WBS", current: "Zusatz: Schulfest (Onsk, Zi. 28)", status: "aktiv" },
-                    { time: "7. (12:40)", old: "Lernzeit", current: "Entfällt", status: "frei" }
+                    { time: "1. (07:30)", old: "", current: "Chemie / Physik (Botanscha)", status: "aktiv" },
+                    { time: "2. (08:15)", old: "", current: "Deutsch (Wissenschälfter · Zi. 28)", status: "aktiv" },
+                    { time: "3.–4. (09:20)", old: "", current: "Mathematik (Elite · Zi. 28)", status: "aktiv" },
+                    { time: "5.–6. (11:10)", old: "", current: "WBS (Onsk · Zi. 30)", status: "aktiv" },
+                    { time: "7. (12:40)", old: "Lernzeit", current: "Vertretung: Auto (Zi. 28 · Klassenarbeit-Vorbereitung)", status: "aenderung" }
                 ]
             },
             2: {
                 dayName: "Dienstag",
                 lessons: [
-                    { time: "1.–2. (07:30)", old: "", current: "Kosmostunde (Kosmo, PH1)", status: "aktiv" },
-                    { time: "3.–4. (09:20)", old: "", current: "Russisch (Knobloch, Zi. 23)", status: "aktiv" },
-                    { time: "5. (11:10)", old: "", current: "Technik (Astro, Te1 — Anwesend)", status: "aktiv" },
-                    { time: "6. (11:55)", old: "AES", current: "Entfällt", status: "frei" },
-                    { time: "8. (13:45)", old: "Lernzeit", current: "Entfällt", status: "frei" }
+                    { time: "1.–2. (07:30)", old: "", current: "Kosmostunde (Kosmo · PH1)", status: "aktiv" },
+                    { time: "3. (09:20)", old: "Russisch (Knobloch)", current: "Vertretung: Elite (Zi. 23 · Stark krank)", status: "aenderung" },
+                    { time: "4. (10:05)", old: "Russisch (Knobloch)", current: "Vertretung: FroschM (Zi. 23 · Stark krank)", status: "aenderung" },
+                    { time: "5.–7. (11:10)", old: "", current: "Wahlpflichtfach · Technik / AES (Astro Te1 / Hruie Kü1)", status: "aktiv" },
+                    { time: "8. (13:45)", old: "Lernzeit", current: "Vertretung: Rakete (Zi. 23 · mit 8b / Nachsitzer)", status: "aenderung" }
                 ]
             },
             3: {
                 dayName: "Mittwoch",
                 lessons: [
-                    { time: "1.–2. (07:30)", old: "Religion / Ethik", current: "Zusatz: Wissenschälfter (Zi. 23)", status: "aktiv" },
-                    { time: "3.–5. (09:20)", old: "Geo / GK / Deutsch", current: "Zusatz: Elite (Zi. 23)", status: "aktiv" },
-                    { time: "6. (11:55)", old: "Lernzeit", current: "Entfällt", status: "frei" },
-                    { time: "8. (13:45)", old: "Sport m / w", current: "Entfällt", status: "frei" }
+                    { time: "1. (07:30)", old: "", current: "Religion / Ethik (Doleschal / JaST · 21 / Mu · Wir werden zu Kirche kommen)", status: "aenderung" },
+                    { time: "3. (09:20)", old: "", current: "Geografie · Klassenarbeit #1: Bundesländer (Direktor · Zi. 23)", status: "aktiv" },
+                    { time: "4. (10:05)", old: "", current: "GK (Dörimänen · Zi. 28)", status: "aktiv" },
+                    { time: "5. (11:10)", old: "", current: "Deutsch (Wissenschälfter · Zi. 28)", status: "aktiv" },
+                    { time: "6. (11:55)", old: "", current: "Lernzeit (Österreich · Zi. 28)", status: "aktiv" },
+                    { time: "8.–9. (13:45)", old: "", current: "Sport m / w (Rakete Sp1 / Kugel Sp2)", status: "aktiv" }
                 ]
             },
             4: {
                 dayName: "Donnerstag",
                 lessons: [
-                    { time: "1.–2. (07:30)", old: "Deutsch", current: "Klassenstunde (Elite, Zi. 28)", status: "aktiv" },
-                    { time: "3.–4. (09:20)", old: "Russisch / Mathe", current: "Vertretung: Elite (Zi. 28)", status: "aktiv" },
-                    { time: "5. (11:10)", old: "", current: "Bausteine-Fitness / Kunst", status: "aktiv" },
-                    { time: "6. (11:55)", old: "Bausteine-Fitness", current: "GLZ Wissenschälfter (Zi. 30, 12:15–13:15)", status: "aktiv" },
-                    { time: "7. (12:40)", old: "Lernzeit", current: "Entfällt", status: "frei" }
+                    { time: "1.–2. (07:30)", old: "", current: "Deutsch (Wissenschälfter · Zi. 24 · Keine Vertretung)", status: "aktiv" },
+                    { time: "3. (09:20)", old: "Russisch (Knobloch)", current: "Vertretung: Muha (Zi. 23 · Stark krank)", status: "aenderung" },
+                    { time: "4. (10:05)", old: "", current: "Mathematik (Elite · Zi. 28)", status: "aktiv" },
+                    { time: "5.–6. (11:10)", old: "", current: "Bausteine Fitness (Weiss · Tu1)", status: "aktiv" },
+                    { time: "7. (12:40)", old: "", current: "GLZ (Elite · Zi. 30)", status: "aktiv" }
                 ]
             },
             5: {
                 dayName: "Freitag",
                 lessons: [
-                    { time: "1. (07:30)", old: "Biologie", current: "Komplett Frei", status: "frei" },
-                    { time: "2. (08:15)", old: "Musik", current: "20 min Musikpräsentationen (Aquarium)", status: "aktiv" },
-                    { time: "3.–6. (09:20)", old: "Geschichte / Info", current: "Klassenstunde (Elite, Zi. 28)", status: "aktiv" },
-                    { time: "7. (12:40)", old: "Förder / Silentium", current: "Entfällt / Silentium bis 13:10", status: "frei" }
+                    { time: "1. (07:30)", old: "", current: "Biologie (Elite · BIO-Saal)", status: "aktiv" },
+                    { time: "2. (08:15)", old: "", current: "Musik (Muha · Aquarium)", status: "aktiv" },
+                    { time: "3.–4. (09:20)", old: "", current: "Geschichte (Pumponchik · Zi. 28)", status: "aktiv" },
+                    { time: "5. (11:10)", old: "", current: "Informatik (Österreich · PC-Raum)", status: "aktiv" },
+                    { time: "6. (11:55)", old: "", current: "Klassenstunde (Elite · Zi. 28)", status: "aktiv" },
+                    { time: "7. (12:40)", old: "Silentium", current: "Vertretung: Zi. 23 (Vorbereitung Fotograf)", status: "aenderung" }
                 ]
             }
         };
@@ -1218,18 +1223,20 @@
                 ? "Wochenende — Vorschau Montag"
                 : `Stundenplan Heute (${dayInfo.dayName})`;
 
-            container.innerHTML = dayInfo.lessons.map(l => `
-                <div class="lesson-row">
-                    <span class="lesson-time">${l.time}</span>
-                    <span class="lesson-subject">
-                        ${l.old ? `<s>${l.old}</s>` : ""}
-                        ${l.current}
-                    </span>
-                    <span class="lesson-badge ${l.status === "frei" ? "frei" : ""}">
-                        ${l.status === "frei" ? "Frei / Entfällt" : "Aktiv"}
-                    </span>
-                </div>
-            `).join("");
+            container.innerHTML = dayInfo.lessons.map(l => {
+                const badgeClass = l.status === "frei" ? "frei" : (l.status === "aenderung" ? "aenderung" : "");
+                const badgeText = l.status === "frei" ? "Frei / Entfällt" : (l.status === "aenderung" ? "Änderung" : "Aktiv");
+                return `
+                    <div class="lesson-row">
+                        <span class="lesson-time">${l.time}</span>
+                        <span class="lesson-subject">
+                            ${l.old ? `<s>${l.old}</s>` : ""}
+                            ${l.current}
+                        </span>
+                        <span class="lesson-badge ${badgeClass}">${badgeText}</span>
+                    </div>
+                `;
+            }).join("");
         }
         renderTodayOverview();
         setInterval(renderTodayOverview, 60000);
