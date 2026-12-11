@@ -543,7 +543,7 @@
                         <div class="calendar-popover" id="calendarPopover">
                             <div class="cal-head">
                                 <button type="button" class="cal-mini-btn" id="calPrevMonthBtn">&lt;</button>
-                                <div class="cal-month-title" id="calMonthTitle">November 2026</div>
+                                <div class="cal-month-title" id="calMonthTitle">Dezember 2026</div>
                                 <button type="button" class="cal-mini-btn" id="calNextMonthBtn">&gt;</button>
                             </div>
                             <div class="cal-weekdays">
@@ -675,46 +675,15 @@
             return val || 'Test';
         }
 
-        // Fallback items if remote table is empty or unreachable
         let prufungenData = [
             {
-                fach: "Mathematik",
+                fach: "Geografie",
                 art: "Klassenarbeit",
                 klasse: "7d",
-                lehrkraft: "Hr. Elite",
-                raum: "Kl.zi",
-                dateObj: new Date("2026-10-20"),
-                datumText: "20.10.2026 - Terme & Gleichungen",
-                note: "-"
-            },
-            {
-                fach: "Deutsch",
-                art: "Vortrag",
-                klasse: "7d",
-                lehrkraft: "Hr. Wissenschälfter",
-                raum: "24",
-                dateObj: new Date("2026-11-18"),
-                datumText: "18.11.2026 - Referat / Kurzvortrag",
-                note: "-"
-            },
-            {
-                fach: "Geschichte",
-                art: "Test",
-                klasse: "7d",
-                lehrkraft: "Fr. Pumponchik",
-                raum: "Kl.zi",
-                dateObj: new Date("2026-12-08"),
-                datumText: "08.12.2026 - Kurzkontrolle Mittelalter",
-                note: "-"
-            },
-            {
-                fach: "Biologie",
-                art: "Klassenarbeit",
-                klasse: "7d",
-                lehrkraft: "Schule",
-                raum: "Kl.zi",
-                dateObj: new Date("2026-12-15"),
-                datumText: "15.12.2026 - Klassenarbeit",
+                lehrkraft: "Direktor",
+                raum: "Zimmer 23",
+                dateObj: new Date("2026-12-02"),
+                datumText: "02.12.2026 - Klassenarbeit #1: Bundesländer",
                 note: "-"
             }
         ];
@@ -767,7 +736,7 @@
                 const json = await res.json();
                 if (json && json.status === 'success' && Array.isArray(json.data) && json.data.length > 0) {
                     const mapped = json.data.map(row => {
-                        const rawDate = row.datum || row.date || '2026-11-01';
+                        const rawDate = row.datum || row.date || '2026-12-02';
                         const parsed = /^\d{4}-\d{2}-\d{2}$/.test(String(rawDate).trim())
                             ? parseIsoDate(String(rawDate).trim())
                             : new Date(rawDate);
