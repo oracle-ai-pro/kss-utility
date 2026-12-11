@@ -767,6 +767,13 @@
 
         const initialMessagesData = [
             {
+                id: 0,
+                date: "Dezember 2026",
+                author: "Herr Direktor",
+                isKSS: false,
+                text: "Am 7.12. findet ein Fotograftermin statt."
+            },
+            {
                 id: 1,
                 date: "01 Oktober 2026",
                 author: "Frau Österreich & Herr Ereigman (verantwortlich von KSS)",
@@ -862,7 +869,6 @@
             localStorage.setItem(LOCAL_MESSAGES_KEY, JSON.stringify(list.slice(0, 200)));
         }
 
-        // Matches "Wissenschälfter" and short aliases like "Wi"
         function isMessageForCurrentUser(msg) {
             const target = String(msg.targetTeacher || "").trim().toLowerCase();
             const sender = String(msg.author || "").trim().toLowerCase();
@@ -882,7 +888,6 @@
             const dot = document.getElementById("headerUnreadDot");
             if (dot) dot.classList.toggle("visible", hasUnread);
 
-            // Also place a dot over nav links pointing to mitteilungen if present
             document.querySelectorAll('a[href*="mitteilungen"]').forEach(link => {
                 link.style.position = "relative";
                 let navDot = link.querySelector(".nav-mitteilungen-dot");
