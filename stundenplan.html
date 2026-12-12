@@ -46,11 +46,42 @@ td.lesson.passed:hover{background:#f4f5f7}
 td.lesson.passed .subject{color:#9299a3}
 td.lesson:focus-visible{outline:3px solid #5796dc;outline-offset:-3px}
 
-/* Top shape marker inside lesson card */
-.top-shape-wrap{display:flex;justify-content:center;align-items:center;margin-bottom:5px;min-height:14px}
-.shape-square{width:11px;height:11px;background:#16a34a;border-radius:2px;display:inline-block}
-.shape-circle{width:12px;height:12px;background:#eab308;border-radius:50%;display:inline-block}
-.shape-triangle{width:0;height:0;border-left:6.5px solid transparent;border-right:6.5px solid transparent;border-bottom:12px solid #dc2626;display:inline-block}
+/* Top shape markers row inside lesson card */
+.top-shape-wrap{display:flex;justify-content:center;align-items:center;gap:6px;margin-bottom:5px;min-height:18px;flex-wrap:wrap}
+.shape-square{width:11px;height:11px;background:#16a34a;border-radius:2px;display:inline-block;flex-shrink:0}
+.shape-circle{width:12px;height:12px;background:#eab308;border-radius:50%;display:inline-block;flex-shrink:0}
+.shape-triangle{width:0;height:0;border-left:6.5px solid transparent;border-right:6.5px solid transparent;border-bottom:12px solid #dc2626;display:inline-block;flex-shrink:0}
+
+/* Light-gray "I" info badge button */
+.shape-info-btn{
+  width:18px;height:18px;border-radius:50%;
+  border:1.5px solid #94a3b8;background:#e2e8f0;color:#475569;
+  font-size:11px;font-weight:800;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;padding:0;flex-shrink:0;
+  transition:background .15s,border-color .15s,color .15s,transform .12s;
+}
+.shape-info-btn:hover{background:#cbd5e1;border-color:#64748b;color:#0f172a;transform:scale(1.08)}
+
+/* Orange lightning badge for "Braucht ihre Rückmeldung" */
+.shape-bolt{
+  display:inline-flex;align-items:center;justify-content:center;
+  color:#f97316;font-size:14px;font-weight:900;line-height:1;flex-shrink:0;
+}
+.shape-bolt svg{width:14px;height:14px;display:block;fill:#f97316}
+
+/* Vertretung teacher highlight badge */
+.vertretung-teacher-badge{
+  display:inline-block;
+  background:#dcfce7;
+  color:#14532d;
+  border:1px solid #86efac;
+  border-radius:6px;
+  padding:1px 6px;
+  font-weight:800;
+  font-size:10.5px;
+  margin:1px 0;
+}
 
 /* Active highlight states controlled by bottom filter bar */
 body.hl-aenderung td.lesson[data-kind="aenderung"]{background:#f0fdf4;box-shadow:inset 0 0 0 2px #22c55e}
@@ -65,8 +96,11 @@ body.hl-entfall td.lesson[data-kind="entfall"]{background:#fef2f2;box-shadow:ins
 body.hl-entfall td.lesson[data-kind="entfall"]:hover{background:#fee2e2}
 body.hl-entfall td.lesson[data-kind="entfall"] .subject{color:#991b1b}
 
+body.hl-feedback td.lesson[data-feedback="true"]{background:#fff7ed;box-shadow:inset 0 0 0 2px #f97316}
+body.hl-feedback td.lesson[data-feedback="true"]:hover{background:#ffedd5}
+
 .subject{font-size:13px;font-weight:750;display:block;margin-bottom:3px}
-.detail{font-size:11px;color:#5c6878;display:block;line-height:1.4}
+.detail{font-size:11px;color:#5c6878;display:block;line-height:1.45}
 .pause td{background:#edf0f4;color:#657184;font-weight:750;padding:9px}
 .splitline{display:flex;align-items:stretch;justify-content:center;margin:5px 0}
 .splitline>div{flex:1;min-width:0;padding:5px 3px}
@@ -81,11 +115,16 @@ body.hl-entfall td.lesson[data-kind="entfall"] .subject{color:#991b1b}
 .hl-toggle-btn.active[data-hl="aenderung"]{background:#dcfce7;border-color:#16a34a;color:#14532d}
 .hl-toggle-btn.active[data-hl="pruefung"]{background:#fef9c3;border-color:#ca8a04;color:#854d0e}
 .hl-toggle-btn.active[data-hl="entfall"]{background:#fee2e2;border-color:#dc2626;color:#991b1b}
+.hl-toggle-btn.active[data-hl="info"]{background:#f1f5f9;border-color:#94a3b8;color:#334155}
+.hl-toggle-btn.active[data-hl="feedback"]{background:#ffedd5;border-color:#f97316;color:#9a3412}
 .hl-toggle-btn:not(.active){opacity:0.55}
 
 .mini-sq{width:9px;height:9px;background:#16a34a;border-radius:2px;display:inline-block}
 .mini-ci{width:10px;height:10px;background:#eab308;border-radius:50%;display:inline-block}
 .mini-tr{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:10px solid #dc2626;display:inline-block}
+.mini-info{width:15px;height:15px;border-radius:50%;background:#e2e8f0;border:1px solid #94a3b8;color:#475569;font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.mini-bolt{display:inline-flex;align-items:center;justify-content:center;color:#f97316}
+.mini-bolt svg{width:13px;height:13px;fill:#f97316;display:block}
 
 .tutorial-btn{width:34px;height:34px;border-radius:50%;border:1.5px solid #93c5fd;background:#eff6ff;color:#1d4ed8;font-weight:800;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .15s}
 .tutorial-btn:hover{background:#dbeafe}
@@ -169,6 +208,27 @@ body.hl-entfall td.lesson[data-kind="entfall"] .subject{color:#991b1b}
 .modal-card h2{font-size:18px;color:#2c3e50;padding:0 35px 10px 0;margin:0 0 13px;border-bottom:2px solid #3498db}
 #modalText{font-size:14px;line-height:1.7;overflow-wrap:anywhere}
 
+.modal-info-highlight{
+  margin-top:10px;
+  padding:10px 12px;
+  border-radius:10px;
+  background:#f1f5f9;
+  border-left:4px solid #94a3b8;
+  color:#1e293b;
+  font-size:13px;
+}
+
+.modal-feedback-highlight{
+  margin-top:10px;
+  padding:10px 12px;
+  border-radius:10px;
+  background:#fff7ed;
+  border-left:4px solid #f97316;
+  color:#9a3412;
+  font-size:13px;
+  font-weight:700;
+}
+
 .tutorial-list{display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.55;color:#334155}
 .tutorial-row{display:flex;align-items:flex-start;gap:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px}
 
@@ -207,7 +267,7 @@ body.hl-entfall td.lesson[data-kind="entfall"] .subject{color:#991b1b}
 }
 </style>
 </head>
-<body class="hl-aenderung hl-pruefung hl-entfall">
+<body class="hl-aenderung hl-pruefung hl-entfall hl-info hl-feedback">
 <div id="mainNav"></div>
 
 <div class="main-content-wrapper">
@@ -250,7 +310,7 @@ body.hl-entfall td.lesson[data-kind="entfall"] .subject{color:#991b1b}
 <td class="time">1. Stunde<br>07:30–08:15</td>
 <td class="lesson" tabindex="0" data-kind="normal" data-teacher="Botanscha" data-title="Montag · 1. Stunde (30.11.2026)" data-info="Chemie / Physik|Botanscha|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Chemie / Physik</span><div class="splitline"><div><span class="splitlabel">Chemie</span></div><div><span class="splitlabel">Physik</span></div></div><span class="detail">Botanscha</span></td>
 <td class="lesson" rowspan="2" tabindex="0" data-kind="normal" data-teacher="Kosmo" data-title="Dienstag · 1.–2. Stunde (01.12.2026)" data-info="Kosmostunde|Kosmo · PH1|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Kosmostunde</span><span class="detail">Kosmo · PH1</span></td>
-<td class="lesson" tabindex="0" data-kind="aenderung" data-teacher="Doleschal / JaST" data-title="Mittwoch · 1. Stunde (02.12.2026)" data-info="Religion / Ethik|Doleschal / JaST · 21 / Mu|Nur Information: Wir werden zu Kirche kommen|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Religion / Ethik</span><span class="detail">Doleschal / JaST · 21 / Mu · Wir werden zu Kirche kommen</span></td>
+<td class="lesson" tabindex="0" data-kind="normal" data-lesson-info="Wir werden zu Kirche kommen" data-teacher="Doleschal / JaST" data-title="Mittwoch · 1. Stunde (02.12.2026)" data-info="Religion / Ethik|Doleschal / JaST · 21 / Mu|Information zu Unterricht: Wir werden zu Kirche kommen|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Religion / Ethik</span><span class="detail">Doleschal / JaST · 21 / Mu · Wir werden zu Kirche kommen</span></td>
 <td class="lesson" rowspan="2" tabindex="0" data-kind="normal" data-teacher="Wissenschälfter" data-title="Donnerstag · 1.–2. Stunde (03.12.2026)" data-info="Deutsch (Doppelstunde)|Wissenschälfter · Zimmer 24|Keine Vertretung am Donnerstag|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Deutsch</span><span class="detail">Wissenschälfter · Zimmer 24</span></td>
 <td class="lesson" tabindex="0" data-kind="normal" data-teacher="Elite" data-title="Freitag · 1. Stunde (04.12.2026)" data-info="Biologie|Elite · BIO-Saal|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Biologie</span><span class="detail">Elite · BIO-Saal</span></td>
 </tr>
@@ -266,15 +326,15 @@ body.hl-entfall td.lesson[data-kind="entfall"] .subject{color:#991b1b}
 <tr>
 <td class="time">3. Stunde<br>09:20–10:05</td>
 <td class="lesson" rowspan="2" tabindex="0" data-kind="normal" data-teacher="Elite" data-title="Montag · 3.–4. Stunde (30.11.2026)" data-info="Mathematik|Elite · Zimmer 28|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Mathematik</span><span class="detail">Elite · Zimmer 28</span></td>
-<td class="lesson" tabindex="0" data-kind="aenderung" data-teacher="Elite" data-title="Dienstag · 3. Stunde (01.12.2026)" data-info="Russisch (3. Std)|Vertretungslehrer: Elite · Zimmer 23|Grund: Stark krank|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Russisch</span><span class="detail">Vertretung: Elite · Zimmer 23 (Stark krank)</span></td>
+<td class="lesson" tabindex="0" data-kind="aenderung" data-vertretung="Elite" data-teacher="Elite" data-title="Dienstag · 3. Stunde (01.12.2026)" data-info="Russisch (3. Std)|Vertretungslehrer: Elite · Zimmer 23|Grund: Stark krank|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Russisch</span><span class="detail"><span class="vertretung-teacher-badge">Vertretung: Elite</span><br>Zimmer 23 (Stark krank)</span></td>
 <td class="lesson" tabindex="0" data-kind="pruefung" data-teacher="Direktor" data-title="Mittwoch · 3. Stunde (02.12.2026)" data-info="Geografie|Direktor · Zimmer 23|Prüfung: Klassenarbeit #1: Bundesländer|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Geografie</span><span class="detail">Direktor · Zimmer 23 · Klassenarbeit #1: Bundesländer</span></td>
-<td class="lesson" tabindex="0" data-kind="aenderung" data-teacher="Muha" data-title="Donnerstag · 3. Stunde (03.12.2026)" data-info="Russisch (3. Std)|Vertretungslehrer: Muha · Zimmer 23|Grund: Stark krank|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Russisch</span><span class="detail">Vertretung: Muha · Zimmer 23 (Stark krank)</span></td>
+<td class="lesson" tabindex="0" data-kind="aenderung" data-vertretung="Muha" data-teacher="Muha" data-title="Donnerstag · 3. Stunde (03.12.2026)" data-info="Russisch (3. Std)|Vertretungslehrer: Muha · Zimmer 23|Grund: Stark krank|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Russisch</span><span class="detail"><span class="vertretung-teacher-badge">Vertretung: Muha</span><br>Zimmer 23 (Stark krank)</span></td>
 <td class="lesson" rowspan="2" tabindex="0" data-kind="normal" data-teacher="Pumponchik" data-title="Freitag · 3.–4. Stunde (04.12.2026)" data-info="Geschichte|Pumponchik · Zimmer 28|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Geschichte</span><span class="detail">Pumponchik · Zimmer 28</span></td>
 </tr>
 <!-- 4. Stunde -->
 <tr>
 <td class="time">4. Stunde<br>10:05–10:50</td>
-<td class="lesson" tabindex="0" data-kind="aenderung" data-teacher="FroschM" data-title="Dienstag · 4. Stunde (01.12.2026)" data-info="Russisch (4. Std)|Vertretungslehrer: FroschM · Zimmer 23|Grund: Stark krank|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Russisch</span><span class="detail">Vertretung: FroschM · Zimmer 23 (Stark krank)</span></td>
+<td class="lesson" tabindex="0" data-kind="aenderung" data-vertretung="FroschM" data-teacher="FroschM" data-title="Dienstag · 4. Stunde (01.12.2026)" data-info="Russisch (4. Std)|Vertretungslehrer: FroschM · Zimmer 23|Grund: Stark krank|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Russisch</span><span class="detail"><span class="vertretung-teacher-badge">Vertretung: FroschM</span><br>Zimmer 23 (Stark krank)</span></td>
 <td class="lesson" tabindex="0" data-kind="normal" data-teacher="Dörimänen" data-title="Mittwoch · 4. Stunde (02.12.2026)" data-info="GK|Dörimänen · Zimmer 28|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">GK</span><span class="detail">Dörimänen · Zimmer 28</span></td>
 <td class="lesson" tabindex="0" data-kind="normal" data-teacher="Elite" data-title="Donnerstag · 4. Stunde (03.12.2026)" data-info="Mathematik|Elite · Zimmer 28|Keine Vertretung am Donnerstag|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Mathematik</span><span class="detail">Elite · Zimmer 28</span></td>
 </tr>
@@ -297,16 +357,16 @@ body.hl-entfall td.lesson[data-kind="entfall"] .subject{color:#991b1b}
 <!-- 7. Stunde -->
 <tr>
 <td class="time">7. Stunde<br>12:40–13:25</td>
-<td class="lesson" tabindex="0" data-kind="aenderung" data-teacher="Auto" data-title="Montag · 7. Stunde (30.11.2026)" data-info="Lernzeit|Änderung / Vertretung (nur Lernzeit): Auto · Zimmer 28|Grund: Vorbereitung zum Klassenarbeit, und wir wollen nicht Tische und so was schieben|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Lernzeit</span><span class="detail">Vertretung: Auto · Zimmer 28</span></td>
+<td class="lesson" tabindex="0" data-kind="aenderung" data-vertretung="Auto" data-lesson-info="Vorbereitung zum Klassenarbeit, und wir wollen nicht Tische und so was schieben" data-teacher="Auto" data-title="Montag · 7. Stunde (30.11.2026)" data-info="Lernzeit|Änderung / Vertretung (nur Lernzeit): Auto · Zimmer 28|Grund: Vorbereitung zum Klassenarbeit, und wir wollen nicht Tische und so was schieben|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Lernzeit</span><span class="detail"><span class="vertretung-teacher-badge">Vertretung: Auto</span><br>Zimmer 28</span></td>
 <td></td>
 <td class="lesson" tabindex="0" data-kind="normal" data-teacher="Elite" data-title="Donnerstag · 7. Stunde (03.12.2026)" data-info="GLZ|Elite · Zimmer 30|Keine Vertretung am Donnerstag|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">GLZ</span><span class="detail">Elite · Zimmer 30</span></td>
-<td class="lesson" tabindex="0" data-kind="aenderung" data-teacher="Sliver" data-title="Freitag · 7. Stunde (04.12.2026)" data-info="Silentium|Änderung / Vertretung · Zimmer 23|Titel: Weil am diesen Raum wird zum Fotograf Vorbereiten|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Silentium</span><span class="detail">Vertretung · Zimmer 23</span></td>
+<td class="lesson" tabindex="0" data-kind="aenderung" data-vertretung="Sliver" data-lesson-info="Weil am diesen Raum wird zum Fotograf Vorbereiten" data-teacher="Sliver" data-title="Freitag · 7. Stunde (04.12.2026)" data-info="Silentium|Änderung / Vertretung: Sliver · Zimmer 23|Grund: Weil am diesen Raum wird zum Fotograf Vorbereiten|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Silentium</span><span class="detail"><span class="vertretung-teacher-badge">Vertretung: Sliver</span><br>Zimmer 23</span></td>
 </tr>
 <!-- 8. Stunde -->
 <tr>
 <td class="time">8. Stunde<br>13:45–14:45</td>
 <td></td>
-<td class="lesson" tabindex="0" data-kind="aenderung" data-teacher="Rakete" data-title="Dienstag · 8. Stunde (01.12.2026)" data-info="Lernzeit|Änderung / Vertretung: Rakete · Zimmer 23|Vertretung mit 8b Klasse bzw. mit nachsitzer|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Lernzeit</span><span class="detail">Rakete · Zimmer 23 (mit 8b / Nachsitzer)</span></td>
+<td class="lesson" tabindex="0" data-kind="aenderung" data-vertretung="Rakete" data-lesson-info="Vertretung mit 8b Klasse bzw. mit Nachsitzer" data-teacher="Rakete" data-title="Dienstag · 8. Stunde (01.12.2026)" data-info="Lernzeit|Änderung / Vertretung: Rakete · Zimmer 23|Hinweis: Vertretung mit 8b Klasse bzw. mit Nachsitzer|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Lernzeit</span><span class="detail"><span class="vertretung-teacher-badge">Vertretung: Rakete</span><br>Zimmer 23 (mit 8b / Nachsitzer)</span></td>
 <td class="lesson" rowspan="2" tabindex="0" data-kind="normal" data-teacher="Rakete / Kugel" data-title="Mittwoch · 8.–9. Stunde (02.12.2026)" data-info="Sport|Sport m: Rakete · Sp1|Sport w: Kugel · Sp2|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Sport</span><div class="splitline"><div><span class="splitlabel">Sport m</span><span class="detail">Rakete · Sp1</span></div><div><span class="splitlabel">Sport w</span><span class="detail">Kugel · Sp2</span></div></div></td>
 <td></td><td></td>
 </tr>
@@ -329,11 +389,21 @@ body.hl-entfall td.lesson[data-kind="entfall"] .subject{color:#991b1b}
     </button>
     <button type="button" class="hl-toggle-btn active" data-hl="pruefung" aria-pressed="true">
       <span class="mini-ci"></span>
-      <span>Prüfung</span>
+      <span>Prüfung / Test / Vortrag / KA</span>
     </button>
     <button type="button" class="hl-toggle-btn active" data-hl="entfall" aria-pressed="true">
       <span class="mini-tr"></span>
-      <span>Entfall</span>
+      <span>Entfällt Unterricht</span>
+    </button>
+    <button type="button" class="hl-toggle-btn active" data-hl="info" aria-pressed="true">
+      <span class="mini-info">I</span>
+      <span>Information zu Unterricht</span>
+    </button>
+    <button type="button" class="hl-toggle-btn active" data-hl="feedback" aria-pressed="true">
+      <span class="mini-bolt" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+      </span>
+      <span>Braucht ihre Rückmeldung</span>
     </button>
   </div>
 
@@ -388,7 +458,7 @@ body.hl-entfall td.lesson[data-kind="entfall"] .subject{color:#991b1b}
   <div class="lfs-body" id="lfsBody"></div>
 </div>
 
-<!-- Detail Modal for Schüler / Eltern (z-index: 1200) -->
+<!-- Detail Modal for Schüler / Eltern & Info ("I") (z-index: 1200) -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-card">
     <button class="close" id="closeModal" aria-label="Schließen">×</button>
@@ -405,15 +475,25 @@ body.hl-entfall td.lesson[data-kind="entfall"] .subject{color:#991b1b}
     <div class="tutorial-list">
       <div class="tutorial-row">
         <span class="mini-sq" style="margin-top:4px;flex-shrink:0;"></span>
-        <div><b>Änderung (Grün + Quadrat):</b> Vertretung, Raumwechsel oder geänderter Ablauf. Details erscheinen beim Klick auf die Stunde.</div>
+        <div><b>Änderung (Grünes Quadrat):</b> Vertretung, Raumwechsel oder geänderter Ablauf. Die vertretende Lehrkraft ist direkt auf der Karte grün markiert.</div>
       </div>
       <div class="tutorial-row">
         <span class="mini-ci" style="margin-top:4px;flex-shrink:0;"></span>
-        <div><b>Prüfung (Gelb + Kreis):</b> Klassenarbeit oder Test in diesem Fach/Zeitraum.</div>
+        <div><b>Prüfung / Test / Vortrag / KA (Gelber Kreis):</b> Klassenarbeit, Test oder Vortrag in diesem Fach/Zeitraum.</div>
       </div>
       <div class="tutorial-row">
         <span class="mini-tr" style="margin-top:4px;flex-shrink:0;"></span>
-        <div><b>Entfall (Rot + Dreieck):</b> Der Unterricht fällt vollständig aus.</div>
+        <div><b>Entfällt Unterricht (Rotes Dreieck):</b> Der Unterricht fällt vollständig aus.</div>
+      </div>
+      <div class="tutorial-row">
+        <span class="mini-info" style="margin-top:2px;flex-shrink:0;">I</span>
+        <div><b>Information zu Unterricht (Hellgraues „I“):</b> Zusätzlicher Hinweis zum Unterricht. Beim Klicken auf <b>I</b> öffnet sich direkt die Information zur Stunde.</div>
+      </div>
+      <div class="tutorial-row">
+        <span class="mini-bolt" style="margin-top:3px;flex-shrink:0;">
+          <svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+        </span>
+        <div><b>Braucht ihre Rückmeldung (Oranger Blitz):</b> Für diese Stunde wird eine Antwort bzw. Rückmeldung der Eltern benötigt.</div>
       </div>
       <div class="tutorial-row">
         <span>📅</span>
@@ -553,13 +633,26 @@ body.hl-entfall td.lesson[data-kind="entfall"] .subject{color:#991b1b}
   showToast._timer = setTimeout(() => { t.style.display = "none"; }, 3200);
  }
 
- // Inject top shape markers (square for Änderung, circle for Prüfung, triangle for Entfall)
- const highlightState = { aenderung: true, pruefung: true, entfall: true };
+ // Inject top shape markers:
+ // - Änderung: green square
+ // - Prüfung / Test / Vortrag / KA: yellow circle
+ // - Entfällt Unterricht: red triangle
+ // - Information zu Unterricht: light-gray "I" button (opens info on click)
+ // - Braucht ihre Rückmeldung: orange lightning bolt
+ const highlightState = {
+  aenderung: true,
+  pruefung: true,
+  entfall: true,
+  info: true,
+  feedback: true
+ };
 
  function syncCardMarkers(){
   document.body.classList.toggle("hl-aenderung", highlightState.aenderung);
   document.body.classList.toggle("hl-pruefung", highlightState.pruefung);
   document.body.classList.toggle("hl-entfall", highlightState.entfall);
+  document.body.classList.toggle("hl-info", highlightState.info);
+  document.body.classList.toggle("hl-feedback", highlightState.feedback);
 
   document.querySelectorAll("td.lesson").forEach(cell => {
    let wrap = cell.querySelector(".top-shape-wrap");
@@ -570,12 +663,48 @@ body.hl-entfall td.lesson[data-kind="entfall"] .subject{color:#991b1b}
    }
    wrap.innerHTML = "";
    const kind = cell.dataset.kind || "normal";
+   const hasInfo = Boolean((cell.dataset.lessonInfo || "").trim());
+   const needsFeedback = cell.dataset.feedback === "true";
+
    if (kind === "aenderung" && highlightState.aenderung) {
-    wrap.innerHTML = '<span class="shape-square" title="Änderung"></span>';
+    const sq = document.createElement("span");
+    sq.className = "shape-square";
+    sq.title = cell.dataset.vertretung
+     ? `Änderung · Vertretung: ${cell.dataset.vertretung}`
+     : "Änderung";
+    wrap.appendChild(sq);
    } else if (kind === "pruefung" && highlightState.pruefung) {
-    wrap.innerHTML = '<span class="shape-circle" title="Prüfung"></span>';
+    const ci = document.createElement("span");
+    ci.className = "shape-circle";
+    ci.title = "Prüfung / Test / Vortrag / KA";
+    wrap.appendChild(ci);
    } else if (kind === "entfall" && highlightState.entfall) {
-    wrap.innerHTML = '<span class="shape-triangle" title="Entfall"></span>';
+    const tr = document.createElement("span");
+    tr.className = "shape-triangle";
+    tr.title = "Entfällt Unterricht";
+    wrap.appendChild(tr);
+   }
+
+   if (hasInfo && highlightState.info) {
+    const infoBtn = document.createElement("button");
+    infoBtn.type = "button";
+    infoBtn.className = "shape-info-btn";
+    infoBtn.textContent = "I";
+    infoBtn.title = "Information zu Unterricht anzeigen";
+    infoBtn.setAttribute("aria-label", "Information zu Unterricht anzeigen");
+    infoBtn.addEventListener("click", (e) => {
+     e.stopPropagation();
+     showDetails(cell, true);
+    });
+    wrap.appendChild(infoBtn);
+   }
+
+   if (needsFeedback && highlightState.feedback) {
+    const bolt = document.createElement("span");
+    bolt.className = "shape-bolt";
+    bolt.title = "Braucht ihre Rückmeldung";
+    bolt.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>';
+    wrap.appendChild(bolt);
    }
   });
  }
@@ -639,21 +768,25 @@ body.hl-entfall td.lesson[data-kind="entfall"] .subject{color:#991b1b}
    (status === "aenderung" || entry.vertretet) ? "aenderung" : "normal"
   );
 
-  let displaySubject = entry.lesson || "";
-  let displayTeacher = entry.teacher || "";
-  const activeTeacherForAccess = entry.vertretet || entry.teacher || "";
+  const vertretungName = String(entry.vertretet || entry.vertretung || "").trim();
+  const lessonInfoText = String(entry.info || entry.information || entry.note || "").trim();
+  const needsFeedback = Boolean(entry.needsFeedback || entry.rueckmeldung || entry.feedback);
 
-  if (status === "entfall" && entry.vertretet && entry.hideOriginal !== false) {
-   displaySubject = `Vertretet: ${entry.vertretet}`;
-   displayTeacher = entry.room ? `${entry.vertretet} · ${entry.room}` : entry.vertretet;
-  } else if (status === "entfall" && !entry.vertretet) {
+  let displaySubject = entry.lesson || "";
+  let detailHtml = "";
+  const activeTeacherForAccess = vertretungName || entry.teacher || "";
+
+  if (status === "entfall" && vertretungName && entry.hideOriginal !== false) {
+   displaySubject = entry.lesson || "Vertretung";
+   detailHtml = `<span class="vertretung-teacher-badge">Vertretung: ${vertretungName}</span>${entry.room ? "<br>" + entry.room : ""}`;
+  } else if (status === "entfall" && !vertretungName) {
    displaySubject = entry.lesson || "Unterricht";
-   displayTeacher = "Entfällt";
-  } else if (entry.vertretet && status !== "normally") {
+   detailHtml = "Entfällt";
+  } else if (vertretungName) {
    displaySubject = entry.lesson || "";
-   displayTeacher = `Vertretet: ${entry.vertretet}${entry.room ? " · " + entry.room : ""}`;
+   detailHtml = `<span class="vertretung-teacher-badge">Vertretung: ${vertretungName}</span>${entry.room ? "<br>" + entry.room : ""}`;
   } else {
-   displayTeacher = [entry.teacher, entry.room].filter(Boolean).join(" · ");
+   detailHtml = [entry.teacher, entry.room].filter(Boolean).join(" · ");
   }
 
   const infoParts = [
@@ -661,17 +794,20 @@ body.hl-entfall td.lesson[data-kind="entfall"] .subject{color:#991b1b}
    `Stunde: ${from === to ? from + "." : from + "–" + to + "."}`,
    `Status: ${status}`,
    entry.teacher ? `Lehrer: ${entry.teacher}` : "",
-   entry.vertretet ? `Vertretet: ${entry.vertretet}` : "",
+   vertretungName ? `Vertretungslehrer: ${vertretungName}` : "",
    entry.room ? `Raum: ${entry.room}` : "",
-   entry.note || ""
+   lessonInfoText ? `Information zu Unterricht: ${lessonInfoText}` : ""
   ].filter(Boolean);
 
   return {
    span,
    kind,
    teacher: activeTeacherForAccess,
+   vertretung: vertretungName,
+   lessonInfo: lessonInfoText,
+   needsFeedback,
    subject: displaySubject,
-   detail: displayTeacher,
+   detailHtml,
    info: infoParts.join("|")
   };
  }
@@ -723,13 +859,16 @@ body.hl-entfall td.lesson[data-kind="entfall"] .subject{color:#991b1b}
     td.tabIndex = 0;
     td.dataset.kind = view.kind;
     td.dataset.teacher = view.teacher;
+    if (view.vertretung) td.dataset.vertretung = view.vertretung;
+    if (view.lessonInfo) td.dataset.lessonInfo = view.lessonInfo;
+    if (view.needsFeedback) td.dataset.feedback = "true";
     td.dataset.title = `${day.charAt(0).toUpperCase() + day.slice(1)} · ${slot.label}`;
     td.dataset.info = view.info;
     if (view.span > 1) {
      td.rowSpan = view.span;
      occupiedSpans[day] = view.span - 1;
     }
-    td.innerHTML = `<span class="subject">${view.subject}</span><span class="detail">${view.detail}</span>`;
+    td.innerHTML = `<span class="subject">${view.subject}</span><span class="detail">${view.detailHtml}</span>`;
     tr.appendChild(td);
    });
 
@@ -1314,17 +1453,39 @@ body.hl-entfall td.lesson[data-kind="entfall"] .subject{color:#991b1b}
   lfsEl.classList.remove("open");
  });
 
- // Detail Modal for Schüler / Eltern
+ // Detail Modal for Schüler / Eltern & Information ("I")
  const modal = document.getElementById("modal");
  const modalTitle = document.getElementById("modalTitle");
  const modalText = document.getElementById("modalText");
- function showDetails(cell){
-  modalTitle.textContent = cell.dataset.title || "Stundendetails";
+ function showDetails(cell, focusInfoOnly = false){
+  const baseTitle = cell.dataset.title || "Stundendetails";
+  modalTitle.textContent = focusInfoOnly ? `Information · ${baseTitle}` : baseTitle;
   modalText.replaceChildren();
-  (cell.dataset.info || "").split("|").forEach((line, i) => {
-   if (i) modalText.appendChild(document.createElement("br"));
-   modalText.appendChild(document.createTextNode(line));
-  });
+
+  const lessonInfo = (cell.dataset.lessonInfo || "").trim();
+  const needsFeedback = cell.dataset.feedback === "true";
+
+  if (!focusInfoOnly) {
+   (cell.dataset.info || "").split("|").forEach((line, i) => {
+    if (i) modalText.appendChild(document.createElement("br"));
+    modalText.appendChild(document.createTextNode(line));
+   });
+  }
+
+  if (lessonInfo) {
+   const infoBox = document.createElement("div");
+   infoBox.className = "modal-info-highlight";
+   infoBox.textContent = `ℹ️ Information zu Unterricht: ${lessonInfo}`;
+   modalText.appendChild(infoBox);
+  }
+
+  if (needsFeedback) {
+   const fbBox = document.createElement("div");
+   fbBox.className = "modal-feedback-highlight";
+   fbBox.textContent = "⚡ Braucht ihre Rückmeldung: Bitte Rückmeldung der Eltern zu diesem Unterricht geben.";
+   modalText.appendChild(fbBox);
+  }
+
   const activeChild = sessionStorage.getItem("activeChildName");
   if (userRole === "eltern" && activeChild) {
    const p = document.createElement("p");
@@ -1339,12 +1500,13 @@ body.hl-entfall td.lesson[data-kind="entfall"] .subject{color:#991b1b}
  }
 
  scheduleTable.addEventListener("click", e => {
+  if (e.target.closest(".shape-info-btn")) return;
   const cell = e.target.closest("td.lesson[data-info]");
   if (!cell) return;
   if (isTeacherOrAdmin) {
    openTeacherLessonView(cell);
   } else {
-   showDetails(cell);
+   showDetails(cell, false);
   }
  });
  scheduleTable.addEventListener("keydown", e => {
@@ -1352,7 +1514,7 @@ body.hl-entfall td.lesson[data-kind="entfall"] .subject{color:#991b1b}
   if (cell && (e.key === "Enter" || e.key === " ")) {
    e.preventDefault();
    if (isTeacherOrAdmin) openTeacherLessonView(cell);
-   else showDetails(cell);
+   else showDetails(cell, false);
   }
  });
 
