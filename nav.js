@@ -1,15 +1,17 @@
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener("DOMContentLoaded", () => {
     applyTabFavicon();
-    initSidebarNavigation();
+    initNavigationSystem();
 });
+
+const MOBILE_BREAKPOINT = 850;
 
 function applyTabFavicon() {
     const miniLogoSrc = "assets/kss-mini-logo.png";
     let linkEl = document.querySelector('link[rel="icon"]');
     if (!linkEl) {
-        linkEl = document.createElement('link');
-        linkEl.rel = 'icon';
-        linkEl.type = 'image/png';
+        linkEl = document.createElement("link");
+        linkEl.rel = "icon";
+        linkEl.type = "image/png";
         document.head.appendChild(linkEl);
     }
     linkEl.href = miniLogoSrc;
@@ -23,7 +25,7 @@ function getParentChildren(userData) {
         userData.secondkindName
     ];
     return candidates
-        .map(v => (typeof v === 'string' ? v.trim() : ''))
+        .map(v => (typeof v === "string" ? v.trim() : ""))
         .filter(Boolean);
 }
 
@@ -36,7 +38,11 @@ function normalizeRole(rawRole) {
     return r || "schueler";
 }
 
-function initSidebarNavigation() {
+function isMobileViewport() {
+    return window.innerWidth <= MOBILE_BREAKPOINT;
+}
+
+function initNavigationSystem() {
     const isLoggedIn = sessionStorage.getItem("isLoggedIn");
     const userRole = normalizeRole(sessionStorage.getItem("userRole"));
     sessionStorage.setItem("userRole", userRole);
@@ -72,36 +78,51 @@ function initSidebarNavigation() {
         }
     }
 
-    const navContainer = document.getElementById('mainNav');
+    const navContainer = document.getElementById("mainNav");
     if (!navContainer) return;
 
     const allLinks = [
-        { id: 'allgemein', title: 'Allgemein', icon: 'home', url: 'index.html', roles: ['admin', 'lehrer', 'eltern', 'schueler'] },
-        { id: 'mitteilungen', title: 'Mitteilungen', icon: 'chat', url: 'mitteilungen.html', roles: ['admin', 'lehrer', 'eltern', 'schueler'] },
-        { id: 'stundenplan', title: 'Mein Stundenplan', icon: 'calendar_month', url: 'stundenplan.html', roles: ['admin', 'lehrer', 'eltern', 'schueler'] },
-        { id: 'weitere_planen', title: 'Weitere Planen', icon: 'alt_route', url: 'weitere-planen.html', roles: ['admin', 'lehrer', 'eltern', 'schueler'] },
-        { id: 'abwesenheiten', title: 'Abwesenheiten', icon: 'hotel', url: 'abwesenheiten.html', roles: ['admin', 'lehrer', 'eltern', 'schueler'] },
-        { id: 'dienste', title: 'Dienste', icon: 'flight_takeoff', url: 'dienste.html', roles: ['admin', 'lehrer', 'eltern', 'schueler'] },
-        { id: 'pruefungen', title: 'Prüfungen', icon: 'assignment', url: 'pruefungen.html', roles: ['admin', 'lehrer', 'eltern', 'schueler'] },
-        { id: 'profile', title: 'Profil', icon: 'person', url: 'profile.html', roles: ['admin', 'lehrer', 'eltern', 'schueler'] }
+        { id: "allgemein", title: "Allgemein", icon: "home", url: "index.html", roles: ["admin", "lehrer", "eltern", "schueler"] },
+        { id: "mitteilungen", title: "Mitteilungen", icon: "chat", url: "mitteilungen.html", roles: ["admin", "lehrer", "eltern", "schueler"] },
+        { id: "stundenplan", title: "Stundenplan", icon: "calendar_today", url: "stundenplan.html", roles: ["admin", "lehrer", "eltern", "schueler"] },
+        { id: "klassenbuch", title: "Klassenbuch", icon: "menu_book", url: "class_register.html", roles: ["admin", "lehrer"] },
+        { id: "meine_unterricht", title: "Meine Unterricht", icon: "co_present", url: "meine-unterricht.html", roles: ["admin", "lehrer"] },
+        { id: "weitere_planen", title: "Weitere Planen", icon: "alt_route", url: "weitere-planen.html", roles: ["admin", "lehrer", "eltern", "schueler"] },
+        { id: "abwesenheiten", title: "Abwesenheiten", icon: "hotel", url: "abwesenheiten.html", roles: ["admin", "lehrer", "eltern", "schueler"] },
+        { id: "dienste", title: "Dienste", icon: "flight_takeoff", url: "dienste.html", roles: ["admin", "lehrer", "eltern", "schueler"] },
+        { id: "pruefungen", title: "Prüfungen", icon: "assignment", url: "pruefungen.html", roles: ["admin", "lehrer", "eltern", "schueler"] },
+        { id: "profile", title: "Profil", icon: "person", url: "profile.html", roles: ["admin", "lehrer", "eltern", "schueler"] }
     ];
 
     const roleLabels = {
-        'admin': '⚙️ Admin',
-        'lehrer': '👨‍🏫 Lehrer*in',
-        'eltern': '👨‍👩‍👦 Eltern',
-        'schueler': '🎓 Schüler*in'
+        "admin": "⚙️ Admin",
+        "lehrer": "👨‍🏫 Lehrer*in",
+        "eltern": "👨‍👩‍👦 Eltern",
+        "schueler": "🎓 Schüler*in"
     };
 
     const availableLinks = allLinks.filter(link => link.roles.includes(userRole));
+    const currentPage = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+    const dayNumber = String(new Date().getDate());
 
-    let childSwitcherHtml = "";
-    if (userRole === "eltern" && parentChildren.length > 0) {
+    function renderIcon(link) {
+        if (link.id === "stundenplan") {
+            return `
+                <span class="nav-day-badge" aria-hidden="true">
+                    <span class="material-symbols-outlined">calendar_today</span>
+                    <span class="nav-day-num">${dayNumber}</span>
+                </span>
+            `;
+        }
+        return `<span class="material-symbols-outlined" aria-hidden="true">${link.icon}</span>`;
+    }
+
+    function renderChildSwitcher() {
+        if (userRole !== "eltern" || parentChildren.length === 0) return "";
         const optionsHtml = parentChildren
-            .map(child => `<option value="${child}" ${child === activeChildName ? 'selected' : ''}>${child}</option>`)
-            .join('');
-
-        childSwitcherHtml = `
+            .map(child => `<option value="${child}" ${child === activeChildName ? "selected" : ""}>${child}</option>`)
+            .join("");
+        return `
             <div class="child-switcher-box">
                 <label for="navChildSelect" class="child-switcher-label">Kind auswählen (${parentChildren.length})</label>
                 <select id="navChildSelect" class="child-switcher-select" onchange="switchActiveChild(this.value)">
@@ -111,100 +132,194 @@ function initSidebarNavigation() {
         `;
     }
 
-    const currentPage = window.location.pathname.split("/").pop() || "index.html";
-
-    let menuItemsHtml = "";
-    availableLinks.forEach(link => {
-        const isActive = currentPage === link.url ? 'active' : '';
-        menuItemsHtml += `
-            <a href="${link.url}" class="menu-item ${isActive}" onclick="closeMobileMenu()">
-                <span class="material-symbols-outlined">${link.icon}</span>
-                <span class="menu-text">${link.title}</span>
-            </a>
-        `;
-    });
-
-    const logoHtml = `
-        <img
-            src="assets/kss-logo.png"
-            alt="KSS Logo"
-            class="nav-brand-logo"
-            style="width:28px;height:28px;border-radius:8px;object-fit:cover;flex-shrink:0;"
-        >
-    `;
-
-    navContainer.innerHTML = `
-        <div class="mobile-topbar">
-            <div class="mobile-brand" style="display:flex;align-items:center;gap:8px;">
-                ${logoHtml}
-                <span class="year-badge">2026/27</span>
-                <span class="app-title">Prestige HQ</span>
-            </div>
-            <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Menü öffnen" onclick="toggleMobileMenu()">
-                <span class="material-symbols-outlined" id="mobileMenuIcon">menu</span>
-            </button>
-        </div>
-
-        <div class="mobile-drawer-backdrop" id="mobileBackdrop" onclick="closeMobileMenu()"></div>
-
-        <aside class="sidebar" id="mainSidebarDrawer">
-            <div class="sidebar-header" style="display:flex;align-items:center;gap:8px;">
-                ${logoHtml}
-                <span class="year-badge">2026/27</span>
-                <span class="app-title">Prestige HQ</span>
-            </div>
-
-            <nav class="sidebar-menu">
-                ${menuItemsHtml}
-            </nav>
-
-            <div class="sidebar-footer">
-                ${childSwitcherHtml}
-                <div class="user-profile-card">
-                    <span class="material-symbols-outlined profile-icon">account_circle</span>
-                    <div class="user-details">
-                        <span class="user-name">${userName}</span>
-                        <span class="user-role">${roleLabels[userRole] || userRole}</span>
-                    </div>
-                </div>
-                <button type="button" class="logout-btn" onclick="logoutNav()">
-                    <span class="material-symbols-outlined">logout</span>
-                    <span>Abmelden</span>
-                </button>
-            </div>
-        </aside>
-    `;
-
-    navContainer.querySelectorAll(".nav-brand-logo").forEach(img => {
-        img.addEventListener("error", () => {
-            if (!img.dataset.fb) {
-                img.dataset.fb = "1";
-                img.src = "kss-logo.png";
-            } else {
-                img.style.display = "none";
-            }
+    function attachLogoFallbacks() {
+        navContainer.querySelectorAll(".nav-brand-logo").forEach(img => {
+            img.addEventListener("error", () => {
+                if (!img.dataset.fb) {
+                    img.dataset.fb = "1";
+                    img.src = "kss-logo.png";
+                } else {
+                    img.style.display = "none";
+                }
+            });
         });
+    }
+
+    function renderDesktopSidebar() {
+        navContainer.setAttribute("data-nav-mode", "desktop");
+        const menuItemsHtml = availableLinks.map(link => {
+            const isActive = currentPage === link.url.toLowerCase() ? "active" : "";
+            return `
+                <a href="${link.url}" class="menu-item ${isActive}">
+                    ${renderIcon(link)}
+                    <span class="menu-text">${link.title}</span>
+                </a>
+            `;
+        }).join("");
+
+        navContainer.innerHTML = `
+            <aside class="sidebar" id="mainSidebarDrawer" aria-label="Hauptnavigation">
+                <div class="sidebar-header">
+                    <img src="assets/kss-logo.png" alt="KSS Logo" class="nav-brand-logo">
+                    <span class="year-badge">2026/27</span>
+                    <span class="app-title">Prestige HQ</span>
+                </div>
+
+                <nav class="sidebar-menu">
+                    ${menuItemsHtml}
+                </nav>
+
+                <div class="sidebar-footer">
+                    ${renderChildSwitcher()}
+                    <div class="user-profile-card">
+                        <span class="material-symbols-outlined profile-icon">account_circle</span>
+                        <div class="user-details">
+                            <span class="user-name">${userName}</span>
+                            <span class="user-role">${roleLabels[userRole] || userRole}</span>
+                        </div>
+                    </div>
+                    <button type="button" class="logout-btn" onclick="logoutNav()">
+                        <span class="material-symbols-outlined">logout</span>
+                        <span>Abmelden</span>
+                    </button>
+                </div>
+            </aside>
+        `;
+        attachLogoFallbacks();
+    }
+
+    function getMobilePrimaryLinks() {
+        const byId = Object.fromEntries(availableLinks.map(l => [l.id, l]));
+        if (userRole === "eltern") {
+            return [byId.allgemein, byId.mitteilungen, byId.stundenplan].filter(Boolean);
+        }
+        if (userRole === "lehrer" || userRole === "admin") {
+            return [
+                byId.allgemein,
+                byId.mitteilungen,
+                byId.stundenplan,
+                byId.klassenbuch,
+                byId.meine_unterricht
+            ].filter(Boolean);
+        }
+        return [byId.allgemein, byId.stundenplan].filter(Boolean);
+    }
+
+    function renderMobileBottomNav() {
+        navContainer.setAttribute("data-nav-mode", "mobile");
+        const primaryLinks = getMobilePrimaryLinks();
+        const primaryIds = new Set(primaryLinks.map(l => l.id));
+        const moreLinks = availableLinks.filter(l => !primaryIds.has(l.id));
+
+        const primaryHtml = primaryLinks.map(link => {
+            const isActive = currentPage === link.url.toLowerCase() ? "active" : "";
+            return `
+                <a href="${link.url}" class="mobile-bottom-item ${isActive}">
+                    ${renderIcon(link)}
+                    <span class="mobile-bottom-label">${link.title}</span>
+                </a>
+            `;
+        }).join("");
+
+        const moreHtml = moreLinks.map(link => {
+            const isActive = currentPage === link.url.toLowerCase() ? "active" : "";
+            return `
+                <a href="${link.url}" class="mobile-more-item ${isActive}" onclick="closeMobileMoreMenu()">
+                    ${renderIcon(link)}
+                    <span>${link.title}</span>
+                </a>
+            `;
+        }).join("");
+
+        navContainer.innerHTML = `
+            <div class="mobile-more-backdrop" id="mobileMoreBackdrop" onclick="closeMobileMoreMenu()"></div>
+
+            <div class="mobile-more-sheet" id="mobileMoreSheet" role="menu" aria-label="Weitere Seiten">
+                <div class="mobile-more-header">
+                    <div class="mobile-more-brand">
+                        <img src="assets/kss-logo.png" alt="KSS Logo" class="nav-brand-logo">
+                        <span>Mehr · ${roleLabels[userRole] || userRole}</span>
+                    </div>
+                    <button type="button" class="mobile-more-close" onclick="closeMobileMoreMenu()" aria-label="Schließen">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                </div>
+
+                <div class="mobile-more-list">
+                    ${moreHtml}
+                </div>
+
+                <div class="mobile-more-footer">
+                    ${renderChildSwitcher()}
+                    <div class="user-profile-card">
+                        <span class="material-symbols-outlined profile-icon">account_circle</span>
+                        <div class="user-details">
+                            <span class="user-name">${userName}</span>
+                            <span class="user-role">${roleLabels[userRole] || userRole}</span>
+                        </div>
+                    </div>
+                    <button type="button" class="logout-btn" onclick="logoutNav()">
+                        <span class="material-symbols-outlined">logout</span>
+                        <span>Abmelden</span>
+                    </button>
+                </div>
+            </div>
+
+            <nav class="mobile-bottom-bar" aria-label="Mobile Navigation">
+                ${primaryHtml}
+                <button type="button" class="mobile-bottom-item mobile-more-btn" id="mobileMoreBtn" aria-expanded="false" aria-controls="mobileMoreSheet" onclick="toggleMobileMoreMenu(event)">
+                    <span class="material-symbols-outlined" id="mobileMoreArrow" aria-hidden="true">keyboard_arrow_up</span>
+                    <span class="mobile-bottom-label">Mehr ^</span>
+                </button>
+            </nav>
+        `;
+        attachLogoFallbacks();
+    }
+
+    function applyMode() {
+        if (isMobileViewport()) {
+            renderMobileBottomNav();
+        } else {
+            renderDesktopSidebar();
+        }
+    }
+
+    applyMode();
+
+    let lastIsMobile = isMobileViewport();
+    window.addEventListener("resize", () => {
+        const nowMobile = isMobileViewport();
+        if (nowMobile !== lastIsMobile) {
+            lastIsMobile = nowMobile;
+            applyMode();
+        }
     });
 }
 
-function toggleMobileMenu() {
-    const drawer = document.getElementById("mainSidebarDrawer");
-    const backdrop = document.getElementById("mobileBackdrop");
-    const icon = document.getElementById("mobileMenuIcon");
-    if (!drawer || !backdrop) return;
+function toggleMobileMoreMenu(event) {
+    if (event) event.stopPropagation();
+    const sheet = document.getElementById("mobileMoreSheet");
+    const backdrop = document.getElementById("mobileMoreBackdrop");
+    const btn = document.getElementById("mobileMoreBtn");
+    const arrow = document.getElementById("mobileMoreArrow");
+    if (!sheet || !backdrop) return;
 
-    const isOpen = drawer.classList.toggle("mobile-open");
+    const isOpen = !sheet.classList.contains("open");
+    sheet.classList.toggle("open", isOpen);
     backdrop.classList.toggle("open", isOpen);
-    if (icon) icon.textContent = isOpen ? "close" : "menu";
+    if (btn) btn.setAttribute("aria-expanded", String(isOpen));
+    if (arrow) arrow.textContent = isOpen ? "keyboard_arrow_down" : "keyboard_arrow_up";
 }
 
-function closeMobileMenu() {
-    const drawer = document.getElementById("mainSidebarDrawer");
-    const backdrop = document.getElementById("mobileBackdrop");
-    const icon = document.getElementById("mobileMenuIcon");
-    if (drawer) drawer.classList.remove("mobile-open");
+function closeMobileMoreMenu() {
+    const sheet = document.getElementById("mobileMoreSheet");
+    const backdrop = document.getElementById("mobileMoreBackdrop");
+    const btn = document.getElementById("mobileMoreBtn");
+    const arrow = document.getElementById("mobileMoreArrow");
+    if (sheet) sheet.classList.remove("open");
     if (backdrop) backdrop.classList.remove("open");
-    if (icon) icon.textContent = "menu";
+    if (btn) btn.setAttribute("aria-expanded", "false");
+    if (arrow) arrow.textContent = "keyboard_arrow_up";
 }
 
 function switchActiveChild(childName) {
