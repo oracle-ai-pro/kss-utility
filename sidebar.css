@@ -1,10 +1,10 @@
-/* Layout с боковым меню */
+/* Базовый layout */
 body {
     display: flex;
     min-height: 100vh;
     background-color: #f8fafc;
     margin: 0;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
 }
 
 #mainNav {
@@ -18,16 +18,37 @@ body {
     overflow-y: auto;
 }
 
-/* Мобильная верхняя плашка скрыта на десктопе */
-.mobile-topbar {
-    display: none;
+/* Иконка календаря с числом дня месяца */
+.nav-day-badge {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
 }
 
-.mobile-drawer-backdrop {
-    display: none;
+.nav-day-badge .material-symbols-outlined {
+    font-size: 22px;
 }
 
-/* Sidebar Styles */
+.nav-day-num {
+    position: absolute;
+    bottom: 1px;
+    font-size: 9px;
+    font-weight: 800;
+    line-height: 1;
+    color: #0f172a;
+}
+
+.menu-item.active .nav-day-num,
+.mobile-bottom-item.active .nav-day-num,
+.mobile-more-item.active .nav-day-num {
+    color: #2563eb;
+}
+
+/* ПК: Боковое меню */
 .sidebar {
     width: 260px;
     height: 100vh;
@@ -41,15 +62,22 @@ body {
     left: 0;
     box-shadow: 2px 0 10px rgba(0, 0, 0, 0.02);
     z-index: 950;
-    transition: transform 0.25s ease;
 }
 
 .sidebar-header {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
     margin-bottom: 1.5rem;
     padding: 0 0.5rem;
+}
+
+.nav-brand-logo {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
 }
 
 .year-badge {
@@ -193,77 +221,171 @@ body {
     background: #fca5a5;
 }
 
-/* Телефоны и планшеты */
+/* Телефоны: Нижняя навигация + выпадающее меню Mehr ^ */
 @media (max-width: 850px) {
     body {
         flex-direction: column;
+        padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
     }
 
     #mainNav {
         width: 100%;
-        height: 58px;
+        height: 0;
         flex-shrink: 0;
     }
 
-    .mobile-topbar {
+    .sidebar {
+        display: none;
+    }
+
+    .mobile-bottom-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        min-height: 64px;
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+        background: #ffffff;
+        border-top: 1px solid #e2e8f0;
+        box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.08);
+        display: flex;
+        align-items: stretch;
+        justify-content: space-around;
+        gap: 4px;
+        z-index: 970;
+    }
+
+    .mobile-bottom-item {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        padding: 4px 2px;
+        border: none;
+        background: transparent;
+        color: #475569;
+        text-decoration: none;
+        border-radius: 10px;
+        font-size: 0.68rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.15s, color 0.15s;
+    }
+
+    .mobile-bottom-item .material-symbols-outlined {
+        font-size: 21px;
+    }
+
+    .mobile-bottom-item.active {
+        background: #eff6ff;
+        color: #2563eb;
+    }
+
+    .mobile-bottom-label {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+    }
+
+    .mobile-more-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.45);
+        backdrop-filter: blur(2px);
+        z-index: 955;
+    }
+
+    .mobile-more-backdrop.open {
+        display: block;
+    }
+
+    .mobile-more-sheet {
+        display: none;
+        position: fixed;
+        left: 10px;
+        right: 10px;
+        bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+        max-height: 75vh;
+        overflow-y: auto;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
+        padding: 12px;
+        box-shadow: 0 14px 36px rgba(15, 23, 42, 0.2);
+        z-index: 965;
+    }
+
+    .mobile-more-sheet.open {
+        display: block;
+    }
+
+    .mobile-more-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 58px;
-        padding: 0 1rem;
-        background: #ffffff;
+        padding-bottom: 8px;
+        margin-bottom: 8px;
         border-bottom: 1px solid #e2e8f0;
-        z-index: 960;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
     }
 
-    .mobile-brand {
+    .mobile-more-brand {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 8px;
+        font-size: 0.85rem;
+        font-weight: 800;
+        color: #0f172a;
     }
 
-    .mobile-menu-toggle {
-        width: 42px;
-        height: 42px;
-        border-radius: 10px;
+    .mobile-more-close {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
         border: 1px solid #cbd5e1;
         background: #f8fafc;
-        color: #0f172a;
+        color: #334155;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         cursor: pointer;
     }
 
-    .mobile-drawer-backdrop.open {
-        display: block;
-        position: fixed;
-        inset: 0;
-        background: rgba(15, 23, 42, 0.45);
-        backdrop-filter: blur(2px);
-        z-index: 940;
+    .mobile-more-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        margin-bottom: 10px;
     }
 
-    .sidebar {
-        top: 58px;
-        height: calc(100vh - 58px);
-        width: 270px;
-        max-width: 85vw;
-        transform: translateX(-105%);
-        z-index: 970;
+    .mobile-more-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px;
+        border-radius: 12px;
+        background: #f8fafc;
+        color: #1e293b;
+        text-decoration: none;
+        font-size: 0.82rem;
+        font-weight: 700;
     }
 
-    .sidebar.mobile-open {
-        transform: translateX(0);
+    .mobile-more-item.active {
+        background: #eff6ff;
+        color: #2563eb;
     }
 
-    .sidebar .sidebar-header {
-        display: none;
+    .mobile-more-footer {
+        border-top: 1px solid #e2e8f0;
+        padding-top: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
     }
 
     .main-content-wrapper {
