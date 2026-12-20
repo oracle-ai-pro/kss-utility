@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Prestige HQ | Klassenbuch</title>
+  <link rel="icon" type="image/png" href="kss-mini-logo.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <link rel="stylesheet" href="sidebar.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, sans-serif; }
+    body { background: #f4f6f9; color: #0f172a; display: flex; min-height: 100vh; }
+    #mainNav { width: 260px; flex-shrink: 0; }
+    .main-wrap { flex: 1; padding: 20px; overflow-y: auto; }
+    .shell { max-width: 1120px; margin: 0 auto; }
+
+    .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .top-bar h1 { font-size: 24px; font-weight: 800; color: #1e293b; }
+    .role-badge { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn { border: 1px solid #cbd5e1; background: #fff; color: #334155; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .tab-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; box-shadow: 0 4px 16px #0000000a; margin-bottom: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 5px; }
+    input, select, textarea { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; background: #fff; color: #0f172a; }
+
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .toolbar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1; min-width: 220px; }
+    .toolbar-left input { max-width: 300px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border: 1px solid #e2e8f0; padding: 9px 10px; text-align: left; }
+    th { background: #f8fafc; color: #334155; font-size: 12px; font-weight: 800; }
+
+    .btn-primary { background: #2563eb; color: #fff; border: none; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-secondary { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 13px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-secondary:hover { background: #e2e8f0; }
+
+    .pill { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #f1f5f9; color: #334155; }
+    .pill.ok { background: #dcfce7; color: #166534; }
+    .pill.warn { background: #fef3c7; color: #92400e; }
+
+    .notice { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 16px; border-radius: 12px; font-weight: 700; }
+    .toast { position: fixed; right: 20px; bottom: 20px; background: #0f172a; color: #fff; padding: 10px 15px; border-radius: 10px; font-size: 13px; font-weight: 700; display: none; z-index: 1500; }
+
+    @media (max-width: 850px) {
+      body { flex-direction: column; padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+      #mainNav { width: 100%; }
+      .main-wrap { padding: 12px; }
+      .toast { left: 12px; right: 12px; bottom: calc(82px + env(safe-area-inset-bottom, 0px)); text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div id="mainNav"></div>
+
+  <main class="main-wrap">
+    <div class="shell">
+      <div class="top-bar">
+        <h1>Klassenbuch · 7d</h1>
+        <div class="role-badge" id="roleBadge">Rolle wird geladen...</div>
+      </div>
+
+      <div id="accessDenied" class="notice" style="display:none;">
+        Nur Lehrkräfte und Admins können Noten und Klassenbuch-Einträge bearbeiten.
+      </div>
+
+      <div id="appContent">
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="entriesTab">
+            <span class="material-symbols-outlined">menu_book</span>
+            <span>Einträge</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="listTab">
+            <span class="material-symbols-outlined">groups</span>
+            <span>Klassenliste</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="gradesTab">
+            <span class="material-symbols-outlined">grade</span>
+            <span>Noten Klassenarbeit einfügen</span>
+          </button>
+        </div>
+
+        <!-- Вкладка 1: Записи журнала -->
+        <section class="card" id="entriesTab">
+          <form id="entryForm">
+            <div class="grid-2">
+              <div>
+                <label for="entryDate">Datum</label>
+                <input type="date" id="entryDate" value="2026-12-08" required>
+              </div>
+              <div>
+                <label for="entrySubject">Fach</label>
+                <input type="text" id="entrySubject" placeholder="z. B. Kosmostunde" required>
+              </div>
+              <div>
+                <label for="entryTopic">Thema / Stoff</label>
+                <input type="text" id="entryTopic" placeholder="z. B. Sonnensystem" required>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary">Eintrag speichern</button>
+          </form>
+          <div style="overflow-x:auto; margin-top:16px;">
+            <table>
+              <thead>
+                <tr><th>Datum</th><th>Fach</th><th>Thema</th><th>Lehrkraft</th></tr>
+              </thead>
+              <tbody id="entriesTbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Вкладка 2: Klassenliste + функции учителя -->
+        <section class="card" id="listTab" style="display:none;">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <input type="search" id="studentSearch" placeholder="Schüler*in suchen...">
+              <span class="pill" id="rosterCountPill">21 Schüler*innen</span>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-secondary" id="markAllPresentBtn">Alle anwesend</button>
+              <button type="button" class="btn-secondary" id="exportCsvBtn">CSV Export</button>
+            </div>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:52px;">#</th>
+                  <th>Schüler*in</th>
+                  <th style="width:170px;">Status</th>
+                  <th style="width:140px;">Aktion</th>
+                </tr>
+              </thead>
+              <tbody id="rosterTbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Вкладка 3: Noten Klassenarbeit einfügen -->
+        <section class="card" id="gradesTab" style="display:none;">
+          <div class="grid-2">
+            <div>
+              <label for="examSelect">Prüfung / Klassenarbeit</label>
+              <select id="examSelect">
+                <option value="Kosmostunde_2026-12-08_KA">Kosmostunde · KA (08.12.2026)</option>
+                <option value="Geografie_2026-12-02_KA1">Geografie · Klassenarbeit #1 (02.12.2026)</option>
+                <option value="Mathematik_2026-12-14_Test">Mathematik · Test</option>
+              </select>
+            </div>
+            <div>
+              <label for="gradeScaleHint">Format</label>
+              <input type="text" id="gradeScaleHint" value="Note (1–6 / 1,5) oder krank / nachschreiben" readonly>
+            </div>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Schüler*in</th>
+                  <th style="width:160px;">Note</th>
+                  <th style="width:180px;">Status</th>
+                </tr>
+              </thead>
+              <tbody id="gradesTbody"></tbody>
+            </table>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+            <button type="button" class="btn-primary" id="saveGradesBtn">
+              <span class="material-symbols-outlined">save</span>
+              <span>Noten speichern</span>
+            </button>
+            <button type="button" class="btn-secondary" id="clearExamGradesBtn">Auswahl leeren</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="nav.js" defer></script>
+  <script>
+    (() => {
+      const GOOGLE_SCRIPT_URL = "";
+      const GRADES_STORAGE_KEY = "kssGrades7dByExam";
+      const ENTRIES_STORAGE_KEY = "kssEntries7d";
+      const ROSTER_STORAGE_KEY = "kssRosterStatus7d";
+
+      const FALLBACK_STUDENTS = [
+        "Baraschka Frosch", "Baraschka Kollonen", "Blackwut Cool Kid", "Drons J", "Drons N",
+        "Nosochkovna Fun Bot", "Nosochkovna Jevin", "Nosochkovna Schwarz", "Papier Gub",
+        "Pickachu Isysia", "RT Eva", "Schipa Schupa Oliver", "Schuschundrowna Schuschundrig",
+        "Seeldess Vee", "Shopa Biene", "Shopa Istreybietel", "Sprunki Tunner", "Szzs Oren",
+        "Usch Tankmann", "X Steve", "Zina Owax"
+      ];
+
+      const role = String(sessionStorage.getItem("userRole") || "schueler").toLowerCase();
+      const userName = String(sessionStorage.getItem("userName") || "Benutzer");
+      const canEdit = role === "lehrer" || role === "admin";
+
+      document.getElementById("roleBadge").textContent = `${userName} (${role})`;
+      if (!canEdit) {
+        document.getElementById("accessDenied").style.display = "block";
+        document.getElementById("appContent").style.display = "none";
+        return;
+      }
+
+      const showToast = (msg) => {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.style.display = "block";
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => { el.style.display = "none"; }, 2800);
+      };
+
+      const switchTab = (target) => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === target));
+        document.getElementById("entriesTab").style.display = target === "entriesTab" ? "block" : "none";
+        document.getElementById("listTab").style.display = target === "listTab" ? "block" : "none";
+        document.getElementById("gradesTab").style.display = target === "gradesTab" ? "block" : "none";
+      };
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // Записи журнала
+      const readEntries = () => {
+        try { return JSON.parse(localStorage.getItem(ENTRIES_STORAGE_KEY) || "[]"); } catch { return []; }
+      };
+      const renderEntries = () => {
+        const rows = readEntries();
+        document.getElementById("entriesTbody").innerHTML = rows.map(r =>
+          `<tr><td>${r.date}</td><td>${r.subject}</td><td>${r.topic}</td><td>${r.teacher}</td></tr>`
+        ).join("") || `<tr><td colspan="4" style="color:#64748b;">Noch keine Einträge.</td></tr>`;
+      };
+      document.getElementById("entryForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const rows = readEntries();
+        rows.unshift({
+          date: document.getElementById("entryDate").value,
+          subject: document.getElementById("entrySubject").value.trim(),
+          topic: document.getElementById("entryTopic").value.trim(),
+          teacher: userName
+        });
+        localStorage.setItem(ENTRIES_STORAGE_KEY, JSON.stringify(rows));
+        renderEntries();
+        e.target.reset();
+        showToast("Eintrag gespeichert");
+      });
+      renderEntries();
+
+      // Klassenliste + функции учителя
+      const readRoster = () => {
+        try { return JSON.parse(localStorage.getItem(ROSTER_STORAGE_KEY) || "{}"); } catch { return {}; }
+      };
+      const writeRoster = (data) => {
+        localStorage.setItem(ROSTER_STORAGE_KEY, JSON.stringify(data));
+      };
+
+      const rosterTbody = document.getElementById("rosterTbody");
+      const studentSearch = document.getElementById("studentSearch");
+
+      const renderRoster = () => {
+        const q = studentSearch.value.trim().toLowerCase();
+        const statuses = readRoster();
+        const filtered = FALLBACK_STUDENTS.filter(name => name.toLowerCase().includes(q));
+        document.getElementById("rosterCountPill").textContent = `${filtered.length} / ${FALLBACK_STUDENTS.length}`;
+
+        rosterTbody.innerHTML = filtered.map((name) => {
+          const idx = FALLBACK_STUDENTS.indexOf(name) + 1;
+          const st = statuses[name] || "offen";
+          const pillCls = st === "anwesend" ? "ok" : (st === "krank" || st === "fehlend" ? "warn" : "");
+          return `
+            <tr>
+              <td>${idx}</td>
+              <td><b>${name}</b></td>
+              <td>
+                <select class="roster-status" data-student="${name}">
+                  <option value="offen" ${st === "offen" ? "selected" : ""}>offen</option>
+                  <option value="anwesend" ${st === "anwesend" ? "selected" : ""}>anwesend</option>
+                  <option value="krank" ${st === "krank" ? "selected" : ""}>krank</option>
+                  <option value="fehlend" ${st === "fehlend" ? "selected" : ""}>fehlend</option>
+                </select>
+                <span class="pill ${pillCls}" style="margin-top:4px;">${st}</span>
+              </td>
+              <td>
+                <button type="button" class="btn-secondary jump-grade-btn" data-student="${name}">Note setzen</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        rosterTbody.querySelectorAll(".roster-status").forEach(sel => {
+          sel.addEventListener("change", () => {
+            const next = readRoster();
+            next[sel.dataset.student] = sel.value;
+            writeRoster(next);
+            renderRoster();
+          });
+        });
+
+        rosterTbody.querySelectorAll(".jump-grade-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            switchTab("gradesTab");
+            const input = gradesTbody.querySelector(`tr[data-student="${btn.dataset.student}"] .grade-input`);
+            if (input) { input.focus(); input.scrollIntoView({ behavior: "smooth", block: "center" }); }
+          });
+        });
+      };
+
+      studentSearch.addEventListener("input", renderRoster);
+
+      document.getElementById("markAllPresentBtn").addEventListener("click", () => {
+        const next = {};
+        FALLBACK_STUDENTS.forEach(name => { next[name] = "anwesend"; });
+        writeRoster(next);
+        renderRoster();
+        showToast("Alle als anwesend markiert");
+      });
+
+      document.getElementById("exportCsvBtn").addEventListener("click", () => {
+        const statuses = readRoster();
+        const grades = (readGrades()[document.getElementById("examSelect").value]) || {};
+        const lines = ["Nr;Name;Status;Note;Notenstatus"];
+        FALLBACK_STUDENTS.forEach((name, i) => {
+          const g = grades[name] || {};
+          lines.push(`${i + 1};"${name}";${statuses[name] || "offen"};"${g.grade || ""}";${g.status || ""}`);
+        });
+        const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "klassenliste-7d.csv";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("CSV exportiert");
+      });
+
+      renderRoster();
+
+      // Оценки по экзаменам
+      const readGrades = () => {
+        try { return JSON.parse(localStorage.getItem(GRADES_STORAGE_KEY) || "{}"); } catch { return {}; }
+      };
+      const examSelect = document.getElementById("examSelect");
+      const gradesTbody = document.getElementById("gradesTbody");
+
+      const renderGradesTable = () => {
+        const all = readGrades();
+        const examMap = all[examSelect.value] || {};
+        gradesTbody.innerHTML = FALLBACK_STUDENTS.map(name => {
+          const item = examMap[name] || { grade: "", status: "bewertet" };
+          return `
+            <tr data-student="${name}">
+              <td><b>${name}</b></td>
+              <td><input type="text" class="grade-input" value="${item.grade || ""}" placeholder="-"></td>
+              <td>
+                <select class="status-select">
+                  <option value="bewertet" ${item.status === "bewertet" ? "selected" : ""}>bewertet</option>
+                  <option value="krank" ${item.status === "krank" ? "selected" : ""}>krank</option>
+                  <option value="nachschreiben" ${item.status === "nachschreiben" ? "selected" : ""}>nachschreiben</option>
+                </select>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      };
+
+      examSelect.addEventListener("change", renderGradesTable);
+      renderGradesTable();
+
+      document.getElementById("saveGradesBtn").addEventListener("click", async () => {
+        const all = readGrades();
+        const examId = examSelect.value;
+        const examMap = {};
+        gradesTbody.querySelectorAll("tr").forEach(tr => {
+          const student = tr.dataset.student;
+          const grade = tr.querySelector(".grade-input").value.trim();
+          const status = tr.querySelector(".status-select").value;
+          examMap[student] = { grade, status, updatedBy: userName, updatedAt: new Date().toISOString() };
+        });
+        all[examId] = examMap;
+        localStorage.setItem(GRADES_STORAGE_KEY, JSON.stringify(all));
+
+        if (GOOGLE_SCRIPT_URL) {
+          try {
+            await fetch(GOOGLE_SCRIPT_URL, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ action: "saveGrades7d", examId, grades: examMap, updatedBy: userName })
+            });
+          } catch (_) {}
+        }
+        showToast("Noten für Prüfungen gespeichert");
+      });
+
+      document.getElementById("clearExamGradesBtn").addEventListener("click", () => {
+        const all = readGrades();
+        delete all[examSelect.value];
+        localStorage.setItem(GRADES_STORAGE_KEY, JSON.stringify(all));
+        renderGradesTable();
+        showToast("Noten für diese Prüfung gelöscht");
+      });
+    })();
+  </script>
+</body>
+</html>
