@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <title>Prestige HQ | Login</title>
     <link rel="icon" type="image/png" href="kss-mini-logo.png">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
     <style>
@@ -49,56 +49,7 @@
             opacity: 1;
         }
 
-        /* Мобильный топбар и бургер-меню */
-        .mobile-topbar {
-            display: none;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0.75rem 1rem;
-            background: #ffffff;
-            border-bottom: 1px solid #e2e8f0;
-            width: 100%;
-            position: sticky;
-            top: 0;
-            z-index: 900;
-        }
-
-        .mobile-brand {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .mobile-burger-btn {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            border: 1px solid #cbd5e1;
-            background: #f8fafc;
-            color: #0f172a;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-        }
-
-        .mobile-burger-btn:hover {
-            background: #e2e8f0;
-        }
-
-        .mobile-backdrop {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.45);
-            z-index: 950;
-        }
-
-        .mobile-backdrop.open {
-            display: block;
-        }
-
-        /* Боковое меню на странице входа */
+        /* Боковое меню на десктопе */
         .login-sidebar {
             width: 250px;
             background: #ffffff;
@@ -201,11 +152,57 @@
             font-size: 14px;
             outline: none;
             transition: border-color 0.2s;
+            background: #ffffff;
+            color: #0f172a;
         }
 
         .form-group input[type="text"]:focus,
         .form-group input[type="password"]:focus {
             border-color: #2563eb;
+        }
+
+        /* Поле пароля с кнопкой Show/Hide */
+        .password-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .password-wrap input {
+            width: 100%;
+            padding: 10px 44px 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+            background: #ffffff;
+            color: #0f172a;
+        }
+
+        .password-wrap input:focus {
+            border-color: #2563eb;
+        }
+
+        .toggle-password-btn {
+            position: absolute;
+            right: 6px;
+            width: 34px;
+            height: 34px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: #64748b;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .toggle-password-btn:hover {
+            background: #f1f5f9;
+            color: #0f172a;
         }
 
         .checkbox-group {
@@ -256,25 +253,141 @@
             display: none;
         }
 
+        /* Мобильная нижняя навигация и пасхалка Mehr (только <= 700px) */
+        .mobile-bottom-nav,
+        .mehr-backdrop,
+        .mehr-sheet {
+            display: none;
+        }
+
         @media (max-width: 700px) {
             body {
                 flex-direction: column;
+                padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
             }
-            .mobile-topbar {
+
+            .login-sidebar {
+                display: none;
+            }
+
+            .login-main {
+                padding: 16px;
+            }
+
+            .login-card {
+                padding: 24px 20px;
+            }
+
+            .mobile-bottom-nav {
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: #ffffff;
+                border-top: 1px solid #e2e8f0;
+                padding: 6px 12px calc(6px + env(safe-area-inset-bottom, 0px));
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+                z-index: 1100;
+                box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.08);
+            }
+
+            .mobile-nav-btn {
+                border: none;
+                background: transparent;
+                color: #475569;
+                border-radius: 12px;
+                padding: 7px 8px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 2px;
+                font-size: 12px;
+                font-weight: 700;
+                cursor: pointer;
+                text-decoration: none;
+                transition: background 0.15s, color 0.15s;
+            }
+
+            .mobile-nav-btn.active {
+                background: #eff6ff;
+                color: #2563eb;
+            }
+
+            .mobile-nav-btn .material-symbols-outlined {
+                font-size: 22px;
+            }
+
+            .mehr-backdrop {
+                position: fixed;
+                inset: 0;
+                background: rgba(15, 23, 42, 0.45);
+                z-index: 1150;
+            }
+
+            .mehr-backdrop.open {
+                display: block;
+            }
+
+            .mehr-sheet {
+                position: fixed;
+                left: 12px;
+                right: 12px;
+                bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+                background: #ffffff;
+                border: 1px solid #e2e8f0;
+                border-radius: 18px;
+                padding: 18px 16px;
+                box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
+                z-index: 1200;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .mehr-sheet.open {
                 display: flex;
             }
-            .login-sidebar {
-                position: fixed;
-                top: 0;
-                left: 0;
-                bottom: 0;
-                width: 260px;
-                transform: translateX(-100%);
-                transition: transform 0.22s ease;
-                box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+
+            .mehr-sheet-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
             }
-            .login-sidebar.mobile-open {
-                transform: translateX(0);
+
+            .mehr-sheet-title {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 14px;
+                font-weight: 800;
+                color: #0f172a;
+            }
+
+            .mehr-close-btn {
+                width: 30px;
+                height: 30px;
+                border: none;
+                border-radius: 50%;
+                background: #f1f5f9;
+                color: #334155;
+                font-size: 18px;
+                line-height: 1;
+                cursor: pointer;
+            }
+
+            .mehr-easter-box {
+                background: #eff6ff;
+                border: 1px solid #bfdbfe;
+                color: #1e3a8a;
+                border-radius: 12px;
+                padding: 14px;
+                font-size: 14px;
+                font-weight: 700;
+                text-align: center;
+                line-height: 1.45;
             }
         }
     </style>
@@ -287,20 +400,6 @@
         <span id="topToastText">Diese Benutzer ist nicht gefunden!</span>
     </div>
 
-    <!-- Верхняя панель с бургером для телефонов -->
-    <header class="mobile-topbar">
-        <div class="mobile-brand">
-            <img src="assets/kss-logo.png" alt="KSS Logo" class="brand-logo-img">
-            <span class="year-badge">2026/27</span>
-            <span class="brand-name">Prestige HQ</span>
-        </div>
-        <button type="button" class="mobile-burger-btn" id="mobileBurgerBtn" aria-label="Menü öffnen" onclick="toggleLoginMenu()">
-            <span class="material-symbols-outlined" id="mobileBurgerIcon">menu</span>
-        </button>
-    </header>
-
-    <div class="mobile-backdrop" id="mobileBackdrop" onclick="closeLoginMenu()"></div>
-
     <aside class="login-sidebar" id="loginSidebar">
         <div class="sidebar-top">
             <img src="assets/kss-logo.png" alt="KSS Logo" class="brand-logo-img">
@@ -308,7 +407,7 @@
             <span class="brand-name">Prestige HQ</span>
         </div>
         <nav>
-            <a href="login.html" class="login-nav-item" onclick="closeLoginMenu()">
+            <a href="login.html" class="login-nav-item">
                 <span class="material-symbols-outlined">login</span>
                 <span>Anmelden</span>
             </a>
@@ -327,7 +426,19 @@
 
                 <div class="form-group">
                     <label for="password">Passwort</label>
-                    <input type="password" id="password" required autocomplete="current-password" placeholder="••••••••">
+                    <div class="password-wrap">
+                        <input type="password" id="password" required autocomplete="current-password" placeholder="••••••••">
+                        <button
+                            type="button"
+                            class="toggle-password-btn"
+                            id="togglePasswordBtn"
+                            aria-label="Passwort anzeigen"
+                            aria-pressed="false"
+                            title="Show / Hide Password"
+                        >
+                            <span class="material-symbols-outlined" id="togglePasswordIcon">visibility</span>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="checkbox-group">
@@ -341,8 +452,35 @@
         </div>
     </main>
 
+    <!-- Пасхалка Mehr (только на телефонах) -->
+    <div class="mehr-backdrop" id="mehrBackdrop" onclick="closeMehrSheet()"></div>
+    <div class="mehr-sheet" id="mehrSheet" role="dialog" aria-modal="true" aria-label="Mehr">
+        <div class="mehr-sheet-header">
+            <div class="mehr-sheet-title">
+                <span class="material-symbols-outlined" style="color:#2563eb;">more_horiz</span>
+                <span>Mehr</span>
+            </div>
+            <button type="button" class="mehr-close-btn" aria-label="Schließen" onclick="closeMehrSheet()">×</button>
+        </div>
+        <div class="mehr-easter-box">
+            Bitte anmelden für mehrere Funktionen
+        </div>
+    </div>
+
+    <!-- Нижняя навигация для телефонов -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+        <a href="login.html" class="mobile-nav-btn active" id="mobileLoginTab" onclick="closeMehrSheet()">
+            <span class="material-symbols-outlined">login</span>
+            <span>Login</span>
+        </a>
+        <button type="button" class="mobile-nav-btn" id="mobileMehrBtn" aria-expanded="false" aria-controls="mehrSheet" onclick="toggleMehrSheet()">
+            <span class="material-symbols-outlined">more_horiz</span>
+            <span>Mehr</span>
+        </button>
+    </nav>
+
     <script>
-        (function setupLoginBrandingAndMenu() {
+        (function setupLoginBranding() {
             const favLink = document.querySelector('link[rel="icon"]');
             if (favLink) {
                 const probe = new Image();
@@ -363,25 +501,62 @@
             });
         })();
 
-        function toggleLoginMenu() {
-            const sidebar = document.getElementById("loginSidebar");
-            const backdrop = document.getElementById("mobileBackdrop");
-            const icon = document.getElementById("mobileBurgerIcon");
-            if (!sidebar || !backdrop) return;
+        // Show / Hide Password
+        (function setupPasswordToggle() {
+            const input = document.getElementById("password");
+            const btn = document.getElementById("togglePasswordBtn");
+            const icon = document.getElementById("togglePasswordIcon");
+            if (!input || !btn || !icon) return;
 
-            const isOpen = sidebar.classList.toggle("mobile-open");
-            backdrop.classList.toggle("open", isOpen);
-            if (icon) icon.textContent = isOpen ? "close" : "menu";
+            btn.addEventListener("click", () => {
+                const isHidden = input.type === "password";
+                input.type = isHidden ? "text" : "password";
+                btn.setAttribute("aria-pressed", String(isHidden));
+                btn.setAttribute("aria-label", isHidden ? "Passwort verbergen" : "Passwort anzeigen");
+                icon.textContent = isHidden ? "visibility_off" : "visibility";
+            });
+        })();
+
+        // Пасхалка "Mehr" только на телефонах
+        function isMobileLoginViewport() {
+            return window.matchMedia("(max-width: 700px)").matches;
         }
 
-        function closeLoginMenu() {
-            const sidebar = document.getElementById("loginSidebar");
-            const backdrop = document.getElementById("mobileBackdrop");
-            const icon = document.getElementById("mobileBurgerIcon");
-            if (sidebar) sidebar.classList.remove("mobile-open");
-            if (backdrop) backdrop.classList.remove("open");
-            if (icon) icon.textContent = "menu";
+        function setMehrState(open) {
+            const sheet = document.getElementById("mehrSheet");
+            const backdrop = document.getElementById("mehrBackdrop");
+            const mehrBtn = document.getElementById("mobileMehrBtn");
+            const loginTab = document.getElementById("mobileLoginTab");
+
+            const shouldOpen = Boolean(open && isMobileLoginViewport());
+            if (sheet) sheet.classList.toggle("open", shouldOpen);
+            if (backdrop) backdrop.classList.toggle("open", shouldOpen);
+            if (mehrBtn) {
+                mehrBtn.classList.toggle("active", shouldOpen);
+                mehrBtn.setAttribute("aria-expanded", String(shouldOpen));
+            }
+            if (loginTab) {
+                loginTab.classList.toggle("active", !shouldOpen);
+            }
         }
+
+        function toggleMehrSheet() {
+            const sheet = document.getElementById("mehrSheet");
+            const isOpen = sheet && sheet.classList.contains("open");
+            setMehrState(!isOpen);
+        }
+
+        function closeMehrSheet() {
+            setMehrState(false);
+        }
+
+        window.addEventListener("resize", () => {
+            if (!isMobileLoginViewport()) closeMehrSheet();
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") closeMehrSheet();
+        });
 
         const STORAGE_KEYS = {
             KEEP_UNTIL_LOGOUT: "keepLoggedInUntilLogout",
@@ -453,7 +628,6 @@
                 document.getElementById("rememberBeforeLogout").checked = keepUntilLogout;
             }
 
-            // Если стоит галочка и пользователь не нажимал Abmelden — автоматически входим и кидаем на index.html
             if (keepUntilLogout && savedCreds && savedCreds.username && savedCreds.password) {
                 try {
                     const allUsers = await loadAllUsers();
@@ -483,7 +657,6 @@
             try {
                 const allUsers = await loadAllUsers();
 
-                // 1. Сначала проверяем, есть ли вообще такой email в базе
                 const userByEmail = allUsers.find(u =>
                     String(u.username || "").trim().toLowerCase() === userVal
                 );
@@ -493,14 +666,12 @@
                     return;
                 }
 
-                // 2. Проверяем пароль
                 if (String(userByEmail.password || "") !== passVal) {
                     errorDiv.textContent = "Falsches Passwort!";
                     errorDiv.style.display = "block";
                     return;
                 }
 
-                // Сохраняем настройки галочки до нажатия Abmelden
                 if (keepChecked) {
                     localStorage.setItem(STORAGE_KEYS.KEEP_UNTIL_LOGOUT, "true");
                     localStorage.setItem(STORAGE_KEYS.REMEMBERED_CREDS, JSON.stringify({
