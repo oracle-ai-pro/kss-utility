@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prestige HQ | Stundenplan 7d – Festvertretung</title>
 <link rel="icon" type="image/png" href="kss-mini-logo.png">
 <link rel="stylesheet" href="sidebar.css">
@@ -194,7 +194,7 @@ body.hl-feedback td.lesson[data-feedback="true"]:hover{background:#ffedd5}
 .btn-tool.promote{background:#fff7ed;color:#c2410c;border-color:#fed7aa;display:none}
 .btn-tool.promote:hover{background:#ffedd5}
 
-/* Fullscreen Lesson View — respects nav.js sidebar (260px desktop, 58px mobile topbar) */
+/* Fullscreen Lesson View — respects nav.js sidebar (260px desktop, mobile bottom bar) */
 .lesson-fullscreen{display:none;position:fixed;top:0;left:260px;right:0;bottom:0;background:#f8fafc;z-index:800;flex-direction:column;overflow:hidden}
 .lesson-fullscreen.open{display:flex}
 .lfs-header{background:#ffffff;border-bottom:1px solid #e2e8f0;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -300,10 +300,12 @@ body.hl-feedback td.lesson[data-feedback="true"]:hover{background:#ffedd5}
 .toast{position:fixed;bottom:20px;right:20px;background:#0f172a;color:#fff;padding:10px 14px;border-radius:10px;font-size:13px;font-weight:700;z-index:1500;display:none;box-shadow:0 10px 24px #00000033}
 
 @media(max-width:850px){
-  body{flex-direction:column}
+  body{flex-direction:column;padding-bottom:calc(78px + env(safe-area-inset-bottom, 0px))}
   #mainNav{width:100%}
-  .main-content-wrapper{padding:10px}
-  .lesson-fullscreen{top:58px;left:0}
+  .main-content-wrapper{padding:10px 10px calc(24px + env(safe-area-inset-bottom, 0px))}
+  .lesson-fullscreen{top:0;left:0;bottom:calc(68px + env(safe-area-inset-bottom, 0px))}
+  .lfs-body{padding:14px 14px calc(28px + env(safe-area-inset-bottom, 0px))}
+  .toast{bottom:calc(82px + env(safe-area-inset-bottom, 0px));right:12px;left:12px;text-align:center}
 }
 @media(max-width:600px){
   h1{font-size:20px}
@@ -322,15 +324,15 @@ body.hl-feedback td.lesson[data-feedback="true"]:hover{background:#ffedd5}
 <div class="page-shell">
 <header>
   <h1>Stundenplan 7d – 2026/27</h1>
-  <div class="subtitle">Woche 11/12 · 01.12.2026 – 08.12.2026 · Montag (30.11.) ausgeblendet · Mo (07.12.) &amp; Di (08.12.) freigeschaltet</div>
+  <div class="subtitle">Woche 11/12 · 02.12.2026 – 09.12.2026 · 01.12. ausgeblendet · + Mi 09.12. (regulär)</div>
 </header>
 
 <div class="calendar-bar">
   <div class="calendar-nav-group">
     <button type="button" class="cal-btn" id="prevWeekBtn" title="Vorherige Woche">&lt;</button>
-    <div class="cal-range" id="calendarRangeLabel">01.12.2026 - 08.12.2026</div>
+    <div class="cal-range" id="calendarRangeLabel">02.12.2026 - 09.12.2026</div>
     <button type="button" class="cal-btn" id="nextWeekBtn" title="Nächste Woche">&gt;</button>
-    <span class="cal-shift-pill">Mo 30.11. ausgeblendet · + Mo 07.12. &amp; Di 08.12.</span>
+    <span class="cal-shift-pill">01.12. ausgeblendet · + Mi 09.12.</span>
   </div>
   <div class="cal-role-pill" id="roleModeLabel">Ansicht: Schüler*in / Eltern</div>
 </div>
@@ -342,28 +344,28 @@ body.hl-feedback td.lesson[data-feedback="true"]:hover{background:#ffedd5}
 </div>
 
 <div class="table-wrap" id="activeWeekWrap">
-<table id="scheduleTable" aria-label="Stundenplan 7d · 01.12.2026 – 08.12.2026">
+<table id="scheduleTable" aria-label="Stundenplan 7d · 02.12.2026 – 09.12.2026">
 <thead>
   <tr>
     <th>Zeit</th>
-    <th>Dienstag<br><small style="font-weight:500;opacity:.85">01.12.2026</small></th>
     <th>Mittwoch<br><small style="font-weight:500;opacity:.85">02.12.2026</small></th>
-    <th>Donnerstag<br><small style="font-weight:500;opacity:.85">03.12.2026 · Keine Vertretung</small></th>
+    <th>Donnerstag<br><small style="font-weight:500;opacity:.85">03.12.2026</small></th>
     <th>Freitag<br><small style="font-weight:500;opacity:.85">04.12.2026</small></th>
     <th class="next-week-th">Montag<br><small style="font-weight:500;opacity:.9">07.12.2026</small><br><span class="next-week-chip">Nächste Woche</span></th>
     <th class="next-week-th">Dienstag<br><small style="font-weight:500;opacity:.9">08.12.2026</small><br><span class="next-week-chip">Nächste Woche</span></th>
+    <th class="next-week-th">Mittwoch<br><small style="font-weight:500;opacity:.9">09.12.2026</small><br><span class="next-week-chip">Nächste Woche</span></th>
   </tr>
 </thead>
 <tbody>
 <!-- 1. Stunde -->
 <tr>
 <td class="time">1. Stunde<br>07:30–08:15</td>
-<td class="lesson" rowspan="2" tabindex="0" data-kind="normal" data-teacher="Kosmo" data-title="Dienstag · 1.–2. Stunde (01.12.2026)" data-info="Kosmostunde|Kosmo · PH1|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Kosmostunde</span><span class="detail">Kosmo · PH1</span></td>
 <td class="lesson" tabindex="0" data-kind="normal" data-lesson-info="Wir werden zu Kirche kommen" data-teacher="Doleschal / JaST" data-title="Mittwoch · 1. Stunde (02.12.2026)" data-info="Religion / Ethik|Doleschal / JaST · 21 / Mu|Information zu Unterricht: Wir werden zu Kirche kommen|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Religion / Ethik</span><span class="detail">Doleschal / JaST · 21 / Mu · Wir werden zu Kirche kommen</span></td>
-<td class="lesson" rowspan="2" tabindex="0" data-kind="normal" data-teacher="Wissenschälfter" data-title="Donnerstag · 1.–2. Stunde (03.12.2026)" data-info="Deutsch (Doppelstunde)|Wissenschälfter · Zimmer 24|Keine Vertretung am Donnerstag|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Deutsch</span><span class="detail">Wissenschälfter · Zimmer 24</span></td>
+<td class="lesson" rowspan="2" tabindex="0" data-kind="normal" data-teacher="Wissenschälfter" data-title="Donnerstag · 1.–2. Stunde (03.12.2026)" data-info="Deutsch (Doppelstunde)|Wissenschälfter · Zimmer 24|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Deutsch</span><span class="detail">Wissenschälfter · Zimmer 24</span></td>
 <td class="lesson" tabindex="0" data-kind="normal" data-teacher="Elite" data-title="Freitag · 1. Stunde (04.12.2026)" data-info="Biologie|Elite · BIO-Saal|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Biologie</span><span class="detail">Elite · BIO-Saal</span></td>
 <td class="lesson next-week-col" tabindex="0" data-kind="normal" data-teacher="Botanscha" data-title="Montag · 1. Stunde (07.12.2026)" data-info="Chemie / Physik|Botanscha|Woche 12 (07.12.2026)"><span class="subject">Chemie / Physik</span><div class="splitline"><div><span class="splitlabel">Chemie</span></div><div><span class="splitlabel">Physik</span></div></div><span class="detail">Botanscha</span></td>
 <td class="lesson next-week-col" rowspan="2" tabindex="0" data-kind="pruefung" data-lesson-info="Klassenarbeit (KA) · 07:30–09:00 (2 Std.) · Thema: Kosmos und Sonnensystem" data-teacher="Kosmo" data-title="Dienstag · 1.–2. Stunde (08.12.2026)" data-info="Kosmostunde (2 Std. · 07:30–09:00)|Prüfung: Klassenarbeit (KA) · Zimmer 28|Thema: Kosmos und Sonnensystem|Lehrkraft: Kosmo"><span class="subject">Kosmostunde</span><span class="detail"><b>KA · Zimmer 28</b><br>07:30–09:00 (2 Std.)<br>Kosmos und Sonnensystem</span></td>
+<td class="lesson next-week-col" tabindex="0" data-kind="normal" data-teacher="Doleschal / JaST" data-title="Mittwoch · 1. Stunde (09.12.2026)" data-info="Religion / Ethik|Doleschal / JaST · 21 / Mu|Regulärer Unterricht"><span class="subject">Religion / Ethik</span><span class="detail">Doleschal / JaST · 21 / Mu</span></td>
 </tr>
 <!-- 2. Stunde -->
 <tr>
@@ -371,67 +373,67 @@ body.hl-feedback td.lesson[data-feedback="true"]:hover{background:#ffedd5}
 <td></td>
 <td class="lesson" tabindex="0" data-kind="normal" data-teacher="Muha" data-title="Freitag · 2. Stunde (04.12.2026)" data-info="Musik|Muha · Aquarium|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Musik</span><span class="detail">Muha · Aquarium</span></td>
 <td class="lesson next-week-col" tabindex="0" data-kind="normal" data-teacher="Wissenschälfter" data-title="Montag · 2. Stunde (07.12.2026)" data-info="Deutsch|Wissenschälfter · Zimmer 28|Woche 12 (07.12.2026)"><span class="subject">Deutsch</span><span class="detail">Wissenschälfter · Zimmer 28</span></td>
+<td class="lesson next-week-col" tabindex="0" data-kind="normal" data-teacher="Wissenschälfter" data-title="Mittwoch · 2. Stunde (09.12.2026)" data-info="Deutsch|Wissenschälfter · Zimmer 28|Regulärer Unterricht"><span class="subject">Deutsch</span><span class="detail">Wissenschälfter · Zimmer 28</span></td>
 </tr>
 <tr class="pause"><td colspan="7">1. große Pause · 09:00–09:20</td></tr>
 <!-- 3. Stunde -->
 <tr>
 <td class="time">3. Stunde<br>09:20–10:05</td>
-<td class="lesson" tabindex="0" data-kind="aenderung" data-vertretung="Elite" data-teacher="Elite" data-title="Dienstag · 3. Stunde (01.12.2026)" data-info="Russisch (3. Std)|Vertretungslehrer: Elite · Zimmer 23|Grund: Stark krank|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Russisch</span><span class="detail"><span class="vertretung-teacher-badge">Vertretung: Elite</span><br>Zimmer 23 (Stark krank)</span></td>
 <td class="lesson" tabindex="0" data-kind="pruefung" data-teacher="Direktor" data-title="Mittwoch · 3. Stunde (02.12.2026)" data-info="Geografie|Direktor · Zimmer 23|Prüfung: Klassenarbeit #1: Bundesländer|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Geografie</span><span class="detail">Direktor · Zimmer 23 · Klassenarbeit #1: Bundesländer</span></td>
-<td class="lesson" tabindex="0" data-kind="aenderung" data-vertretung="Muha" data-teacher="Muha" data-title="Donnerstag · 3. Stunde (03.12.2026)" data-info="Russisch (3. Std)|Vertretungslehrer: Muha · Zimmer 23|Grund: Stark krank|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Russisch</span><span class="detail"><span class="vertretung-teacher-badge">Vertretung: Muha</span><br>Zimmer 23 (Stark krank)</span></td>
+<td class="lesson" tabindex="0" data-kind="aenderung" data-vertretung="Mensch-Sombie" data-teacher="Mensch-Sombie" data-title="Donnerstag · 3. Stunde (03.12.2026)" data-info="Russisch (3. Std)|Vertretungslehrer: Mensch-Sombie · Zimmer 23|Grund: Stark krank|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Russisch</span><span class="detail"><span class="vertretung-teacher-badge">Vertretung: Mensch-Sombie</span><br>Zimmer 23 (Stark krank)</span></td>
 <td class="lesson" rowspan="2" tabindex="0" data-kind="normal" data-teacher="Pumponchik" data-title="Freitag · 3.–4. Stunde (04.12.2026)" data-info="Geschichte|Pumponchik · Zimmer 28|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Geschichte</span><span class="detail">Pumponchik · Zimmer 28</span></td>
 <td class="lesson next-week-col" tabindex="0" data-kind="entfall" data-lesson-info="Mathe Entfällt = Zusatzunterricht (3. Stunde Mathematik) · Fotograf Termin für 7d" data-teacher="Elite" data-title="Montag · 3. Stunde (07.12.2026)" data-info="Mathematik (3. Std)|Status: Mathe Entfällt = Zusatzunterricht|Zusatzunterricht: Mathematik (3. Stunde) · Elite|Hinweis: Fotograf Termin für 7d"><span class="subject">Mathematik</span><div class="entfall-zusatz-split"><div class="entfall-box">Entfällt<br>= Zusatzunterricht</div><div class="zusatz-box">Mathematik<small>3. Std · Zusatzunterricht<br>Fotograf Termin 7d</small></div></div></td>
-<td class="lesson next-week-col" tabindex="0" data-kind="normal" data-teacher="Stark" data-title="Dienstag · 3. Stunde (08.12.2026)" data-info="Russisch (3. Std)|Stark · Zimmer 23|Woche 12 (08.12.2026)"><span class="subject">Russisch</span><span class="detail">Stark · Zimmer 23</span></td>
+<td class="lesson next-week-col" tabindex="0" data-kind="normal" data-teacher="Knobloch" data-title="Dienstag · 3. Stunde (08.12.2026)" data-info="Russisch (3. Std)|Knobloch · Zimmer 23|Woche 12 (08.12.2026)"><span class="subject">Russisch</span><span class="detail">Knobloch · Zimmer 23</span></td>
+<td class="lesson next-week-col" tabindex="0" data-kind="normal" data-teacher="Direktor" data-title="Mittwoch · 3. Stunde (09.12.2026)" data-info="Geografie|Direktor · Zimmer 23|Regulärer Unterricht"><span class="subject">Geografie</span><span class="detail">Direktor · Zimmer 23</span></td>
 </tr>
 <!-- 4. Stunde -->
 <tr>
 <td class="time">4. Stunde<br>10:05–10:50</td>
-<td class="lesson" tabindex="0" data-kind="aenderung" data-vertretung="FroschM" data-teacher="FroschM" data-title="Dienstag · 4. Stunde (01.12.2026)" data-info="Russisch (4. Std)|Vertretungslehrer: FroschM · Zimmer 23|Grund: Stark krank|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Russisch</span><span class="detail"><span class="vertretung-teacher-badge">Vertretung: FroschM</span><br>Zimmer 23 (Stark krank)</span></td>
 <td class="lesson" tabindex="0" data-kind="normal" data-teacher="Dörimänen" data-title="Mittwoch · 4. Stunde (02.12.2026)" data-info="GK|Dörimänen · Zimmer 28|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">GK</span><span class="detail">Dörimänen · Zimmer 28</span></td>
-<td class="lesson" tabindex="0" data-kind="normal" data-teacher="Elite" data-title="Donnerstag · 4. Stunde (03.12.2026)" data-info="Mathematik|Elite · Zimmer 28|Keine Vertretung am Donnerstag|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Mathematik</span><span class="detail">Elite · Zimmer 28</span></td>
+<td class="lesson" tabindex="0" data-kind="normal" data-teacher="Elite" data-title="Donnerstag · 4. Stunde (03.12.2026)" data-info="Mathematik|Elite · Zimmer 28|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Mathematik</span><span class="detail">Elite · Zimmer 28</span></td>
 <td class="lesson next-week-col" tabindex="0" data-kind="normal" data-teacher="Elite" data-title="Montag · 4. Stunde (07.12.2026)" data-info="Mathematik (4. Std)|Elite · Zimmer 28|Woche 12 (07.12.2026)"><span class="subject">Mathematik</span><span class="detail">Elite · Zimmer 28</span></td>
-<td class="lesson next-week-col" tabindex="0" data-kind="normal" data-teacher="Stark" data-title="Dienstag · 4. Stunde (08.12.2026)" data-info="Russisch (4. Std)|Stark · Zimmer 23|Woche 12 (08.12.2026)"><span class="subject">Russisch</span><span class="detail">Stark · Zimmer 23</span></td>
+<td class="lesson next-week-col" tabindex="0" data-kind="normal" data-teacher="Knobloch" data-title="Dienstag · 4. Stunde (08.12.2026)" data-info="Russisch (4. Std)|Knobloch · Zimmer 23|Woche 12 (08.12.2026)"><span class="subject">Russisch</span><span class="detail">Knobloch · Zimmer 23</span></td>
+<td class="lesson next-week-col" tabindex="0" data-kind="normal" data-teacher="Dörimänen" data-title="Mittwoch · 4. Stunde (09.12.2026)" data-info="GK|Dörimänen · Zimmer 28|Regulärer Unterricht"><span class="subject">GK</span><span class="detail">Dörimänen · Zimmer 28</span></td>
 </tr>
 <tr class="pause"><td colspan="7">2. große Pause · 10:50–11:10</td></tr>
 <!-- 5. Stunde -->
 <tr>
 <td class="time">5. Stunde<br>11:10–11:55</td>
-<td class="lesson" rowspan="3" tabindex="0" data-kind="normal" data-teacher="Astro / Hruie" data-title="Dienstag · 5.–7. Stunde (01.12.2026)" data-info="Wahlpflichtfach · Technik / AES (3 Stunden)|Technik: Astro · Te1|AES: Hruie · Kü1|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Wahlpflichtfach · Technik / AES</span><div class="splitline"><div><span class="splitlabel">Technik</span><span class="detail">Astro · Te1</span></div><div><span class="splitlabel">AES</span><span class="detail">Hruie · Kü1</span></div></div></td>
 <td class="lesson" tabindex="0" data-kind="normal" data-teacher="Wissenschälfter" data-title="Mittwoch · 5. Stunde (02.12.2026)" data-info="Deutsch|Wissenschälfter · Zimmer 28|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Deutsch</span><span class="detail">Wissenschälfter · Zimmer 28</span></td>
-<td class="lesson" rowspan="2" tabindex="0" data-kind="normal" data-teacher="Weiss" data-title="Donnerstag · 5.–6. Stunde (03.12.2026)" data-info="Bausteine Fitness (Doppelstunde)|Weiss · Tu1|Keine Vertretung am Donnerstag|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Bausteine Fitness</span><span class="detail">Weiss · Tu1</span></td>
+<td class="lesson" rowspan="2" tabindex="0" data-kind="normal" data-teacher="Weiss" data-title="Donnerstag · 5.–6. Stunde (03.12.2026)" data-info="Bausteine Fitness (Doppelstunde)|Weiss · Tu1|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Bausteine Fitness</span><span class="detail">Weiss · Tu1</span></td>
 <td class="lesson" tabindex="0" data-kind="normal" data-teacher="Österreich" data-title="Freitag · 5. Stunde (04.12.2026)" data-info="Informatik|Österreich · PC-Raum|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Informatik</span><span class="detail">Österreich · PC-Raum</span></td>
 <td class="lesson next-week-col" rowspan="2" tabindex="0" data-kind="aenderung" data-lesson-info="Raumänderung: WBS findet im PC Raum statt (statt Zimmer 28)" data-teacher="Onsk" data-title="Montag · 5.–6. Stunde (07.12.2026)" data-info="WBS (Doppelstunde)|Lehrkraft: Onsk|Vertretungszimmer: 28 (gestrichen) → PC Raum"><span class="subject">WBS</span><span class="detail">Onsk · <span class="room-strike">28</span> → <span class="vertretung-teacher-badge">PC Raum</span></span></td>
 <td class="lesson next-week-col" rowspan="3" tabindex="0" data-kind="normal" data-teacher="Astro / Hruie" data-title="Dienstag · 5.–7. Stunde (08.12.2026)" data-info="Wahlpflichtfach · Technik / AES (3 Stunden)|Technik: Astro · Te1|AES: Hruie · Kü1"><span class="subject">Wahlpflichtfach · Technik / AES</span><div class="splitline"><div><span class="splitlabel">Technik</span><span class="detail">Astro · Te1</span></div><div><span class="splitlabel">AES</span><span class="detail">Hruie · Kü1</span></div></div></td>
+<td class="lesson next-week-col" tabindex="0" data-kind="normal" data-teacher="Wissenschälfter" data-title="Mittwoch · 5. Stunde (09.12.2026)" data-info="Deutsch|Wissenschälfter · Zimmer 28|Regulärer Unterricht"><span class="subject">Deutsch</span><span class="detail">Wissenschälfter · Zimmer 28</span></td>
 </tr>
 <!-- 6. Stunde -->
 <tr>
 <td class="time">6. Stunde<br>11:55–12:40</td>
 <td class="lesson" tabindex="0" data-kind="normal" data-teacher="Österreich" data-title="Mittwoch · 6. Stunde (02.12.2026)" data-info="Lernzeit|Österreich · Zimmer 28|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Lernzeit</span><span class="detail">Österreich · Zimmer 28</span></td>
 <td class="lesson" tabindex="0" data-kind="normal" data-teacher="Elite" data-title="Freitag · 6. Stunde (04.12.2026)" data-info="Klassenstunde|Elite · Zimmer 28|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Klassenstunde</span><span class="detail">Elite · Zimmer 28</span></td>
+<td class="lesson next-week-col" tabindex="0" data-kind="normal" data-teacher="Österreich" data-title="Mittwoch · 6. Stunde (09.12.2026)" data-info="Lernzeit|Österreich · Zimmer 28|Regulärer Unterricht"><span class="subject">Lernzeit</span><span class="detail">Österreich · Zimmer 28</span></td>
 </tr>
 <!-- 7. Stunde -->
 <tr>
 <td class="time">7. Stunde<br>12:40–13:25</td>
 <td></td>
-<td class="lesson" tabindex="0" data-kind="normal" data-teacher="Elite" data-title="Donnerstag · 7. Stunde (03.12.2026)" data-info="GLZ|Elite · Zimmer 30|Keine Vertretung am Donnerstag|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">GLZ</span><span class="detail">Elite · Zimmer 30</span></td>
+<td class="lesson" tabindex="0" data-kind="normal" data-teacher="Elite" data-title="Donnerstag · 7. Stunde (03.12.2026)" data-info="GLZ|Elite · Zimmer 30|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">GLZ</span><span class="detail">Elite · Zimmer 30</span></td>
 <td class="lesson" tabindex="0" data-kind="aenderung" data-vertretung="Sliver" data-lesson-info="Weil am diesen Raum wird zum Fotograf Vorbereiten" data-teacher="Sliver" data-title="Freitag · 7. Stunde (04.12.2026)" data-info="Silentium|Änderung / Vertretung: Sliver · Zimmer 23|Grund: Weil am diesen Raum wird zum Fotograf Vorbereiten|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Silentium</span><span class="detail"><span class="vertretung-teacher-badge">Vertretung: Sliver</span><br>Zimmer 23</span></td>
 <td class="lesson next-week-col" tabindex="0" data-kind="normal" data-teacher="Elite" data-title="Montag · 7. Stunde (07.12.2026)" data-info="Lernzeit|Elite · Zimmer 28|Woche 12 (07.12.2026)"><span class="subject">Lernzeit</span><span class="detail">Elite · Zimmer 28</span></td>
+<td></td>
 </tr>
 <!-- 8. Stunde -->
 <tr>
 <td class="time">8. Stunde<br>13:45–14:45</td>
-<td class="lesson" tabindex="0" data-kind="aenderung" data-vertretung="Rakete" data-lesson-info="Vertretung mit 8b Klasse bzw. mit Nachsitzer" data-teacher="Rakete" data-title="Dienstag · 8. Stunde (01.12.2026)" data-info="Lernzeit|Änderung / Vertretung: Rakete · Zimmer 23|Hinweis: Vertretung mit 8b Klasse bzw. mit Nachsitzer|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Lernzeit</span><span class="detail"><span class="vertretung-teacher-badge">Vertretung: Rakete</span><br>Zimmer 23 (mit 8b / Nachsitzer)</span></td>
 <td class="lesson" rowspan="2" tabindex="0" data-kind="normal" data-teacher="Rakete / Kugel" data-title="Mittwoch · 8.–9. Stunde (02.12.2026)" data-info="Sport|Sport m: Rakete · Sp1|Sport w: Kugel · Sp2|Zusatzstunde: Derzeit keine besonderen Zusatzstunden"><span class="subject">Sport</span><div class="splitline"><div><span class="splitlabel">Sport m</span><span class="detail">Rakete · Sp1</span></div><div><span class="splitlabel">Sport w</span><span class="detail">Kugel · Sp2</span></div></div></td>
-<td></td><td></td>
-<td></td>
-<td class="lesson next-week-col" tabindex="0" data-kind="normal" data-teacher="Stark" data-title="Dienstag · 8. Stunde (08.12.2026)" data-info="Lernzeit|Stark · Zimmer 28|Woche 12 (08.12.2026)"><span class="subject">Lernzeit</span><span class="detail">Stark · Zimmer 28</span></td>
+<td></td><td></td><td></td>
+<td class="lesson next-week-col" tabindex="0" data-kind="normal" data-teacher="Rakete" data-title="Dienstag · 8. Stunde (08.12.2026)" data-info="Lernzeit|Rakete · Zimmer 23|Woche 12 (08.12.2026)"><span class="subject">Lernzeit</span><span class="detail">Rakete · Zimmer 23</span></td>
+<td class="lesson next-week-col" rowspan="2" tabindex="0" data-kind="normal" data-teacher="Rakete / Kugel" data-title="Mittwoch · 8.–9. Stunde (09.12.2026)" data-info="Sport|Sport m: Rakete · Sp1|Sport w: Kugel · Sp2|Regulärer Unterricht"><span class="subject">Sport</span><div class="splitline"><div><span class="splitlabel">Sport m</span><span class="detail">Rakete · Sp1</span></div><div><span class="splitlabel">Sport w</span><span class="detail">Kugel · Sp2</span></div></div></td>
 </tr>
 <!-- 9. Stunde -->
 <tr>
 <td class="time">9. Stunde<br>14:45–15:30</td>
-<td></td><td></td>
-<td></td><td></td>
-<td></td><td></td>
+<td></td><td></td><td></td><td></td>
 </tr>
 </tbody>
 </table>
@@ -467,7 +469,7 @@ body.hl-feedback td.lesson[data-feedback="true"]:hover{background:#ffedd5}
   <button type="button" class="tutorial-btn" id="openTutorialBtn" title="Tutorial / Hilfe zum Stundenplan" aria-label="Tutorial öffnen">?</button>
 </div>
 
-<div class="note">Aktiver Zeitraum: 01.12.2026 – 08.12.2026 (Montag 30.11. ausgeblendet; Mo 07.12. &amp; Di 08.12. sichtbar) · Schüler*innen und Eltern sehen den Wochenplan; Lehrkräfte öffnen per Klick den Unterrichts-Kontrollbogen für Klasse 7d.</div>
+<div class="note">Aktiver Zeitraum: 02.12.2026 – 09.12.2026 (01.12. ausgeblendet; Mi 09.12. regulär sichtbar) · Schüler*innen und Eltern sehen den Wochenplan; Lehrkräfte öffnen per Klick den Unterrichts-Kontrollbogen für Klasse 7d.</div>
 
 <!-- Weitere Funktionen (Teacher / Admin) -->
 <div class="teacher-extra-bar" id="teacherExtraBar">
@@ -554,7 +556,7 @@ body.hl-feedback td.lesson[data-feedback="true"]:hover{background:#ffedd5}
       </div>
       <div class="tutorial-row">
         <span>📅</span>
-        <div><b>Gleitende Wochenansicht:</b> Montag (30.11.) ist ausgeblendet; dafür sind Montag (07.12.) und Dienstag (08.12.) bereits sichtbar.</div>
+        <div><b>Gleitende Wochenansicht:</b> 01.12. ist ausgeblendet; dafür ist Mittwoch (09.12.) regulär sichtbar.</div>
       </div>
     </div>
   </div>
@@ -611,7 +613,7 @@ body.hl-feedback td.lesson[data-feedback="true"]:hover{background:#ffedd5}
       </div>
       <div class="form-group">
         <label for="createDate">Datum</label>
-        <input type="date" id="createDate" value="2026-12-08" required>
+        <input type="date" id="createDate" value="2026-12-09" required>
       </div>
       <div class="form-group">
         <label for="createDesc">Details / Beschreibung</label>
@@ -925,11 +927,11 @@ body.hl-feedback td.lesson[data-feedback="true"]:hover{background:#ffedd5}
   syncCardMarkers();
  }
 
- // Calendar weeks (active sliding range: 01.12.2026 - 08.12.2026)
+ // Calendar weeks (active sliding range: 02.12.2026 - 09.12.2026)
  const weeks = [
-  { id: "w-past", range: "23.11.2026 - 30.11.2026", state: "past", monday: "2026-11-23" },
-  { id: "w-curr", range: "01.12.2026 - 08.12.2026", state: "active", monday: "2026-12-01" },
-  { id: "w-next", range: "09.12.2026 - 11.12.2026", state: "future", monday: "2026-12-09" }
+  { id: "w-past", range: "23.11.2026 - 01.12.2026", state: "past", monday: "2026-11-23" },
+  { id: "w-curr", range: "02.12.2026 - 09.12.2026", state: "active", monday: "2026-12-02" },
+  { id: "w-next", range: "10.12.2026 - 11.12.2026", state: "future", monday: "2026-12-10" }
  ];
  let weekIndex = 1;
 
@@ -990,12 +992,12 @@ body.hl-feedback td.lesson[data-feedback="true"]:hover{background:#ffedd5}
    activeWeekWrap.hidden = true;
    lockedWeekPanel.hidden = false;
    lockedWeekTitle.textContent = `Zeitraum ${w.range} unter Schloss`;
-   lockedWeekDesc.textContent = "Vergangene Tage (inkl. Montag 30.11.2026) sind ausgeblendet und gesperrt.";
+   lockedWeekDesc.textContent = "Vergangene Tage (inkl. 01.12.2026) sind ausgeblendet und gesperrt.";
   } else {
    activeWeekWrap.hidden = true;
    lockedWeekPanel.hidden = false;
    lockedWeekTitle.textContent = `Restwoche ${w.range} gesperrt`;
-   lockedWeekDesc.textContent = `Mittwoch bis Freitag (09.12.–11.12.2026) werden erst später freigeschaltet.`;
+   lockedWeekDesc.textContent = `Donnerstag bis Freitag (10.12.–11.12.2026) werden erst später freigeschaltet.`;
   }
  }
 
@@ -1030,6 +1032,7 @@ body.hl-feedback td.lesson[data-feedback="true"]:hover{background:#ffedd5}
   "Sprunki Tunner",
   "Szzs Oren",
   "Usch Tankmann",
+  "User 1X4"
   "X Steve",
   "Zina Owax"
  ];
