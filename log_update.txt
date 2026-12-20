@@ -1,3 +1,5 @@
+15.12.2026 (KSS-Utility 11.1)
+- nav.js ist besser optimiert für Händys
 29.11.2026 (KSS-Utility 11.0)
 - Aktualisierung des Brandings für KSS Utility: Das Logo `kss-logo.png` wurde in die Navigation (`nav.js`) integriert, und `kss-mini-logo.png` wurde als Favicon für den Browsertab (`<link rel="icon">`) eingebunden.
 - Ein Syntaxfehler in `nav.js` (verursacht durch verschachtelte Anführungszeichen im Fehler-Handler sowie Cache-Probleme während der Entwicklung) wurde behoben; die Anzeige des Seitenmenüs und des mobilen Menüs ist wiederhergestellt.
