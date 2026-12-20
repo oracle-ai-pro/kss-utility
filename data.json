@@ -134,6 +134,13 @@
       "klasse": "7d"
     },
     {
+      "username": "1x4user@kss.com",
+      "password": "c9QAc7aC",
+      "role": "schueler",
+      "name": "User 1X4",
+      "klasse": "7d"
+    },
+    {
       "username": "stevex@kss.com",
       "password": "bRBFOf8Y",
       "role": "schueler",
@@ -419,6 +426,13 @@
       "role": "eltern",
       "name": "Usch Hilda",
       "kindName": "Usch Tankman"
+    },
+    {
+      "username": "1x1x1xuser@kss.at",
+      "password": "mJStX2k5Dx",
+      "role": "eltern",
+      "name": "User 1x1x1x",
+      "kindName": "User 1x4"
     },
     {
       "username": "alexx@kss.at",
