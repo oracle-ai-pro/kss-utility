@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Prestige HQ | Meine Unterrichte</title>
+  <link rel="icon" type="image/png" href="kss-mini-logo.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <link rel="stylesheet" href="sidebar.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, sans-serif; }
+    body { background: #f4f6f9; color: #0f172a; display: flex; min-height: 100vh; }
+    #mainNav { width: 260px; flex-shrink: 0; }
+    .main-wrap { flex: 1; padding: 20px; overflow-y: auto; }
+    .shell { max-width: 1120px; margin: 0 auto; }
+
+    .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .top-bar h1 { font-size: 24px; font-weight: 800; color: #1e293b; }
+    .role-badge { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+
+    .toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; }
+    .toolbar label { font-size: 12px; font-weight: 700; color: #475569; }
+    .toolbar select, .toolbar input { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; background: #fff; }
+
+    .lessons-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+    .lesson-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; box-shadow: 0 4px 16px #0000000a; display: flex; flex-direction: column; gap: 10px; }
+    .lesson-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .lesson-title { font-size: 16px; font-weight: 800; color: #0f172a; }
+    .lesson-meta { font-size: 12px; color: #64748b; }
+
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #f1f5f9; color: #334155; }
+    .pill.sub { background: #fef3c7; color: #92400e; }
+    .pill.ok { background: #dcfce7; color: #166534; }
+
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    input.mini, select.mini { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 12px; }
+
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+    .btn { border: none; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-soft { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+    .btn-soft:hover { background: #e2e8f0; }
+
+    .notice { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 16px; border-radius: 12px; font-weight: 700; }
+    .toast { position: fixed; right: 20px; bottom: 20px; background: #0f172a; color: #fff; padding: 10px 15px; border-radius: 10px; font-size: 13px; font-weight: 700; display: none; z-index: 1500; }
+
+    @media (max-width: 850px) {
+      body { flex-direction: column; padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+      #mainNav { width: 100%; }
+      .main-wrap { padding: 12px; }
+      .toast { left: 12px; right: 12px; bottom: calc(82px + env(safe-area-inset-bottom, 0px)); text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div id="mainNav"></div>
+
+  <main class="main-wrap">
+    <div class="shell">
+      <div class="top-bar">
+        <h1>Meine Unterrichte · 7d</h1>
+        <div class="role-badge" id="roleBadge">Rolle wird geladen...</div>
+      </div>
+
+      <div id="accessDenied" class="notice" style="display:none;">
+        Dieser Bereich ist nur für Lehrkräfte und Admins verfügbar.
+      </div>
+
+      <div id="appContent">
+        <div class="toolbar">
+          <label for="teacherFilter">Lehrkraft:</label>
+          <select id="teacherFilter"></select>
+          <input type="search" id="searchInput" placeholder="Fach oder Raum suchen...">
+          <a class="btn btn-soft" href="stundenplan_2.html">
+            <span class="material-symbols-outlined" style="font-size:16px;">calendar_month</span>
+            <span>Stundenplan</span>
+          </a>
+          <a class="btn btn-soft" href="class_register.html">
+            <span class="material-symbols-outlined" style="font-size:16px;">menu_book</span>
+            <span>Klassenbuch</span>
+          </a>
+        </div>
+
+        <div class="lessons-grid" id="lessonsGrid"></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="nav.js" defer></script>
+  <script>
+    (() => {
+      const GOOGLE_SCRIPT_URL = "";
+      const OVERRIDES_KEY = "kssMeineUnterrichtOverrides7d";
+
+      const BASE_LESSONS = [
+        { id: "do-1-2-de", day: "Donnerstag · 03.12.2026", slot: "1.–2. Std (07:30–09:00)", subject: "Deutsch", teacher: "Wissenschälfter", room: "Zimmer 24" },
+        { id: "do-3-ru", day: "Donnerstag · 03.12.2026", slot: "3. Std (09:20–10:05)", subject: "Russisch", teacher: "Mensch-Sombie", room: "Zimmer 23" },
+        { id: "do-4-ma", day: "Donnerstag · 03.12.2026", slot: "4. Std (10:05–10:50)", subject: "Mathematik", teacher: "Elite", room: "Zimmer 28" },
+        { id: "fr-1-bio", day: "Freitag · 04.12.2026", slot: "1. Std (07:30–08:15)", subject: "Biologie", teacher: "Elite", room: "BIO-Saal" },
+        { id: "fr-2-mu", day: "Freitag · 04.12.2026", slot: "2. Std (08:15–09:00)", subject: "Musik", teacher: "Muha", room: "Aquarium" },
+        { id: "fr-7-sil", day: "Freitag · 04.12.2026", slot: "7. Std (12:40–13:25)", subject: "Silentium", teacher: "Sliver", room: "Zimmer 23" },
+        { id: "mo-3-ma", day: "Montag · 07.12.2026", slot: "3. Std (09:20–10:05)", subject: "Mathematik", teacher: "Elite", room: "Zimmer 28" },
+        { id: "mo-5-6-wbs", day: "Montag · 07.12.2026", slot: "5.–6. Std (11:10–12:40)", subject: "WBS", teacher: "Onsk", room: "PC Raum" },
+        { id: "di-1-2-kos", day: "Dienstag · 08.12.2026", slot: "1.–2. Std (07:30–09:00)", subject: "Kosmostunde (KA)", teacher: "Kosmo", room: "Zimmer 28" },
+        { id: "mi-3-geo", day: "Mittwoch · 09.12.2026", slot: "3. Std (09:20–10:05)", subject: "Geografie", teacher: "Direktor", room: "Zimmer 23" }
+      ];
+
+      const role = String(sessionStorage.getItem("userRole") || "schueler").toLowerCase();
+      const userName = String(sessionStorage.getItem("userName") || "Benutzer").trim();
+      const isAdmin = role === "admin";
+      const canAccess = role === "lehrer" || isAdmin;
+
+      document.getElementById("roleBadge").textContent = `${userName} (${role})`;
+      if (!canAccess) {
+        document.getElementById("accessDenied").style.display = "block";
+        document.getElementById("appContent").style.display = "none";
+        return;
+      }
+
+      const showToast = (msg) => {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.style.display = "block";
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => { el.style.display = "none"; }, 2600);
+      };
+
+      const readOverrides = () => {
+        try { return JSON.parse(localStorage.getItem(OVERRIDES_KEY) || "{}"); } catch { return {}; }
+      };
+      const writeOverrides = (data) => {
+        localStorage.setItem(OVERRIDES_KEY, JSON.stringify(data));
+      };
+
+      const filterEl = document.getElementById("teacherFilter");
+      const searchEl = document.getElementById("searchInput");
+      const gridEl = document.getElementById("lessonsGrid");
+
+      const teachers = Array.from(new Set(BASE_LESSONS.map(l => l.teacher))).sort();
+      const options = [];
+      if (isAdmin) options.push(`<option value="__ALL__">Alle Lehrkräfte</option>`);
+      const matchedDefault = teachers.find(t => t.toLowerCase() === userName.toLowerCase());
+      if (!isAdmin && !matchedDefault) {
+        options.push(`<option value="${userName}">${userName}</option>`);
+      }
+      teachers.forEach(t => options.push(`<option value="${t}">${t}</option>`));
+      filterEl.innerHTML = options.join("");
+      filterEl.value = isAdmin ? "__ALL__" : (matchedDefault || userName);
+
+      const render = () => {
+        const selectedTeacher = filterEl.value;
+        const q = searchEl.value.trim().toLowerCase();
+        const overrides = readOverrides();
+
+        const items = BASE_LESSONS.filter(item => {
+          const ov = overrides[item.id] || {};
+          const effectiveTeacher = ov.teacher || item.teacher;
+          const effectiveRoom = ov.room || item.room;
+          const matchTeacher = selectedTeacher === "__ALL__" || effectiveTeacher.toLowerCase() === selectedTeacher.toLowerCase();
+          const matchQuery = !q || item.subject.toLowerCase().includes(q) || effectiveRoom.toLowerCase().includes(q) || item.day.toLowerCase().includes(q);
+          return matchTeacher && matchQuery;
+        });
+
+        gridEl.innerHTML = items.map(item => {
+          const ov = overrides[item.id] || {};
+          const status = ov.status || "normal";
+          const room = ov.room || item.room;
+          const note = ov.note || "";
+          const pillClass = status === "vertretung_gesucht" ? "sub" : (status === "geändert" ? "ok" : "");
+          const pillText = status === "vertretung_gesucht" ? "Vertretung gesucht" : (status === "geändert" ? "Geändert" : "Regulär");
+
+          return `
+            <article class="lesson-card" data-id="${item.id}">
+              <div class="lesson-head">
+                <div>
+                  <div class="lesson-title">${item.subject}</div>
+                  <div class="lesson-meta">${item.day} · ${item.slot}</div>
+                </div>
+                <span class="pill ${pillClass}">${pillText}</span>
+              </div>
+              <div class="lesson-meta">Lehrkraft: <b>${item.teacher}</b> · Raum: <b>${room}</b></div>
+              <div class="field-row">
+                <input type="text" class="mini room-input" value="${room}" placeholder="Raum">
+                <select class="mini status-select">
+                  <option value="normal" ${status === "normal" ? "selected" : ""}>Regulär</option>
+                  <option value="vertretung_gesucht" ${status === "vertretung_gesucht" ? "selected" : ""}>Vertretung gesucht</option>
+                  <option value="geändert" ${status === "geändert" ? "selected" : ""}>Geändert</option>
+                </select>
+              </div>
+              <input type="text" class="mini note-input" value="${note}" placeholder="Notiz / Hinweis zum Unterricht...">
+              <div class="actions">
+                <button type="button" class="btn btn-primary save-btn">Speichern</button>
+                <a class="btn btn-soft" href="stundenplan_2.html">Kontrolle im Plan</a>
+              </div>
+            </article>
+          `;
+        }).join("") || `<div class="notice" style="background:#fff;color:#475569;border-color:#cbd5e1;">Keine passenden Unterrichte gefunden.</div>`;
+
+        gridEl.querySelectorAll(".lesson-card").forEach(card => {
+          card.querySelector(".save-btn").addEventListener("click", async () => {
+            const id = card.dataset.id;
+            const room = card.querySelector(".room-input").value.trim();
+            const status = card.querySelector(".status-select").value;
+            const note = card.querySelector(".note-input").value.trim();
+
+            const all = readOverrides();
+            all[id] = { room, status, note, updatedBy: userName, updatedAt: new Date().toISOString() };
+            writeOverrides(all);
+
+            if (GOOGLE_SCRIPT_URL) {
+              try {
+                await fetch(GOOGLE_SCRIPT_URL, {
+                  method: "POST",
+                  mode: "no-cors",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ action: "updateMeineUnterricht7d", id, room, status, note, updatedBy: userName })
+                });
+              } catch (_) {}
+            }
+            render();
+            showToast("Unterricht aktualisiert");
+          });
+        });
+      };
+
+      filterEl.addEventListener("change", render);
+      searchEl.addEventListener("input", render);
+      render();
+    })();
+  </script>
+</body>
+</html>
