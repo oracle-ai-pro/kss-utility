@@ -1,0 +1,151 @@
+{
+  "klasse": "7d",
+  "schuljahr": "2026/27",
+  "weeks": {
+    "prev": {
+      "range": "30.11.2026 - 04.12.2026",
+      "days": {
+        "monday": [
+          { "from": 1, "to": 1, "lesson": "Physik / Chemie", "teacher": "Hr. Botanscha", "room": "PH1", "status": "normally" },
+          { "from": 2, "to": 2, "lesson": "Deutsch", "teacher": "Hr. Wissenschälfter", "room": "28", "status": "normally" },
+          { "from": 3, "to": 3, "lesson": "Mathematik", "teacher": "Hr. Elite", "room": "28", "vertretet": "Fr. Frosch · 30", "status": "entfall", "kind": "entfall", "info": "Zusatzstunde: Fotograf Termin 7d" },
+          { "from": 4, "to": 4, "lesson": "Mathematik", "teacher": "Hr. Elite", "room": "28", "status": "normally" },
+          { "from": 5, "to": 6, "lesson": "WBS", "teacher": "Fr. Onsk", "room": "PC Raum", "status": "aenderung", "kind": "aenderung", "info": "Vertretungszimmer: 28 → PC Raum" },
+          { "from": 7, "to": 7, "lesson": "Lernzeit (7a/b/c/d)", "teacher": "Hr. Auto", "room": "24", "status": "normally" }
+        ],
+        "tuesday": [
+          { "from": 1, "to": 2, "lesson": "Kosmostunde", "teacher": "Hr. Kosmo", "room": "PH1", "status": "normally" },
+          { "from": 3, "to": 4, "lesson": "Russisch", "teacher": "Fr. Knobloch", "room": "23", "status": "normally" },
+          { "from": 5, "to": 7, "lesson": "Wahlpflichtfach (7a/b/c/d)", "teacher": "Hr. Astro / Fr. Hruie", "room": "Te1 / Kü1", "status": "normally" },
+          { "from": 8, "to": 8, "lesson": "Lernzeit (7a/b/c/d)", "teacher": "Hr. Rakete", "room": "30", "status": "normally" }
+        ],
+        "wednesday": [
+          { "from": 1, "to": 1, "lesson": "Religion / Ethik (7a/b/c/d)", "teacher": "Fr. Doleschal / Fr. JankaST", "room": "21 / Mu", "status": "normally" },
+          { "from": 3, "to": 3, "lesson": "Geografie", "teacher": "Hr. Direktor", "room": "23", "status": "normally" },
+          { "from": 4, "to": 4, "lesson": "GK", "teacher": "Hr. Dörimänen", "room": "28", "status": "normally" },
+          { "from": 5, "to": 5, "lesson": "Deutsch", "teacher": "Hr. Wissenschälfter", "room": "28", "status": "normally" },
+          { "from": 6, "to": 6, "lesson": "Lernzeit (7a/b/c/d)", "teacher": "Fr. Österreich", "room": "28", "status": "normally" },
+          { "from": 8, "to": 9, "lesson": "Sport (7a/d)", "teacher": "Hr. Rakete / Fr. Kugel", "room": "Sp1 / Sp2", "status": "normally" }
+        ],
+        "thursday": [
+          { "from": 1, "to": 2, "lesson": "Deutsch", "teacher": "Wissenschaftler", "room": "24", "status": "normally" },
+          {
+            "from": 3,
+            "to": 3,
+            "lesson": "Russisch",
+            "teacher": "Fr. Knobloch",
+            "vertretet": "Hr. Mensch Sombie",
+            "room": "23",
+            "status": "aenderung",
+            "kind": "aenderung",
+            "info": "Fr. Knobloch stark krank · Vertretung: Hr. Mensch Sombie"
+          },
+          { "from": 4, "to": 4, "lesson": "Mathematik", "teacher": "Hr. Elite", "room": "28", "status": "normally" },
+          { "from": 5, "to": 6, "lesson": "Bausteine Fitness / Kunst", "teacher": "Fr. Weiß / Fr. Frosch", "room": "Tu1 / 30", "status": "normally" },
+          { "from": 7, "to": 7, "lesson": "Lernzeit (7a/b/c/d)", "teacher": "Hr. Elite", "room": "30", "status": "normally" }
+        ],
+        "friday": [
+          { "from": 1, "to": 1, "lesson": "Biologie", "teacher": "Hr. Elite", "room": "BIO-Saal/28", "status": "normally" },
+          { "from": 2, "to": 2, "lesson": "Musik (7a)", "teacher": "Fr. Muha", "room": "Aquarium", "status": "normally" },
+          { "from": 3, "to": 3, "lesson": "Geschichte", "teacher": "Fr. Punponchik", "room": "28", "status": "normally" },
+          {
+            "from": 4,
+            "to": 4,
+            "lesson": "Geschichte",
+            "teacher": "Fr. Punponchik",
+            "vertretet": "Fr. Onsk",
+            "room": "28",
+            "status": "aenderung",
+            "kind": "aenderung",
+            "info": "Fr. Punponchik abwesend (Fest 4–7 Std. mit 8a/b) · Vertretung: Fr. Onsk"
+          },
+          { "from": 5, "to": 5, "lesson": "Informatik", "teacher": "Fr. Österreich", "room": "PC-Raum", "status": "normally" },
+          { "from": 6, "to": 6, "lesson": "Klassenstunde", "teacher": "Hr. Elite", "room": "28", "status": "normally" },
+          {
+            "from": 7,
+            "to": 7,
+            "lesson": "Silentium",
+            "teacher": "Hr. Sliver",
+            "vertretet": "Zimmer 23",
+            "room": "23",
+            "status": "aenderung",
+            "kind": "aenderung",
+            "info": "Nur Vertretungszimmer: 26 wird für Fotograf Termin vorbereitet"
+          }
+        ]
+      }
+    },
+    "next": {
+      "range": "07.12.2026 - 11.12.2026",
+      "days": {
+        "monday": [
+          { "from": 1, "to": 1, "lesson": "Physik / Chemie", "teacher": "Hr. Botanscha", "room": "PH1", "status": "normally" },
+          { "from": 2, "to": 2, "lesson": "Deutsch", "teacher": "Hr. Wissenschälfter", "room": "28", "status": "normally" },
+          { "from": 3, "to": 3, "lesson": "Mathematik", "teacher": "Hr. Elite", "room": "28", "vertretet": "Fr. Frosch · 30", "status": "entfall", "kind": "entfall", "info": "Zusatzstunde: Fotograf Termin 7d" },
+          { "from": 4, "to": 4, "lesson": "Mathematik", "teacher": "Hr. Elite", "room": "28", "status": "normally" },
+          { "from": 5, "to": 6, "lesson": "WBS", "teacher": "Fr. Onsk", "room": "PC Raum", "status": "aenderung", "kind": "aenderung", "info": "Vertretungszimmer: 28 → PC Raum" },
+          { "from": 7, "to": 7, "lesson": "Lernzeit (7a/b/c/d)", "teacher": "Hr. Auto", "room": "24", "status": "normally" }
+        ],
+        "tuesday": [
+          { "from": 1, "to": 2, "lesson": "Kosmostunde", "teacher": "Hr. Kosmo", "room": "PH1", "status": "normally" },
+          { "from": 3, "to": 4, "lesson": "Russisch", "teacher": "Fr. Knobloch", "room": "23", "status": "normally" },
+          { "from": 5, "to": 7, "lesson": "Wahlpflichtfach (7a/b/c/d)", "teacher": "Hr. Astro / Fr. Hruie", "room": "Te1 / Kü1", "status": "normally" },
+          { "from": 8, "to": 8, "lesson": "Lernzeit (7a/b/c/d)", "teacher": "Hr. Rakete", "room": "30", "status": "normally" }
+        ],
+        "wednesday": [
+          { "from": 1, "to": 3, "lesson": "Reli / Ethik & Geografie", "teacher": "Doleschal / JaST / Direktor", "room": "21 / 23", "status": "entfall", "kind": "entfall", "info": "Zusatzstunde: Ballsport Tag 7a/b/c/d" },
+          { "from": 4, "to": 4, "lesson": "GK", "teacher": "Hr. Dörimänen", "room": "28", "status": "normally" },
+          { "from": 5, "to": 5, "lesson": "Deutsch", "teacher": "Hr. Wissenschälfter", "room": "28", "status": "normally" },
+          { "from": 6, "to": 6, "lesson": "Lernzeit (7a/b/c/d)", "teacher": "Fr. Österreich", "room": "28", "status": "normally" },
+          { "from": 8, "to": 9, "lesson": "Sport (7a/d)", "teacher": "Hr. Rakete / Fr. Kugel", "room": "Sp1 / Sp2", "status": "normally" }
+        ],
+        "thursday": [
+          { "from": 1, "to": 2, "lesson": "Deutsch", "teacher": "Wissenschaftler", "room": "24", "status": "normally" },
+          {
+            "from": 3,
+            "to": 3,
+            "lesson": "Russisch",
+            "teacher": "Fr. Knobloch",
+            "vertretet": "Hr. Mensch Sombie",
+            "room": "23",
+            "status": "aenderung",
+            "kind": "aenderung",
+            "info": "Fr. Knobloch stark krank · Vertretung: Hr. Mensch Sombie"
+          },
+          { "from": 4, "to": 4, "lesson": "Mathematik", "teacher": "Hr. Elite", "room": "28", "status": "normally" },
+          { "from": 5, "to": 6, "lesson": "Bausteine Fitness / Kunst", "teacher": "Fr. Weiß / Fr. Frosch", "room": "Tu1 / 30", "status": "normally" },
+          { "from": 7, "to": 7, "lesson": "Lernzeit (7a/b/c/d)", "teacher": "Hr. Elite", "room": "30", "status": "normally" }
+        ],
+        "friday": [
+          { "from": 1, "to": 1, "lesson": "Biologie", "teacher": "Hr. Elite", "room": "BIO-Saal/28", "status": "normally" },
+          { "from": 2, "to": 2, "lesson": "Musik (7a)", "teacher": "Fr. Muha", "room": "Aquarium", "status": "normally" },
+          { "from": 3, "to": 3, "lesson": "Geschichte", "teacher": "Fr. Punponchik", "room": "28", "status": "normally" },
+          {
+            "from": 4,
+            "to": 4,
+            "lesson": "Geschichte",
+            "teacher": "Fr. Punponchik",
+            "vertretet": "Fr. Onsk",
+            "room": "28",
+            "status": "aenderung",
+            "kind": "aenderung",
+            "info": "Fr. Punponchik abwesend (Fest 4–7 Std. mit 8a/b) · Vertretung: Fr. Onsk"
+          },
+          { "from": 5, "to": 5, "lesson": "Informatik", "teacher": "Fr. Österreich", "room": "PC-Raum", "status": "normally" },
+          { "from": 6, "to": 6, "lesson": "Klassenstunde", "teacher": "Hr. Elite", "room": "28", "status": "normally" },
+          {
+            "from": 7,
+            "to": 7,
+            "lesson": "Silentium",
+            "teacher": "Hr. Sliver",
+            "vertretet": "Zimmer 23",
+            "room": "23",
+            "status": "aenderung",
+            "kind": "aenderung",
+            "info": "Nur Vertretungszimmer: 26 wird für Fotograf Termin vorbereitet"
+          }
+        ]
+      }
+    }
+  }
+}
