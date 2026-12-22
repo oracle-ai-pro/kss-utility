@@ -199,6 +199,13 @@
       "faecher": ["Russisch"]
     },
     {
+  "username": "mensch.sombie@kss.com",
+  "password": "CHANGE_ME_123",
+  "role": "lehrer",
+  "name": "Hr. Mensch Sombie",
+  "faecher": ["Russisch", "Vertretung"]
+    },
+    {
       "username": "astro@kss.com",
       "password": "Qp0EvC3wbf",
       "role": "lehrer",
