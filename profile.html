@@ -6,446 +6,69 @@
     <title>Prestige HQ | Benutzer-Profil</title>
     <link rel="icon" type="image/png" href="kss-mini-logo.png">
     <link rel="stylesheet" href="sidebar.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0" />
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, sans-serif; }
+        body { background: #f8fafc; color: #0f172a; display: flex; min-height: 100vh; }
+        #mainNav { width: 260px; flex-shrink: 0; }
+        .main-content-wrapper { flex: 1; padding: 2rem 1.5rem; display: flex; justify-content: center; }
+        .wrap { width: 100%; max-width: 860px; display: flex; flex-direction: column; gap: 1.25rem; }
 
-        body {
-            background-color: #f8fafc;
-            color: #0f172a;
-            display: flex;
-            min-height: 100vh;
-        }
+        .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem; }
+        .top h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
+        .top .meta { font-size: 0.85rem; color: #64748b; }
+        .top-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
 
-        #mainNav {
-            width: 260px;
-            flex-shrink: 0;
-        }
+        .btn { background: #fff; border: 1px solid #cbd5e1; color: #0f172a; padding: 0.45rem 0.8rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+        .btn:hover { background: #f1f5f9; }
+        .btn.primary { background: #0f172a; color: #fff; border-color: #0f172a; }
+        .btn.danger { background: #fff5f5; color: #b91c1c; border-color: #fecaca; }
 
-        .main-content-wrapper {
-            flex: 1;
-            padding: 1.75rem 1.25rem;
-            overflow-y: auto;
-        }
+        .banner { display: none; padding: 0.7rem 0.95rem; border-radius: 10px; font-size: 0.84rem; font-weight: 600; }
+        .banner.warn { display: block; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+        .banner.error { display: block; background: #fef2f2; border: 1px solid #fecaca; border-left: 3px solid #dc2626; color: #991b1b; }
 
-        .page-shell {
-            max-width: 980px;
-            margin: 0 auto;
-        }
+        .tabs { display: flex; gap: 1.25rem; border-bottom: 1px solid #e2e8f0; }
+        .tab { background: none; border: none; border-bottom: 2px solid transparent; padding: 0.65rem 0; font-size: 0.88rem; font-weight: 600; color: #64748b; cursor: pointer; }
+        .tab.active { color: #0f172a; border-bottom-color: #0f172a; }
 
-        .top-header-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 18px;
-            padding: 1.2rem 1.5rem;
-            margin-bottom: 1rem;
-            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
+        section { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.2rem 1.3rem; }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.25rem; }
+        .full { grid-column: 1 / -1; }
 
-        .header-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+        .field label { display: block; font-size: 0.76rem; color: #64748b; font-weight: 600; margin-bottom: 0.3rem; }
+        .field input, .field select { width: 100%; padding: 0.55rem 0.7rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.88rem; color: #0f172a; background: #fff; }
+        .field input[readonly] { background: #f8fafc; color: #475569; }
 
-        .header-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            background: #fff7ed;
-            color: #ea580c;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+        .checks { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
+        .check { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; color: #334155; cursor: pointer; }
+        .check input { width: 16px; height: 16px; accent-color: #0f172a; }
 
-        .page-title {
-            font-size: 1.2rem;
-            font-weight: 800;
-            color: #0f172a;
-        }
+        .block { padding: 0.75rem 0; border-bottom: 1px solid #f1f5f9; }
+        .block:last-child { border-bottom: none; }
+        .block-title { font-size: 0.82rem; font-weight: 700; color: #475569; margin-bottom: 0.55rem; }
+        .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 
-        .page-sub {
-            font-size: 0.82rem;
-            color: #64748b;
-            margin-top: 2px;
-        }
+        .save-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+        .footer { display: flex; gap: 1.2rem; font-size: 0.82rem; }
+        .footer a { color: #475569; text-decoration: none; }
+        .footer a:hover { color: #0f172a; text-decoration: underline; }
 
-        .header-right {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
+        .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.35); z-index: 1500; align-items: center; justify-content: center; padding: 1rem; }
+        .modal-backdrop.open { display: flex; }
+        .modal-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; max-width: 440px; width: 100%; padding: 1.3rem; }
+        .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; }
+        .modal-body { font-size: 0.9rem; line-height: 1.5; color: #334155; min-height: 60px; margin-bottom: 1rem; }
+        .modal-nav { display: flex; justify-content: space-between; gap: 0.5rem; }
 
-        .user-chip {
-            background: #f1f5f9;
-            color: #1e293b;
-            padding: 0.45rem 0.85rem;
-            border-radius: 999px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .help-btn {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            border: 1px solid #cbd5e1;
-            background: #ffffff;
-            color: #0f172a;
-            font-size: 1rem;
-            font-weight: 800;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .help-btn:hover {
-            background: #eff6ff;
-            border-color: #93c5fd;
-            color: #1d4ed8;
-        }
-
-        .lang-stub-banner {
-            background: #fffbeb;
-            border: 1px solid #fde68a;
-            color: #92400e;
-            border-radius: 14px;
-            padding: 0.7rem 1rem;
-            margin-bottom: 1rem;
-            font-size: 0.82rem;
-            font-weight: 600;
-            display: none;
-        }
-
-        .lang-stub-banner.visible {
-            display: block;
-        }
-
-        /* Tabs bar */
-        .tabs-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 16px 16px 0 0;
-            padding: 0 1.25rem;
-            display: flex;
-            gap: 20px;
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        .tab-trigger {
-            background: transparent;
-            border: none;
-            border-bottom: 3px solid transparent;
-            padding: 0.95rem 0.25rem;
-            font-size: 0.92rem;
-            font-weight: 700;
-            color: #64748b;
-            cursor: pointer;
-        }
-
-        .tab-trigger.active {
-            color: #ea580c;
-            border-bottom-color: #f97316;
-        }
-
-        .panel-box {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-top: none;
-            border-radius: 0 0 16px 16px;
-            padding: 1.5rem;
-            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
-            margin-bottom: 1rem;
-        }
-
-        .fields-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1.15rem 1.5rem;
-        }
-
-        .field-full {
-            grid-column: 1 / -1;
-        }
-
-        .field-group label {
-            display: block;
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: #64748b;
-            margin-bottom: 0.35rem;
-        }
-
-        .field-group input,
-        .field-group select {
-            width: 100%;
-            padding: 0.65rem 0.8rem;
-            border: none;
-            border-bottom: 1.5px solid #cbd5e1;
-            background: #f8fafc;
-            border-radius: 8px 8px 0 0;
-            font-size: 0.92rem;
-            font-weight: 600;
-            color: #0f172a;
-            outline: none;
-        }
-
-        .field-group input:focus,
-        .field-group select:focus {
-            background: #ffffff;
-            border-bottom-color: #f97316;
-        }
-
-        .field-group input[readonly] {
-            background: transparent;
-            color: #0f172a;
-            font-weight: 700;
-            cursor: not-allowed;
-        }
-
-        .checkbox-list {
-            margin-top: 1.25rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-        }
-
-        .checkbox-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: #334155;
-            cursor: pointer;
-        }
-
-        .checkbox-item input[type="checkbox"] {
-            width: 17px;
-            height: 17px;
-            accent-color: #f97316;
-        }
-
-        .save-bar-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 16px;
-            padding: 1rem 1.5rem;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .btn-orange {
-            background: #f97316;
-            color: #ffffff;
-            border: none;
-            border-radius: 999px;
-            padding: 0.7rem 1.5rem;
-            font-size: 0.9rem;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 6px 16px rgba(249, 115, 22, 0.25);
-        }
-
-        .btn-orange:hover {
-            background: #ea580c;
-        }
-
-        .btn-outline {
-            background: #ffffff;
-            color: #1e293b;
-            border: 1px solid #cbd5e1;
-            border-radius: 999px;
-            padding: 0.62rem 1.2rem;
-            font-size: 0.86rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .btn-outline:hover {
-            background: #f1f5f9;
-        }
-
-        .btn-danger-pill {
-            background: #ef4444;
-            color: #ffffff;
-            border: none;
-            border-radius: 999px;
-            padding: 0.62rem 1.2rem;
-            font-size: 0.86rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .btn-danger-pill:hover {
-            background: #dc2626;
-        }
-
-        .freigabe-block {
-            padding: 0.85rem 0;
-            border-bottom: 1px solid #f1f5f9;
-        }
-
-        .freigabe-block:last-child {
-            border-bottom: none;
-        }
-
-        .freigabe-title {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: #64748b;
-            margin-bottom: 0.65rem;
-        }
-
-        .freigabe-actions {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .footer-links-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 16px;
-            padding: 0.9rem 1.5rem;
-            display: flex;
-            gap: 18px;
-            font-size: 0.84rem;
-            font-weight: 600;
-        }
-
-        .footer-links-card a {
-            color: #f97316;
-            text-decoration: none;
-        }
-
-        .footer-links-card a:hover {
-            text-decoration: underline;
-        }
-
-        /* Tutorial Modal */
-        .modal-backdrop {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.55);
-            backdrop-filter: blur(4px);
-            z-index: 1500;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-        }
-
-        .modal-backdrop.open {
-            display: flex;
-        }
-
-        .tutorial-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 20px;
-            max-width: 500px;
-            width: 100%;
-            padding: 1.5rem;
-            box-shadow: 0 22px 45px rgba(15, 23, 42, 0.22);
-        }
-
-        .tutorial-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 0.85rem;
-        }
-
-        .tutorial-title {
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: #0f172a;
-        }
-
-        .tutorial-step-text {
-            font-size: 0.92rem;
-            line-height: 1.55;
-            color: #334155;
-            min-height: 76px;
-            margin-bottom: 1.1rem;
-        }
-
-        .tutorial-nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .tutorial-nav-btn {
-            border: 1px solid #cbd5e1;
-            background: #f8fafc;
-            color: #1e293b;
-            border-radius: 10px;
-            padding: 0.45rem 0.85rem;
-            font-size: 0.82rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .tutorial-nav-btn:hover {
-            background: #e2e8f0;
-        }
-
-        .toast-bar {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: #0f172a;
-            color: #ffffff;
-            padding: 10px 16px;
-            border-radius: 12px;
-            font-size: 0.84rem;
-            font-weight: 700;
-            display: none;
-            z-index: 2000;
-        }
+        .toast { position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: #fff; padding: 0.65rem 1rem; border-radius: 8px; font-size: 0.84rem; font-weight: 600; display: none; z-index: 2000; }
+        .toast.error { background: #991b1b; }
 
         @media (max-width: 850px) {
-            body {
-                flex-direction: column;
-            }
-            #mainNav {
-                width: 100%;
-            }
-            .main-content-wrapper {
-                padding: 1rem;
-            }
-            .fields-grid {
-                grid-template-columns: 1fr;
-            }
+            body { flex-direction: column; }
+            #mainNav { width: 100%; }
+            .grid-2 { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -453,266 +76,210 @@
     <div id="mainNav"></div>
 
     <div class="main-content-wrapper">
-        <div class="page-shell" id="topAnchor">
-            <div class="top-header-card">
-                <div class="header-left">
-                    <div class="header-icon">
-                        <span class="material-symbols-outlined">manage_accounts</span>
-                    </div>
-                    <div>
-                        <h1 class="page-title" id="i18nPageTitle">Benutzer-Profil</h1>
-                        <p class="page-sub" id="i18nPageSub">Kontoeinstellungen, Sprache &amp; Freigaben</p>
-                    </div>
+        <div class="wrap" id="topAnchor">
+            <header class="top">
+                <div>
+                    <h1 id="i18nPageTitle">Benutzer-Profil</h1>
+                    <div class="meta"><span id="i18nPageSub">Kontoeinstellungen, Sprache &amp; Freigaben</span> · <span id="topUserChip"></span></div>
                 </div>
-                <div class="header-right">
-                    <span class="user-chip" id="topUserChip" title="Benutzer-Profil"></span>
-                    <button type="button" class="help-btn" id="openTutorialBtn" title="Tutorial">?</button>
+                <div class="top-actions">
+                    <button type="button" class="btn" id="openTutorialBtn" title="Tutorial">?</button>
                 </div>
+            </header>
+
+            <div class="banner warn" id="langStubBanner"></div>
+
+            <div class="tabs" role="tablist">
+                <button type="button" class="tab active" id="tabAllgemeinBtn" data-tab="allgemein">Allgemein</button>
+                <button type="button" class="tab" id="tabFreigabenBtn" data-tab="freigaben">Freigaben</button>
             </div>
 
-            <div class="lang-stub-banner" id="langStubBanner"></div>
-
-            <div class="tabs-card" role="tablist">
-                <button type="button" class="tab-trigger active" id="tabAllgemeinBtn" data-tab="allgemein">Allgemein</button>
-                <button type="button" class="tab-trigger" id="tabFreigabenBtn" data-tab="freigaben">Freigaben</button>
-            </div>
-
-            <!-- Tab 1: Allgemein -->
-            <div class="panel-box" id="panelAllgemein">
+            <section id="panelAllgemein">
                 <form id="profileForm">
-                    <div class="fields-grid">
-                        <div class="field-group field-full">
-                            <label for="profileNameInput" id="i18nUserLabel">Schüler*innen (nicht ändern/nur admin)</label>
+                    <div class="grid-2">
+                        <div class="field full">
+                            <label for="profileNameInput" id="i18nUserLabel">Benutzer (nur admin)</label>
                             <input type="text" id="profileNameInput" readonly>
                         </div>
 
-                        <div class="field-group">
-                            <label for="parentEmailInput" id="i18nParentEmailLabel">E-Mail Adresse deiner Eltern</label>
-                            <input type="email" id="parentEmailInput" placeholder="hripbaraschka@kss.at">
+                        <div class="field" id="parentEmailGroup">
+                            <label for="parentEmailInput" id="i18nParentEmailLabel">E-Mail Adresse der Eltern</label>
+                            <input type="email" id="parentEmailInput" placeholder="eltern@beispiel.de">
                         </div>
 
-                        <div class="field-group">
+                        <div class="field">
                             <label for="languageSelect" id="i18nLangLabel">Sprache</label>
                             <select id="languageSelect"></select>
                         </div>
 
-                        <div class="field-group">
+                        <div class="field">
                             <label for="userGroupInput" id="i18nGroupLabel">Benutzergruppe</label>
                             <input type="text" id="userGroupInput" readonly>
                         </div>
 
-                        <div class="field-group">
+                        <div class="field">
                             <label for="departmentInput" id="i18nDeptLabel">Abteilung</label>
                             <input type="text" id="departmentInput" readonly>
                         </div>
 
-                        <div class="field-group">
+                        <div class="field">
                             <label for="openBookingsInput" id="i18nOpenBookingsLabel">Offene Buchungen</label>
                             <input type="number" id="openBookingsInput" min="0" readonly>
                         </div>
 
-                        <div class="field-group">
+                        <div class="field">
                             <label for="maxBookingsInput" id="i18nMaxBookingsLabel">Max. offene Buchungen</label>
                             <input type="number" id="maxBookingsInput" min="0" readonly>
                         </div>
                     </div>
 
-                    <div class="checkbox-list">
-                        <label class="checkbox-item">
+                    <div class="checks">
+                        <label class="check">
                             <input type="checkbox" id="notifyMitteilungenCheck">
                             <span id="i18nNotifyMsgLabel">Benachrichtigungen über neue Mitteilungen per E-Mail erhalten</span>
                         </label>
-                        <label class="checkbox-item">
+                        <label class="check">
                             <input type="checkbox" id="notifyTicketsCheck">
                             <span id="i18nNotifyTicketsLabel">Benachrichtigungen des Aufgaben- und Ticketsystems erhalten</span>
                         </label>
                     </div>
                 </form>
-            </div>
+            </section>
 
-            <!-- Tab 2: Freigaben -->
-            <div class="panel-box" id="panelFreigaben" style="display:none;">
-                <div class="freigabe-block">
-                    <div class="freigabe-title" id="i18nMobileAccessLabel">Zugriff über Untis Mobile</div>
-                    <div class="freigabe-actions">
-                        <button type="button" class="btn-outline" id="showMobileInfoBtn">
-                            <span class="material-symbols-outlined" style="font-size:18px;">qr_code_2</span>
+            <section id="panelFreigaben" style="display:none;">
+                <div class="block">
+                    <div class="block-title" id="i18nMobileAccessLabel">Zugriff über Untis Mobile</div>
+                    <div class="actions">
+                        <button type="button" class="btn" id="showMobileInfoBtn">
+                            <span class="material-symbols-outlined" style="font-size:17px;">qr_code_2</span>
                             <span id="i18nShowBtnText">Anzeigen</span>
                         </button>
-                        <button type="button" class="btn-danger-pill" id="logoutDevicesBtn">
-                            <span class="material-symbols-outlined" style="font-size:18px;">power_settings_new</span>
+                        <button type="button" class="btn danger" id="logoutDevicesBtn">
+                            <span class="material-symbols-outlined" style="font-size:17px;">power_settings_new</span>
                             <span id="i18nLogoutDevicesText">Geräte abmelden</span>
                         </button>
                     </div>
                 </div>
 
-                <div class="freigabe-block">
-                    <div class="freigabe-title" id="i18nTwoFactorLabel">Zwei-Faktor-Authentifizierung</div>
-                    <div class="freigabe-actions">
-                        <button type="button" class="btn-orange" id="activate2faBtn">
+                <div class="block">
+                    <div class="block-title" id="i18nTwoFactorLabel">Zwei-Faktor-Authentifizierung</div>
+                    <div class="actions">
+                        <button type="button" class="btn primary" id="activate2faBtn">
                             <span id="i18nActivateBtnText">Aktivieren</span>
                         </button>
                     </div>
+                    <div class="banner error" id="twoFaErrorBanner" style="margin-top:0.75rem;"></div>
                 </div>
-            </div>
+            </section>
 
-            <!-- Save Card -->
-            <div class="save-bar-card">
-                <button type="button" class="btn-orange" id="saveProfileBtn">Speichern</button>
-                <span style="font-size:0.8rem;color:#64748b;" id="saveStatusHint"></span>
-            </div>
+            <section class="save-row">
+                <button type="button" class="btn primary" id="saveProfileBtn">Speichern</button>
+                <span style="font-size:0.82rem;color:#64748b;" id="saveStatusHint"></span>
+            </section>
 
-            <!-- Legal Footer -->
-            <div class="footer-links-card">
+            <footer class="footer">
                 <a href="../support/datenschutz.html" id="i18nPrivacyLink">Datenschutzerklärung</a>
                 <a href="../support/impressum.html" id="i18nImpressumLink">Impressum</a>
-                <a href="../support/erste_schritt.html" id="i18nImpressumLink">Erste Schritt in Utility</a>
-            </div>
+                <a href="../support/erste_schritt.html">Erste Schritte</a>
+            </footer>
         </div>
     </div>
 
-    <!-- Tutorial Modal (?) -->
     <div class="modal-backdrop" id="tutorialModal">
-        <div class="tutorial-card">
-            <div class="tutorial-head">
-                <div class="tutorial-title">Benutzer-Profil</div>
-                <button type="button" class="tutorial-nav-btn" id="closeTutorialBtn">✕</button>
+        <div class="modal-card">
+            <div class="modal-head">
+                <strong>Benutzer-Profil</strong>
+                <button type="button" class="btn" id="closeTutorialBtn">✕</button>
             </div>
-            <div class="tutorial-step-text" id="tutorialStepBody"></div>
-            <div class="tutorial-nav">
-                <button type="button" class="tutorial-nav-btn" id="tutPrevBtn">previous</button>
-                <button type="button" class="tutorial-nav-btn" id="tutTopBtn">Top</button>
-                <button type="button" class="tutorial-nav-btn" id="tutNextBtn">next</button>
+            <div class="modal-body" id="tutorialStepBody"></div>
+            <div class="modal-nav">
+                <button type="button" class="btn" id="tutPrevBtn">Zurück</button>
+                <button type="button" class="btn" id="tutTopBtn">Top</button>
+                <button type="button" class="btn" id="tutNextBtn">Weiter</button>
             </div>
         </div>
     </div>
 
-    <div class="toast-bar" id="toastBar"></div>
+    <div class="toast" id="toastBar" role="status" aria-live="polite"></div>
 
     <script src="nav.js" defer></script>
     <script>
         (() => {
+            const ADMIN_EMAIL = "ert@kss.sso";
+            const TWO_FA_MSG = `Die Funktion wurde von ihrem Administrator ausgeschaltet (${ADMIN_EMAIL})`;
+
             const LANGUAGES = [
-                "Deutsch",
-                "Deutsch (Baden Württemberg)",
-                "Österreichisch",
-                "Deutsch Hochschule",
-                "Català (beta)",
-                "Dansk",
-                "English",
-                "Espanol",
-                "Euskara",
-                "Færøsk (beta)",
-                "Français",
-                "ελληνικά",
-                "Italiano",
-                "Nederlands",
-                "Norsk",
-                "Norsk Høyskole (beta)",
-                "Nynorsk",
-                "Português",
-                "русский язык (beta)",
-                "Slovenščina",
-                "cpnckn/srpski (beta)",
-                "Suomi",
-                "Svenska",
-                "Türk",
-                "український (beta)"
+                "Deutsch", "Deutsch (Baden Württemberg)", "Österreichisch", "Deutsch Hochschule",
+                "Català (beta)", "Dansk", "English", "Espanol", "Euskara", "Færøsk (beta)",
+                "Français", "ελληνικά", "Italiano", "Nederlands", "Norsk", "Norsk Høyskole (beta)",
+                "Nynorsk", "Português", "русский язык (beta)", "Slovenščina", "cpnckn/srpski (beta)",
+                "Suomi", "Svenska", "Türk", "український (beta)"
             ];
 
-            // Built-in fallback translations; external language.json overrides these when present
             const FALLBACK_TRANSLATIONS = {
                 "Deutsch": {
-                    pageTitle: "Benutzer-Profil",
-                    pageSub: "Kontoeinstellungen, Sprache & Freigaben",
-                    tabAllgemein: "Allgemein",
-                    tabFreigaben: "Freigaben",
-                    userLabel: "Schüler*innen (nicht ändern/nur admin)",
-                    parentEmailLabel: "E-Mail Adresse deiner Eltern",
-                    langLabel: "Sprache",
-                    groupLabel: "Benutzergruppe",
-                    deptLabel: "Abteilung",
-                    openBookingsLabel: "Offene Buchungen",
-                    maxBookingsLabel: "Max. offene Buchungen",
+                    pageTitle: "Benutzer-Profil", pageSub: "Kontoeinstellungen, Sprache & Freigaben",
+                    tabAllgemein: "Allgemein", tabFreigaben: "Freigaben",
+                    userLabel: "Benutzer (nur admin)", parentEmailLabel: "E-Mail Adresse der Eltern",
+                    langLabel: "Sprache", groupLabel: "Benutzergruppe", deptLabel: "Abteilung",
+                    openBookingsLabel: "Offene Buchungen", maxBookingsLabel: "Max. offene Buchungen",
                     notifyMsgLabel: "Benachrichtigungen über neue Mitteilungen per E-Mail erhalten",
                     notifyTicketsLabel: "Benachrichtigungen des Aufgaben- und Ticketsystems erhalten",
-                    mobileAccessLabel: "Zugriff über Untis Mobile",
-                    showBtnText: "Anzeigen",
-                    logoutDevicesText: "Geräte abmelden",
-                    twoFactorLabel: "Zwei-Faktor-Authentifizierung",
-                    activateBtnText: "Aktivieren",
-                    saveBtnText: "Speichern",
-                    privacyLink: "Datenschutzerklärung",
-                    impressumLink: "Impressum"
+                    mobileAccessLabel: "Zugriff über Untis Mobile", showBtnText: "Anzeigen",
+                    logoutDevicesText: "Geräte abmelden", twoFactorLabel: "Zwei-Faktor-Authentifizierung",
+                    activateBtnText: "Aktivieren", saveBtnText: "Speichern",
+                    privacyLink: "Datenschutzerklärung", impressumLink: "Impressum"
                 },
                 "русский язык (beta)": {
-                    pageTitle: "Профиль пользователя",
-                    pageSub: "Настройки аккаунта, язык и доступы",
-                    tabAllgemein: "Общее",
-                    tabFreigaben: "Доступы",
-                    userLabel: "Пользователь (меняет только admin)",
-                    parentEmailLabel: "E-Mail родителей",
-                    langLabel: "Язык",
-                    groupLabel: "Группа пользователей",
-                    deptLabel: "Отдел / класс",
-                    openBookingsLabel: "Открытые записи",
-                    maxBookingsLabel: "Макс. открытых записей",
+                    pageTitle: "Профиль пользователя", pageSub: "Настройки аккаунта, язык и доступы",
+                    tabAllgemein: "Общее", tabFreigaben: "Доступы",
+                    userLabel: "Пользователь (только admin)", parentEmailLabel: "E-Mail родителей",
+                    langLabel: "Язык", groupLabel: "Группа пользователей", deptLabel: "Отдел / класс",
+                    openBookingsLabel: "Открытые записи", maxBookingsLabel: "Макс. открытых записей",
                     notifyMsgLabel: "Получать уведомления о новых сообщениях по E-Mail",
                     notifyTicketsLabel: "Получать уведомления системы задач и тикетов",
-                    mobileAccessLabel: "Доступ через Untis Mobile",
-                    showBtnText: "Показать",
-                    logoutDevicesText: "Выйти на устройствах",
-                    twoFactorLabel: "Двухфакторная аутентификация",
-                    activateBtnText: "Активировать",
-                    saveBtnText: "Сохранить",
-                    privacyLink: "Политика конфиденциальности",
-                    impressumLink: "Импрессум"
+                    mobileAccessLabel: "Доступ через Untis Mobile", showBtnText: "Показать",
+                    logoutDevicesText: "Выйти на устройствах", twoFactorLabel: "Двухфакторная аутентификация",
+                    activateBtnText: "Активировать", saveBtnText: "Сохранить",
+                    privacyLink: "Политика конфиденциальности", impressumLink: "Импрессум"
                 },
                 "English": {
-                    pageTitle: "User Profile",
-                    pageSub: "Account settings, language & permissions",
-                    tabAllgemein: "General",
-                    tabFreigaben: "Permissions",
-                    userLabel: "User (admin only)",
-                    parentEmailLabel: "Parents' E-Mail address",
-                    langLabel: "Language",
-                    groupLabel: "User group",
-                    deptLabel: "Department",
-                    openBookingsLabel: "Open bookings",
-                    maxBookingsLabel: "Max. open bookings",
+                    pageTitle: "User Profile", pageSub: "Account settings, language & permissions",
+                    tabAllgemein: "General", tabFreigaben: "Permissions",
+                    userLabel: "User (admin only)", parentEmailLabel: "Parents' E-Mail address",
+                    langLabel: "Language", groupLabel: "User group", deptLabel: "Department",
+                    openBookingsLabel: "Open bookings", maxBookingsLabel: "Max. open bookings",
                     notifyMsgLabel: "Receive email notifications for new messages",
                     notifyTicketsLabel: "Receive notifications from tasks & ticket system",
-                    mobileAccessLabel: "Access via Untis Mobile",
-                    showBtnText: "Show",
-                    logoutDevicesText: "Sign out devices",
-                    twoFactorLabel: "Two-factor authentication",
-                    activateBtnText: "Activate",
-                    saveBtnText: "Save",
-                    privacyLink: "Privacy Policy",
-                    impressumLink: "Impressum"
+                    mobileAccessLabel: "Access via Untis Mobile", showBtnText: "Show",
+                    logoutDevicesText: "Sign out devices", twoFactorLabel: "Two-factor authentication",
+                    activateBtnText: "Activate", saveBtnText: "Save",
+                    privacyLink: "Privacy Policy", impressumLink: "Impressum"
                 }
             };
 
             let externalLangJson = null;
-
-            const userRole = String(sessionStorage.getItem("userRole") || "schueler").trim().toLowerCase();
+            const rawRole = String(sessionStorage.getItem("userRole") || "schueler").trim().toLowerCase();
+            const userRole = (rawRole === "student" || rawRole === "child" || rawRole === "schüler") ? "schueler" : rawRole;
             const userName = String(sessionStorage.getItem("userName") || "Baraschka").trim();
+            const canSeeParentEmail = (userRole === "schueler" || userRole === "eltern");
             const profileStorageKey = `prestigeProfile_v1_${encodeURIComponent(userRole)}_${encodeURIComponent(userName)}`;
 
-            function showToast(msg) {
+            function showToast(msg, isError = false) {
                 const el = document.getElementById("toastBar");
                 el.textContent = msg;
+                el.classList.toggle("error", isError);
                 el.style.display = "block";
                 clearTimeout(showToast._tm);
-                showToast._tm = setTimeout(() => { el.style.display = "none"; }, 2800);
+                showToast._tm = setTimeout(() => { el.style.display = "none"; }, 3600);
             }
 
             function loadProfileData() {
                 const defaults = {
                     name: userName,
-                    parentEmail: "hripbaraschka@kss.at",
+                    parentEmail: "",
                     language: "Deutsch",
-                    userGroup: userRole === "admin" ? "Administrator*in" : (userRole === "lehrer" ? "Lehrkraft" : "Schüler*innen (Schüler)"),
+                    userGroup: userRole === "admin" ? "Administrator*in" : (userRole === "lehrer" ? "Lehrkraft" : (userRole === "eltern" ? "Eltern" : "Schüler*in")),
                     department: "Hochschule",
                     openBookings: 1,
                     maxBookings: 0,
@@ -721,7 +288,9 @@
                 };
                 try {
                     const saved = JSON.parse(localStorage.getItem(profileStorageKey) || "null");
-                    return { ...defaults, ...(saved || {}), name: userName };
+                    const merged = { ...defaults, ...(saved || {}), name: userName };
+                    if (!canSeeParentEmail) merged.parentEmail = "";
+                    return merged;
                 } catch (_) {
                     return defaults;
                 }
@@ -741,10 +310,12 @@
                 nameInput.value = profileState.name;
                 nameInput.readOnly = (userRole !== "admin");
 
-                document.getElementById("parentEmailInput").value = profileState.parentEmail;
-                document.getElementById("languageSelect").value = LANGUAGES.includes(profileState.language)
-                    ? profileState.language
-                    : "Deutsch";
+                const parentGroup = document.getElementById("parentEmailGroup");
+                const parentInput = document.getElementById("parentEmailInput");
+                parentGroup.style.display = canSeeParentEmail ? "block" : "none";
+                parentInput.value = canSeeParentEmail ? profileState.parentEmail : "";
+
+                document.getElementById("languageSelect").value = LANGUAGES.includes(profileState.language) ? profileState.language : "Deutsch";
                 document.getElementById("userGroupInput").value = profileState.userGroup;
                 document.getElementById("departmentInput").value = profileState.department;
                 document.getElementById("openBookingsInput").value = profileState.openBookings;
@@ -755,38 +326,34 @@
             }
 
             function applyLanguage(langName) {
-                const extDict = (externalLangJson && typeof externalLangJson === "object")
-                    ? externalLangJson[langName]
-                    : null;
-                const baseDict = FALLBACK_TRANSLATIONS["Deutsch"];
-                const chosenDict = extDict || FALLBACK_TRANSLATIONS[langName] || null;
-                const dict = { ...baseDict, ...(chosenDict || {}) };
+                const extDict = (externalLangJson && typeof externalLangJson === "object") ? externalLangJson[langName] : null;
+                const dict = { ...FALLBACK_TRANSLATIONS["Deutsch"], ...(extDict || FALLBACK_TRANSLATIONS[langName] || {}) };
 
-                document.getElementById("i18nPageTitle").textContent = dict.pageTitle;
-                document.getElementById("i18nPageSub").textContent = dict.pageSub;
-                document.getElementById("tabAllgemeinBtn").textContent = dict.tabAllgemein;
-                document.getElementById("tabFreigabenBtn").textContent = dict.tabFreigaben;
-                document.getElementById("i18nUserLabel").textContent = dict.userLabel;
-                document.getElementById("i18nParentEmailLabel").textContent = dict.parentEmailLabel;
-                document.getElementById("i18nLangLabel").textContent = dict.langLabel;
-                document.getElementById("i18nGroupLabel").textContent = dict.groupLabel;
-                document.getElementById("i18nDeptLabel").textContent = dict.deptLabel;
-                document.getElementById("i18nOpenBookingsLabel").textContent = dict.openBookingsLabel;
-                document.getElementById("i18nMaxBookingsLabel").textContent = dict.maxBookingsLabel;
-                document.getElementById("i18nNotifyMsgLabel").textContent = dict.notifyMsgLabel;
-                document.getElementById("i18nNotifyTicketsLabel").textContent = dict.notifyTicketsLabel;
-                document.getElementById("i18nMobileAccessLabel").textContent = dict.mobileAccessLabel;
-                document.getElementById("i18nShowBtnText").textContent = dict.showBtnText;
-                document.getElementById("i18nLogoutDevicesText").textContent = dict.logoutDevicesText;
-                document.getElementById("i18nTwoFactorLabel").textContent = dict.twoFactorLabel;
-                document.getElementById("i18nActivateBtnText").textContent = dict.activateBtnText;
-                document.getElementById("saveProfileBtn").textContent = dict.saveBtnText;
-                document.getElementById("i18nPrivacyLink").textContent = dict.privacyLink;
-                document.getElementById("i18nImpressumLink").textContent = dict.impressumLink;
+                i18nPageTitle.textContent = dict.pageTitle;
+                i18nPageSub.textContent = dict.pageSub;
+                tabAllgemeinBtn.textContent = dict.tabAllgemein;
+                tabFreigabenBtn.textContent = dict.tabFreigaben;
+                i18nUserLabel.textContent = dict.userLabel;
+                i18nParentEmailLabel.textContent = dict.parentEmailLabel;
+                i18nLangLabel.textContent = dict.langLabel;
+                i18nGroupLabel.textContent = dict.groupLabel;
+                i18nDeptLabel.textContent = dict.deptLabel;
+                i18nOpenBookingsLabel.textContent = dict.openBookingsLabel;
+                i18nMaxBookingsLabel.textContent = dict.maxBookingsLabel;
+                i18nNotifyMsgLabel.textContent = dict.notifyMsgLabel;
+                i18nNotifyTicketsLabel.textContent = dict.notifyTicketsLabel;
+                i18nMobileAccessLabel.textContent = dict.mobileAccessLabel;
+                i18nShowBtnText.textContent = dict.showBtnText;
+                i18nLogoutDevicesText.textContent = dict.logoutDevicesText;
+                i18nTwoFactorLabel.textContent = dict.twoFactorLabel;
+                i18nActivateBtnText.textContent = dict.activateBtnText;
+                saveProfileBtn.textContent = dict.saveBtnText;
+                i18nPrivacyLink.textContent = dict.privacyLink;
+                i18nImpressumLink.textContent = dict.impressumLink;
 
                 const banner = document.getElementById("langStubBanner");
-                if (!chosenDict && langName !== "Deutsch") {
-                    banner.textContent = `Sprache „${langName}“: Übersetzung in language.json wird schrittweise ergänzt (Platzhalter/Fallback aktiv).`;
+                if (!extDict && !FALLBACK_TRANSLATIONS[langName] && langName !== "Deutsch") {
+                    banner.textContent = `Sprache „${langName}“: Fallback aktiv.`;
                     banner.classList.add("visible");
                 } else {
                     banner.classList.remove("visible");
@@ -803,86 +370,59 @@
                             applyLanguage(document.getElementById("languageSelect").value);
                         }
                     }
-                } catch (_) {
-                    // Fallback dictionary remains active when language.json is not yet present
-                }
+                } catch (_) {}
             }
 
-            // Tab switching
-            document.querySelectorAll(".tab-trigger").forEach(btn => {
+            document.querySelectorAll(".tab").forEach(btn => {
                 btn.addEventListener("click", () => {
                     const tab = btn.dataset.tab;
-                    document.querySelectorAll(".tab-trigger").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-                    document.getElementById("panelAllgemein").style.display = (tab === "allgemein") ? "block" : "none";
-                    document.getElementById("panelFreigaben").style.display = (tab === "freigaben") ? "block" : "none";
+                    document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+                    panelAllgemein.style.display = tab === "allgemein" ? "block" : "none";
+                    panelFreigaben.style.display = tab === "freigaben" ? "block" : "none";
                 });
             });
 
-            document.getElementById("languageSelect").addEventListener("change", (e) => {
+            languageSelect.addEventListener("change", (e) => {
                 profileState.language = e.target.value;
                 applyLanguage(profileState.language);
             });
 
-            document.getElementById("saveProfileBtn").addEventListener("click", () => {
-                if (userRole === "admin") {
-                    profileState.name = document.getElementById("profileNameInput").value.trim() || userName;
-                }
-                profileState.parentEmail = document.getElementById("parentEmailInput").value.trim();
-                profileState.language = document.getElementById("languageSelect").value;
-                profileState.notifyMitteilungen = document.getElementById("notifyMitteilungenCheck").checked;
-                profileState.notifyTickets = document.getElementById("notifyTicketsCheck").checked;
+            saveProfileBtn.addEventListener("click", () => {
+                if (userRole === "admin") profileState.name = profileNameInput.value.trim() || userName;
+                profileState.parentEmail = canSeeParentEmail ? parentEmailInput.value.trim() : "";
+                profileState.language = languageSelect.value;
+                profileState.notifyMitteilungen = notifyMitteilungenCheck.checked;
+                profileState.notifyTickets = notifyTicketsCheck.checked;
 
                 localStorage.setItem(profileStorageKey, JSON.stringify(profileState));
                 localStorage.setItem("prestigeSelectedLanguage", profileState.language);
-                document.getElementById("saveStatusHint").textContent = "Gespeichert";
-                showToast("Profil gespeichert!");
+                saveStatusHint.textContent = "Gespeichert";
+                showToast("Profil gespeichert");
             });
 
-            // Freigaben actions (keep login + password without writing 2FA into table)
-            document.getElementById("showMobileInfoBtn").addEventListener("click", () => {
-                showToast(`Untis Mobile aktiv für ${profileState.name} (${userRole}).`);
+            showMobileInfoBtn.addEventListener("click", () => showToast(`Untis Mobile aktiv für ${profileState.name}`));
+            logoutDevicesBtn.addEventListener("click", () => showToast("Andere Geräte abgemeldet"));
+
+            activate2faBtn.addEventListener("click", () => {
+                const errBanner = document.getElementById("twoFaErrorBanner");
+                errBanner.textContent = TWO_FA_MSG;
+                errBanner.classList.add("error");
+                showToast(TWO_FA_MSG, true);
             });
 
-            document.getElementById("logoutDevicesBtn").addEventListener("click", () => {
-                showToast("Sitzungen auf anderen Geräten wurden zurückgesetzt.");
-            });
-
-            document.getElementById("activate2faBtn").addEventListener("click", () => {
-                showToast("Login & Passwort bleiben aktiv (2FA wird nicht in die Tabelle geschrieben).");
-            });
-
-            // Tutorial steps for (?) icon
-            const tutorialSteps = [
-                "Nach dem Einloggen sehen Sie die Menüpunkte, die Ihnen aufgrund der Ihnen zugeteilten Benutzerrechte zur Verfügung stehen.",
-                "Ihr Benutzer-Profil können Sie anpassen, indem Sie rechts oben auf Ihren Benutzernamen klicken."
+            const steps = [
+                "Nach dem Einloggen sehen Sie die Menüpunkte Ihrer Benutzerrechte.",
+                "Ihr Benutzer-Profil können Sie hier anpassen und speichern."
             ];
-            let tutIndex = 0;
-
-            function renderTutorialStep() {
-                document.getElementById("tutorialStepBody").textContent = tutorialSteps[tutIndex];
-            }
-
+            let tutIdx = 0;
             const tutModal = document.getElementById("tutorialModal");
-            document.getElementById("openTutorialBtn").addEventListener("click", () => {
-                tutIndex = 0;
-                renderTutorialStep();
-                tutModal.classList.add("open");
-            });
-            document.getElementById("closeTutorialBtn").addEventListener("click", () => tutModal.classList.remove("open"));
-            tutModal.addEventListener("click", (e) => { if (e.target === tutModal) tutModal.classList.remove("open"); });
-
-            document.getElementById("tutPrevBtn").addEventListener("click", () => {
-                tutIndex = (tutIndex - 1 + tutorialSteps.length) % tutorialSteps.length;
-                renderTutorialStep();
-            });
-            document.getElementById("tutNextBtn").addEventListener("click", () => {
-                tutIndex = (tutIndex + 1) % tutorialSteps.length;
-                renderTutorialStep();
-            });
-            document.getElementById("tutTopBtn").addEventListener("click", () => {
-                tutModal.classList.remove("open");
-                document.getElementById("topAnchor").scrollIntoView({ behavior: "smooth" });
-            });
+            const renderTut = () => { tutorialStepBody.textContent = steps[tutIdx]; };
+            openTutorialBtn.onclick = () => { tutIdx = 0; renderTut(); tutModal.classList.add("open"); };
+            closeTutorialBtn.onclick = () => tutModal.classList.remove("open");
+            tutModal.onclick = (e) => { if (e.target === tutModal) tutModal.classList.remove("open"); };
+            tutPrevBtn.onclick = () => { tutIdx = (tutIdx - 1 + steps.length) % steps.length; renderTut(); };
+            tutNextBtn.onclick = () => { tutIdx = (tutIdx + 1) % steps.length; renderTut(); };
+            tutTopBtn.onclick = () => { tutModal.classList.remove("open"); topAnchor.scrollIntoView({ behavior: "smooth" }); };
 
             populateLanguageSelect();
             fillFormFields();
