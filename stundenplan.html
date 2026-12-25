@@ -228,6 +228,7 @@ body.hl-feedback td.lesson[data-feedback="true"]:hover{background:#ffedd5}
 .lfs-btn.primary{background:#2563eb;color:#fff;border-color:#2563eb}
 .lfs-btn.primary:hover{background:#1d4ed8}
 .lfs-btn.warn{background:#fff7ed;color:#c2410c;border-color:#fed7aa}
+.lfs-btn.active-group{background:#0f172a;color:#fff;border-color:#0f172a}
 
 .lfs-body{flex:1;overflow-y:auto;padding:18px 20px 32px;max-width:1200px;width:100%;margin:0 auto}
 .access-denied-card{background:#fff;border:1px solid #fecaca;border-left:5px solid #dc2626;border-radius:14px;padding:24px;text-align:center;max-width:560px;margin:40px auto;box-shadow:0 8px 24px #0000000d}
@@ -237,6 +238,7 @@ body.hl-feedback td.lesson[data-feedback="true"]:hover{background:#ffedd5}
 .kontrolle-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;background:#fff;padding:12px 16px;border-radius:12px;border:1px solid #e2e8f0}
 .kontrolle-stats{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;font-weight:700}
 .stat-chip{padding:4px 10px;border-radius:8px;background:#f1f5f9;color:#334155}
+.group-switch-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 
 .students-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:12px}
 .student-card{background:#fff;border:1.5px solid #e2e8f0;border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;transition:transform .12s,border-color .15s,box-shadow .15s;position:relative;user-select:none}
@@ -457,7 +459,7 @@ body.hl-feedback td.lesson[data-feedback="true"]:hover{background:#ffedd5}
 <td class="lesson" tabindex="0" data-kind="normal" data-teacher="Dörimänen" data-title="Mittwoch · 4. Stunde (09.12.2026)" data-info="GK|Dörimänen · Zimmer 28|Regulärer Unterricht">
   <div class="desktop-only"><span class="subject">GK</span><span class="detail">Dörimänen  · Zimmer 28</span></div>
   <div class="mobile-compact"><span>GK</span><span>Dö</span><span class="mc-room">28</span></div>
-  </td>
+</td>
 <td class="lesson" tabindex="0" data-kind="normal" data-teacher="Elite" data-title="Donnerstag · 4. Stunde (10.12.2026)" data-info="Mathematik|Elite · Zimmer 28|Regulärer Unterricht">
   <div class="desktop-only"><span class="subject">Mathematik</span><span class="detail">Elite · Zimmer 28</span></div>
   <div class="mobile-compact"><span>Ma</span><span>El</span><span class="mc-room">28</span></div>
@@ -876,7 +878,7 @@ body.hl-feedback td.lesson[data-feedback="true"]:hover{background:#ffedd5}
  document.getElementById("nextWeekBtn").addEventListener("click", () => { weekIndex = (weekIndex + 1) % weeks.length; renderWeekCalendar(); });
  renderWeekCalendar();
 
- // Roster 7d
+ // Roster 7d (старый список без изменений)
  const FALLBACK_STUDENTS_7D = [
   "Baraschka Frosch","Baraschka Kollonen","Blackwut Cool Kid","Drons J","Drons N",
   "Nosochkovna Fun Bot","Nosochkovna Jevin","Nosochkovna Schwarz","Papier Gub",
@@ -884,7 +886,34 @@ body.hl-feedback td.lesson[data-feedback="true"]:hover{background:#ffedd5}
   "Seeldess Vee","Shopa Biene","Shopa Istreybietel","Sprunki Tunner","Szzs Oren",
   "Usch Tankmann","User 1X4","X Steve","Zina Owax"
  ];
- let students7d = [...FALLBACK_STUDENTS_7D];
+ const students7d = [...FALLBACK_STUDENTS_7D];
+
+ const WAHLPFLICHT_GROUPS = {
+  astro: {
+   label: "Technik (Astro)",
+   students: [
+    "Hecke Kollonen · 7a","Kepchu Vorona · 7a","Maschine Drucker · 7a","Messi Hevochek · 7a","Sache Kiste · 7a",
+    "Charancha Gürtel · 7b","Koroschka Braun · 7b",
+    "Gownownük Simon · 7c",
+    "Baraschka Frosch · 7d","Baraschka Kollonen · 7d","Blackwood Coolkid · 7d","Drons N · 7d",
+    "Nosochkovna Fun Bot · 7d","Nosochkovna Jevin · 7d","Nosochkovna Schwarz · 7d",
+    "Schipa Schupa Oliver · 7d","Selldess Vee · 7d","Sprunki Tunner · 7d","Zina Owax · 7d"
+   ]
+  },
+  hruie: {
+   label: "AES (Hruie)",
+   students: [
+    "Margarita Ventilator · 7a","Xyan Staubsauger · 7a",
+    "Blümchen Blüme · 7b","Mmmm Wendä · 7b","Ries Peppa · 7b",
+    "Loseisch Raddy · 7c",
+    "Drons J · 7d","Papier Gub · 7d","Pickachu Isysia · 7d","RT Eva · 7d",
+    "Schuschundrowna Schuschundrig · 7d","Shopa Biene · 7d","Shopa Istreybietel · 7d",
+    "Szzs Oren · 7d","Usch Tankman · 7d","User 1x4 · 7d","X Steve · 7d"
+   ]
+  }
+ };
+
+ let activeWahlpflichtGroup = "astro";
 
  // Detail Modal
  const scheduleTable = document.getElementById("scheduleTable");
@@ -930,12 +959,36 @@ body.hl-feedback td.lesson[data-feedback="true"]:hover{background:#ffedd5}
  let currentRoster = [];
  let pendingStatusStudent = null;
 
+ function isWahlpflichtLesson(lessonTeacher){
+  const t = String(lessonTeacher || "").toLowerCase();
+  return t.includes("astro") || t.includes("hruie");
+ }
+
  function canTeacherAccessLesson(lessonTeacher){
   if (userRole === "admin") return true;
   const cleanUser = userName.toLowerCase();
   const cleanTeacher = String(lessonTeacher || "").toLowerCase();
   if (!cleanTeacher || !cleanUser) return false;
+  if (isWahlpflichtLesson(cleanTeacher)) {
+   return cleanUser.includes("astro") || cleanUser.includes("hruie");
+  }
   return cleanTeacher.includes(cleanUser) || cleanUser.includes(cleanTeacher);
+ }
+
+ function resolveWahlpflichtGroupKey(lessonTeacher){
+  const cleanUser = userName.toLowerCase();
+  if (userRole === "admin") return activeWahlpflichtGroup;
+  if (cleanUser.includes("hruie")) return "hruie";
+  if (cleanUser.includes("astro")) return "astro";
+  return String(lessonTeacher || "").toLowerCase().includes("hruie") ? "hruie" : "astro";
+ }
+
+ function getRosterForCurrentLesson(){
+  if (isWahlpflichtLesson(currentLessonTeacher)) {
+   const key = resolveWahlpflichtGroupKey(currentLessonTeacher);
+   return WAHLPFLICHT_GROUPS[key].students;
+  }
+  return students7d;
  }
 
  function statusMeta(st){
@@ -954,6 +1007,16 @@ body.hl-feedback td.lesson[data-feedback="true"]:hover{background:#ffedd5}
   const dabeiCount = currentRoster.filter(s => s.status === "Dabei").length;
   const nkCount = currentRoster.filter(s => s.status === "Nicht Kontrolliert").length;
   const neCount = currentRoster.filter(s => s.status === "nicht entschuldigt").length;
+
+  const isWp = isWahlpflichtLesson(currentLessonTeacher);
+  const currentGroupKey = resolveWahlpflichtGroupKey(currentLessonTeacher);
+  const groupLabel = isWp ? WAHLPFLICHT_GROUPS[currentGroupKey].label : "Klasse 7d";
+
+  const adminSwitchHtml = (isWp && userRole === "admin") ? `
+    <div class="group-switch-row">
+      <button type="button" class="lfs-btn ${activeWahlpflichtGroup === "astro" ? "active-group" : ""}" data-wp-group="astro">Technik · Astro</button>
+      <button type="button" class="lfs-btn ${activeWahlpflichtGroup === "hruie" ? "active-group" : ""}" data-wp-group="hruie">AES · Hruie</button>
+    </div>` : "";
 
   const cardsHtml = currentRoster.map((stObj, idx) => {
    const meta = statusMeta(stObj.status);
@@ -976,7 +1039,8 @@ body.hl-feedback td.lesson[data-feedback="true"]:hover{background:#ffedd5}
 
   lfsBodyEl.innerHTML = `
    <div class="kontrolle-top">
-    <div><b>Abhacken Schüler und Schülerinnen</b></div>
+    <div><b>Abhacken Schüler und Schülerinnen</b> · <span style="color:#475569;font-weight:700;">${groupLabel}</span></div>
+    ${adminSwitchHtml}
     <div class="kontrolle-stats">
      <span class="stat-chip">Gesamt: ${total}</span>
      <span class="stat-chip" style="background:#dcfce7;color:#15803d;">Dabei: ${dabeiCount}</span>
@@ -985,6 +1049,14 @@ body.hl-feedback td.lesson[data-feedback="true"]:hover{background:#ffedd5}
     </div>
    </div>
    <div class="students-grid">${cardsHtml}</div>`;
+
+  lfsBodyEl.querySelectorAll("[data-wp-group]").forEach(btn => {
+   btn.addEventListener("click", () => {
+    activeWahlpflichtGroup = btn.dataset.wpGroup;
+    currentRoster = getRosterForCurrentLesson().map(name => ({ name, status: "Nicht Kontrolliert", note: "", timeValue: "" }));
+    renderRosterCards();
+   });
+  });
 
   lfsBodyEl.querySelectorAll(".student-card").forEach(card => {
    card.addEventListener("click", e => {
@@ -998,6 +1070,9 @@ body.hl-feedback td.lesson[data-feedback="true"]:hover{background:#ffedd5}
   lfsBodyEl.querySelectorAll(".dots-btn").forEach(btn => {
    btn.addEventListener("click", e => {
     e.stopPropagation();
+    lfsBodyEl.querySelectorAll(".dots-menu.open").forEach(m => {
+     if (m.id !== "dotsMenu-" + btn.dataset.dotsIdx) m.classList.remove("open");
+    });
     const menu = document.getElementById("dotsMenu-" + btn.dataset.dotsIdx);
     if (menu) menu.classList.toggle("open");
    });
@@ -1013,6 +1088,13 @@ body.hl-feedback td.lesson[data-feedback="true"]:hover{background:#ffedd5}
   const lessonTeacher = cell.dataset.teacher || "";
   currentLessonKey = `${weeks[weekIndex].id}::${title}`;
   currentLessonTeacher = lessonTeacher;
+
+  if (userRole === "admin") {
+   const cleanUser = userName.toLowerCase();
+   if (cleanUser.includes("hruie")) activeWahlpflichtGroup = "hruie";
+   else if (cleanUser.includes("astro")) activeWahlpflichtGroup = "astro";
+  }
+
   lfsTitleEl.textContent = title;
   lfsSubtitleEl.textContent = `Klasse 7d · Lehrkraft: ${lessonTeacher || "—"} · ${info.replace(/\|/g, " · ")}`;
 
@@ -1025,7 +1107,7 @@ body.hl-feedback td.lesson[data-feedback="true"]:hover{background:#ffedd5}
   }
   document.getElementById("markAllUncheckedAbsentBtn").style.display = "inline-flex";
   document.getElementById("saveKontrolleBtn").style.display = "inline-flex";
-  currentRoster = students7d.map(name => ({ name, status: "Nicht Kontrolliert", note: "", timeValue: "" }));
+  currentRoster = getRosterForCurrentLesson().map(name => ({ name, status: "Nicht Kontrolliert", note: "", timeValue: "" }));
   renderRosterCards();
   lfsEl.classList.add("open");
  }
@@ -1036,6 +1118,40 @@ body.hl-feedback td.lesson[data-feedback="true"]:hover{background:#ffedd5}
   if (!cell) return;
   if (isTeacherOrAdmin) openTeacherLessonView(cell);
   else showDetails(cell, false);
+ });
+
+ document.getElementById("markAllUncheckedAbsentBtn").addEventListener("click", () => {
+  currentRoster.forEach(st => {
+   if (st.status === "Nicht Kontrolliert") {
+    st.status = "nicht entschuldigt";
+    st.note = "Automatisch markiert";
+   }
+  });
+  renderRosterCards();
+ });
+
+ document.getElementById("saveKontrolleBtn").addEventListener("click", async () => {
+  const groupKey = isWahlpflichtLesson(currentLessonTeacher) ? resolveWahlpflichtGroupKey(currentLessonTeacher) : "7d";
+  const payload = {
+   action: "saveKontrolle",
+   lessonKey: currentLessonKey,
+   teacher: userName,
+   group: groupKey,
+   roster: currentRoster
+  };
+  try {
+   if (GOOGLE_SCRIPT_URL) {
+    await fetch(GOOGLE_SCRIPT_URL, {
+     method: "POST",
+     mode: "no-cors",
+     headers: { "Content-Type": "application/json" },
+     body: JSON.stringify(payload)
+    });
+   }
+   showToast("Kontrolle gespeichert!");
+  } catch (_) {
+   showToast("Lokal übernommen");
+  }
  });
 
  document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
